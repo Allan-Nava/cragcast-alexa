@@ -1,0 +1,61 @@
+# Backlog — cragcast-alexa
+
+Single source of truth for planned work. Items keep a stable `CA-n` id; ROADMAP.md is generated
+from this file (`npx backlogsync roadmap`) and never edited by hand.
+
+```
+## v0.2.0 — Title <!-- ms: phase=next -->
+
+- [ ] **CA-99 — Short name**: what it is, why, what it touches. <!-- ca: prio=high size=M labels=voice -->
+```
+
+## v0.1.0 — It answers on a real Echo <!-- ms: phase=now -->
+
+The code is tested and deployed; what is missing is a real voice asking a real device.
+
+- [x] **CA-1 — The skill**: conditions by region, province or municipality for the next three days,
+  the via ferratas, favourites and a home place, from cragcast's published JSON, with no
+  dependencies. <!-- ca: prio=high size=M labels=voice,data ver=main -->
+- [x] **CA-2 — Hosted for free**: a Vercel function that accepts only requests signed by Amazon,
+  recent, and for the configured skill ID; every refusal has a test.
+  <!-- ca: prio=high size=M labels=hosting ver=main -->
+- [x] **CA-3 — A page and a logo**: what to ask and how to install it, in Italian, at
+  <https://cragcast-alexa.vercel.app/>. <!-- ca: prio=med size=S labels=docs ver=main -->
+- [ ] **CA-4 — First answer from Alexa**: the model built in the console, `ALEXA_SKILL_ID` set on
+  Vercel, and a right answer in the console's Test tab: the first request with Amazon's real
+  signature. Any refusal found there gets a test. <!-- ca: prio=high size=S labels=hosting -->
+- [ ] **CA-5 — Every phrase tried by voice**: the phrases of the README said to an Echo, at least
+  one per intent and ten places among the hard ones; what is misheard is fixed in the model or
+  written down as a limit. <!-- ca: prio=high size=M labels=voice -->
+- [ ] **CA-6 — Release v0.1.0**: the README's "not tried on a real Echo" goes, the changelog gets
+  its version, tag and GitHub release. After CA-4 and CA-5. <!-- ca: prio=med size=S labels=ci,docs -->
+
+## v0.2.0 — A conversation, not a question <!-- ms: phase=next -->
+
+- [ ] **CA-7 — Follow-up questions**: after an answer the session closes, so "e domenica?" or "e a
+  Bergamo?" needs the whole phrase again. Keep it open for a moment, with the place and the day
+  remembered, and without a question that nags. <!-- ca: prio=high size=M labels=voice -->
+- [ ] **CA-8 — The best day**: "qual è il giorno migliore in provincia di Lecco" compares the three
+  days and names one, with the reason. The verdicts stay cragcast's; only the comparison is
+  made here. <!-- ca: prio=high size=M labels=voice -->
+- [ ] **CA-9 — Why not**: "perché no?" after an answer says what holds the crags back, such as the
+  rain of the days before or the wind, from the reason codes cragcast already gives.
+  <!-- ca: prio=med size=S labels=voice -->
+- [ ] **CA-10 — In a routine**: check that an Alexa routine can open the skill, for instance on
+  Friday evening, and document the steps. It is the closest thing to a notification that needs no
+  permission. <!-- ca: prio=med size=S labels=docs -->
+- [ ] **CA-11 — Places that follow cragcast**: a weekly job that rebuilds `areas.json` and fails when
+  it differs from the committed one. The model still has to be pasted in the console by hand, so
+  the failure says so. <!-- ca: prio=med size=S labels=data,ci -->
+
+## v0.3.0 — Useful to other climbers <!-- ms: phase=later -->
+
+- [ ] **CA-12 — Favourites without an id**: finding a crag's id in an address is the hardest step of
+  the setup. A small picker on the page that writes the `SKILL_CONFIG` to paste, all in the
+  browser. <!-- ca: prio=med size=M labels=docs,data -->
+- [ ] **CA-13 — Someone else installs it**: a climber who did not write the skill follows the page
+  from start to end; every point where they stop is fixed. <!-- ca: prio=med size=S labels=docs -->
+- [ ] **CA-14 — Decide on the Alexa store**: what certification asks, whether the free plans' terms
+  allow a public skill, and per-user homes and favourites, which today are one per deployment.
+  The outcome is a decision written in the README, not a promise to publish.
+  <!-- ca: prio=low size=M labels=hosting,voice -->

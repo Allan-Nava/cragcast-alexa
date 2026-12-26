@@ -12,3 +12,4 @@ An Alexa skill (it-IT) that reads cragcast's published JSON. `README.md` says wh
 - `lambda/config.json` stays empty in this repository: a home and favourites are personal.
 - Before a commit: `npm test`, then `npm run ask -- lecco` on the live data.
 - `public/` is the page Vercel serves at `/`, in Italian, on nava-ui from the CDN; with it, no other file of the repository is public there. The README's install steps and the page's say the same thing.
+- `BACKLOG.md` is the source of the issues and milestones, synced at every push: edit it, never the issues; then `npx backlogsync roadmap`.

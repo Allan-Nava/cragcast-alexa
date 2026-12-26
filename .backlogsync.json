@@ -1,0 +1,14 @@
+{
+  "prefix": "CA",
+  "meta": "ca",
+  "name": "cragcast-alexa",
+  "labels": {
+    "voice": ["1d76db", "What Alexa hears and says"],
+    "data": ["fbca04", "Places, crags and cragcast's JSON"],
+    "hosting": ["0e8a16", "Vercel, Amazon's console, security"],
+    "ci": ["c5def5", "Tests, checks, releases"],
+    "docs": ["0075ca", "README, the page, write-ups"]
+  },
+  "closeMilestones": true,
+  "syncBody": true
+}
