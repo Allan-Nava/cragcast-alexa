@@ -63,7 +63,9 @@ The first release: a real voice asks a real device, and gets a right answer.
   climbers invited, for 90 days. <!-- ca: prio=med size=S labels=hosting,docs -->
 - [ ] **CA-13 — Someone else installs it**: a climber who did not write the skill follows the page
   from start to end; every point where they stop is fixed. <!-- ca: prio=med size=S labels=docs -->
-- [ ] **CA-14 — Decide on the Alexa store**: what certification asks, whether the free plans' terms
-  allow a public skill, after a beta test with people who climb.
-  The outcome is a decision written in the README, not a promise to publish.
-  <!-- ca: prio=low size=M labels=hosting,voice -->
+- [x] **CA-14 — Decide on the Alexa store**: decided to publish, in Italy and free, without waiting for a
+  beta test. What certification and the free plans ask is in the README; Amazon's own checks pass, and
+  run after every upload. <!-- ca: prio=low size=M labels=hosting,voice ver=main -->
+- [ ] **CA-17 — In the store**: submitted from the console, certified by Amazon, then the README and the
+  page say how to enable it. What the review refuses gets a test.
+  <!-- ca: prio=high size=S labels=hosting,docs -->

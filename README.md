@@ -103,6 +103,23 @@ In a fork, first change the endpoint and the icons in [`skill.json`](skill-packa
 own address. The token can change every skill of the developer account: keep it only in the secret. To
 revoke it, remove the app from the Amazon account's *Login with Amazon* settings.
 
+The same run then starts Amazon's certification checks and lists what does not pass.
+
+## The Alexa store
+
+Decided on 26 December 2026: the skill goes to the store, in Italy, free. What that asks:
+
+- **Amazon's rules.** After an answer the skill asks a question or closes; no "Alexa" in the domain of a
+  site it refers to; no choice kept for one person and used for all. No privacy page is needed while the
+  skill keeps no data.
+- **Vercel's Hobby plan** allows personal or non-commercial use: no adverts, no purchases.
+- **`SKILL_CONFIG` stays unset** on the public deployment.
+- **Code and phrases travel apart.** A push to `main` changes the answers of the public skill at once; new
+  phrases reach only the development version, until Amazon certifies them again. So the code must keep
+  answering the phrases that are live.
+
+Submitting is done by hand, in the console: it accepts Amazon's terms.
+
 ## Your home
 
 On Vercel, the environment variable `SKILL_CONFIG` sets the place used when you name none, so that opening

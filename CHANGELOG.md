@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+### Added
+- Amazon's certification checks run after every upload of `skill-package/`.
+
 ## [0.2.0] - 2026-12-26
 
 ### Added
