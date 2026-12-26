@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida — Meteo falesie</title>
+<meta name="description" content="Tutte le frasi da dire ad Alexa, i luoghi che la skill conosce e come leggere la risposta.">
+<meta name="author" content="Allan Nava">
+<link rel="canonical" href="https://cragcast-alexa.vercel.app/guida">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meteo falesie">
+<meta property="og:title" content="Guida — Meteo falesie">
+<meta property="og:description" content="Tutte le frasi da dire ad Alexa, i luoghi che la skill conosce e come leggere la risposta.">
+<meta property="og:url" content="https://cragcast-alexa.vercel.app/guida">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://cragcast-alexa.vercel.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alexa, domani si arrampica? Il logo: una falesia dentro una nuvoletta">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('nv-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.css">
+<link rel="stylesheet" href="/site.css">
+<script defer src="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.js"></script>
+<script defer src="/finder.js"></script>
+</head>
+<body>
+<a class="nv-skip-link" href="#main">Vai al contenuto</a>
+
+<header class="nv-nav">
+  <div class="nv-nav__inner">
+    <a class="nv-nav__brand" href="/">
+      <img class="nv-nav__avatar" src="/logo.svg" alt="" width="30" height="30">
+      <span class="nv-nav__name">Meteo falesie</span>
+    </a>
+    <ul class="nv-nav__links">
+      <li><a class="nv-nav__link" href="/guida" aria-current="page">Guida</a></li>
+      <li><a class="nv-nav__link" href="/installa">Installa</a></li>
+      <li><a class="nv-nav__link" href="/come-funziona">Come funziona</a></li>
+      <li><a class="nv-nav__link" href="https://github.com/Allan-Nava/cragcast-alexa">GitHub</a></li>
+    </ul>
+    <button class="nv-nav__icon" type="button" data-nv-theme-toggle aria-label="Cambia tema">
+      <svg class="nv-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="nv-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="nv-wrap nv-wrap--large" id="main">
+
+  <section class="intro">
+    <h1>Guida</h1>
+    <p class="lead">Come chiedere, cosa risponde, e cosa fare quando la risposta non è quella che ti aspetti.</p>
+    <nav class="toc" aria-label="In questa pagina"><a href="#iniziare">Iniziare</a><a href="#frasi">Le frasi</a><a href="#luoghi">I luoghi</a><a href="#continuare">Continuare</a><a href="#risposta">Leggere la risposta</a><a href="#problemi">Se qualcosa non torna</a></nav>
+  </section>
+
+  <section aria-labelledby="iniziare">
+    <h2 id="iniziare">Iniziare</h2>
+    <p>Ci sono due modi, e la risposta è la stessa:</p>
+    <dl class="ask">
+      <div><dt>Alexa, apri meteo falesie</dt><dd>Ti chiede la provincia o il comune. Rispondi solo «Lecco».</dd></div>
+      <div><dt>Alexa, chiedi a meteo falesie…</dt><dd>Aggiungi subito la domanda, tutta in una frase.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="frasi">
+    <h2 id="frasi">Le frasi</h2>
+    <p>Dopo «Alexa, chiedi a meteo falesie…»:</p>
+    <dl class="ask">
+      <div><dt>…dove si arrampica domani in provincia di Lecco</dt><dd>Quante falesie vanno bene, quante forse, quante no. Poi tre da cui partire.</dd></div>
+      <div><dt>…com'è Arco questo weekend</dt><dd>Lo stesso per un comune, un giorno alla volta.</dd></div>
+      <div><dt>…le condizioni in Lombardia</dt><dd>Una regione intera.</dd></div>
+      <div><dt>…qual è il giorno migliore in provincia di Trento</dt><dd>Confronta i giorni e dice quale conviene. Dalle 15 non propone più oggi.</dd></div>
+      <div><dt>…come sono le ferrate</dt><dd>Le vie ferrate, solo in Lombardia.</dd></div>
+    </dl>
+    <p><strong>Il giorno</strong> può essere «oggi», «domani», «dopodomani», un giorno della settimana o «questo weekend». Se non lo dici, vale domani. Le previsioni arrivano fino a dopodomani.</p>
+  </section>
+
+  <section aria-labelledby="luoghi">
+    <h2 id="luoghi">I luoghi che conosce</h2>
+    <p>Tre regioni, le loro province e centinaia di comuni. Si chiede per luogo e non per falesia, perché Alexa capisce «Barzio» molto meglio di «Klettergarten Hintersegg».</p>
+    <div class="nv-field finder">
+      <label class="nv-label" for="cerca">Cerca la tua zona</label>
+      <input class="nv-input" id="cerca" type="search" placeholder="Lecco, Arco, Valtellina…" autocomplete="off" aria-controls="trovati">
+    </div>
+    <p class="count" id="quanti" role="status"></p>
+    <div class="picks" id="province"></div>
+    <ul class="found" id="trovati"></ul>
+    <noscript><p>La ricerca ha bisogno di JavaScript. L'elenco completo è in <a href="/places.json">questo file</a>.</p></noscript>
+  </section>
+
+  <section aria-labelledby="continuare">
+    <h2 id="continuare">Continuare la conversazione</h2>
+    <p>Dopo ogni risposta ti chiede se vuoi sapere altro, e si ricorda di cosa stavate parlando.</p>
+    <div class="talk talk--long">
+      <p class="me">qual è il giorno migliore in provincia di Trento</p>
+      <p class="echo">In provincia di Trento, il giorno migliore è oggi, sabato 26 dicembre: si va in 168 su 185. Domani: si va in 160 su 185. Dopodomani: si va in 132 su 185. Pesa soprattutto: freddo. Vuoi sapere altro?</p>
+      <p class="me">perché no?</p>
+      <p class="echo">Oggi, sabato 26 dicembre, in provincia di Trento, 17 su 185 non sono un sì: freddo, in 15; roccia forse ancora bagnata dalla pioggia recente, in 8. Vuoi sapere altro?</p>
+      <p class="me">grazie</p>
+      <p class="echo">Buone scalate!</p>
+    </div>
+    <dl class="ask">
+      <div><dt>e lunedì?</dt><dd>Stesso luogo, un altro giorno.</dd></div>
+      <div><dt>e a Bergamo?</dt><dd>Stesso giorno, un altro luogo.</dd></div>
+      <div><dt>perché no?</dt><dd>Cosa pesa, e in quante falesie.</dd></div>
+      <div><dt>grazie, oppure silenzio</dt><dd>Si chiude.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="risposta">
+    <h2 id="risposta">Leggere la risposta</h2>
+    <dl class="ask">
+      <div><dt>Si va</dt><dd>Per quello che dicono i dati, non c'è niente che pesa.</dd></div>
+      <div><dt>Forse</dt><dd>Qualcosa pesa: per esempio il freddo, o la roccia che può essere ancora bagnata. Chiedi «perché no?».</dd></div>
+      <div><dt>No</dt><dd>Le condizioni previste sono sconsigliate.</dd></div>
+    </dl>
+    <p>Le tre falesie che nomina per prime sono quelle con l'esposizione nota, poi le più asciutte, poi le più calde. Non sono le più belle, né le più adatte al tuo livello.</p>
+    <p class="nv-alert nv-alert--warning note"><strong>È una stima, non un via libera.</strong> Sul posto guarda la roccia e decidi tu; in inverno leggi anche il bollettino valanghe.</p>
+  </section>
+
+  <section aria-labelledby="problemi">
+    <h2 id="problemi">Se qualcosa non torna</h2>
+    <dl class="ask">
+      <div><dt>«Non conosco falesie a…»</dt><dd>Ha capito un altro nome, o lì cragcast non ha falesie. Controlla nella ricerca qui sopra, oppure chiedi la provincia.</dd></div>
+      <div><dt>«Ho le previsioni solo per oggi, domani e dopodomani»</dt><dd>Il giorno è troppo lontano. Rispondi con uno più vicino.</dd></div>
+      <div><dt>«Attenzione, i dati sono di 14 ore fa»</dt><dd>cragcast non si aggiorna da più di 12 ore: la risposta vale meno del solito.</dd></div>
+      <div><dt>«Non riesco a leggere i dati di cragcast»</dt><dd>Il sito dei dati non risponde. Riprova tra qualche minuto.</dd></div>
+      <div><dt>Alexa risponde con il meteo normale</dt><dd>Ha perso il nome della skill. Di' «Alexa, apri meteo falesie» e fai la domanda dopo.</dd></div>
+    </dl>
+    <p>Capisce sempre male un nome? <a href="https://github.com/Allan-Nava/cragcast-alexa/issues">Segnalalo su GitHub</a>: si può aggiungere un altro modo di dirlo.</p>
+  </section>
+
+</main>
+
+<footer class="foot nv-wrap nv-wrap--large">
+  <p>Un progetto di <a href="https://allan-nava.github.io/">Allan Nava</a>, licenza MIT. La skill non salva quello che chiedi.</p>
+  <p>Falesie: © OpenStreetMap contributors, ODbL. Meteo: <a href="https://open-meteo.com">Open-Meteo.com</a>, CC BY 4.0. Progetto indipendente, non affiliato ad Amazon.</p>
+</footer>
+</body>
+</html>

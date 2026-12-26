@@ -9,7 +9,9 @@ and Trentino-Alto Adige, and Lombardy's via ferratas, for today, tomorrow and th
 No server of your own, no account to link, no dependencies: the skill reads the JSON that cragcast publishes on
 GitHub Pages every three hours.
 
-**What it is, in Italian:** <https://cragcast-alexa.vercel.app/>
+**Documentation, in Italian:** [guide](https://cragcast-alexa.vercel.app/guida),
+[install](https://cragcast-alexa.vercel.app/installa),
+[how it works](https://cragcast-alexa.vercel.app/come-funziona)
 
 **Status: 0.2.0.** It answers by voice on a real Echo, as a private skill; it is not in the Alexa store.
 A place the Echo mishears is worth an [issue](https://github.com/Allan-Nava/cragcast-alexa/issues).
@@ -156,7 +158,7 @@ about the via ferratas.
   speech recognition; provinces and municipalities are not.
 - **Which crags are named first:** those whose aspect is known, then the drier, then the warmer.
 - **Data older than 12 hours is announced.** If GitHub Pages does not answer, the skill says so.
-- `npm run areas` rebuilds the list of places, in the code and in the model, when cragcast adds some. A weekly
+- `npm run areas` rebuilds the list of places, in the code, in the model and in the guide's search, when cragcast adds some. A weekly
   workflow does it alone: it rebuilds, tests, commits and sends the model to Amazon.
 
 `npm test` runs the tests, with Node 16.17 or later; there is nothing to install.

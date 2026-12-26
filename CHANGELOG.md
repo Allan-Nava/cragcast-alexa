@@ -3,6 +3,8 @@
 ## [Unreleased]
 
 ### Added
+- Documentation in Italian on the site: a guide with a search over the places, the installation with the
+  usual mistakes, how it works and privacy.
 - Amazon's certification checks run after every upload of `skill-package/`.
 
 ## [0.2.0] - 2026-12-26

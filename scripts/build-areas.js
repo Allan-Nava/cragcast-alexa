@@ -1,17 +1,20 @@
 'use strict';
 // Rebuilds lambda/areas.json and the AREA slot of the interaction model from cragcast's data,
-// so that the places Alexa can hear and the places the code knows are the same list.
+// so that the places Alexa can hear and the places the code knows are the same list, and
+// public/places.json, the same list for the guide's search.
 //
-//   npm run areas              writes both files, and lists what changed
+//   npm run areas              writes the three files, and lists what changed
 //   npm run areas -- --force   also when many places are gone at once
 
 const fs = require('fs');
 const path = require('path');
 const { BASE, FILES, getJson } = require('../lambda/lib/data');
 const { spoken } = require('../lambda/lib/names');
+const { where } = require('../lambda/lib/areas');
 
 const ROOT = path.join(__dirname, '..');
 const MODEL = path.join(ROOT, 'skill-package/interactionModels/custom/it-IT.json');
+const PLACES = path.join(ROOT, 'public/places.json');
 const slug = (s) => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const PROVINCE_SYNONYMS = { LC: ['lecchese'], BG: ['bergamasca'], BS: ['bresciano'], SO: ['valtellina'], VA: ['varesotto'], CO: ['comasco'], TO: ['torinese'], CN: ['cuneese'], BI: ['biellese'], VB: ['ossola', 'verbania'], BZ: ['alto adige', 'sudtirolo'], TN: ['trentino'] };
 
@@ -52,6 +55,9 @@ function diff(before, after) {
 /** More than one place in twenty gone looks like broken data, not like cragcast's usual changes. */
 const tooMany = (before, changes) => changes.filter((c) => c.startsWith('gone: ')).length > before.length / 20;
 
+/** What the guide's search needs: public/places.json. */
+const places = (areas) => areas.map(({ id, kind, name, code, synonyms }) => ({ id, kind, name, code, synonyms, where: where({ kind, name, code }) }));
+
 async function main() {
   const files = [];
   for (const [region, file] of Object.entries(FILES)) files.push([region, await getJson(BASE + file, 30000)]);
@@ -64,6 +70,7 @@ async function main() {
     throw new Error('too many places gone at once: cragcast\'s data may be incomplete. Nothing written; --force writes anyway.');
   }
   fs.writeFileSync(path.join(ROOT, 'lambda/areas.json'), `${JSON.stringify(areas, null, 1)}\n`);
+  fs.writeFileSync(PLACES, `${JSON.stringify(places(areas))}\n`);
   const model = JSON.parse(fs.readFileSync(MODEL, 'utf8'));
   model.interactionModel.languageModel.types.find((t) => t.name === 'AREA').values = areas.map((a) => ({
     id: a.id, name: { value: a.name, ...(a.synonyms ? { synonyms: a.synonyms } : {}) },
@@ -73,4 +80,4 @@ async function main() {
 }
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
-module.exports = { build, diff, tooMany };
+module.exports = { build, diff, places, tooMany };

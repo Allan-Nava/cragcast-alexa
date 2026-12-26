@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come funziona — Meteo falesie</title>
+<meta name="description" content="Il percorso di una domanda, da dove vengono i giudizi, privacy e limiti.">
+<meta name="author" content="Allan Nava">
+<link rel="canonical" href="https://cragcast-alexa.vercel.app/come-funziona">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meteo falesie">
+<meta property="og:title" content="Come funziona — Meteo falesie">
+<meta property="og:description" content="Il percorso di una domanda, da dove vengono i giudizi, privacy e limiti.">
+<meta property="og:url" content="https://cragcast-alexa.vercel.app/come-funziona">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://cragcast-alexa.vercel.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alexa, domani si arrampica? Il logo: una falesia dentro una nuvoletta">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('nv-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.css">
+<link rel="stylesheet" href="/site.css">
+<script defer src="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.js"></script>
+</head>
+<body>
+<a class="nv-skip-link" href="#main">Vai al contenuto</a>
+
+<header class="nv-nav">
+  <div class="nv-nav__inner">
+    <a class="nv-nav__brand" href="/">
+      <img class="nv-nav__avatar" src="/logo.svg" alt="" width="30" height="30">
+      <span class="nv-nav__name">Meteo falesie</span>
+    </a>
+    <ul class="nv-nav__links">
+      <li><a class="nv-nav__link" href="/guida">Guida</a></li>
+      <li><a class="nv-nav__link" href="/installa">Installa</a></li>
+      <li><a class="nv-nav__link" href="/come-funziona" aria-current="page">Come funziona</a></li>
+      <li><a class="nv-nav__link" href="https://github.com/Allan-Nava/cragcast-alexa">GitHub</a></li>
+    </ul>
+    <button class="nv-nav__icon" type="button" data-nv-theme-toggle aria-label="Cambia tema">
+      <svg class="nv-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="nv-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="nv-wrap nv-wrap--large" id="main">
+
+  <section class="intro">
+    <h1>Come funziona</h1>
+    <p class="lead">Il percorso di una domanda, da dove vengono i giudizi, cosa succede ai tuoi dati.</p>
+    <nav class="toc" aria-label="In questa pagina"><a href="#percorso">Il percorso</a><a href="#giudizio">Il giudizio</a><a href="#privacy">Privacy</a><a href="#aggiornamenti">Aggiornamenti</a><a href="#limiti">Limiti</a><a href="#codice">Il codice</a></nav>
+  </section>
+
+  <section aria-labelledby="percorso">
+    <h2 id="percorso">Il percorso di una domanda</h2>
+    <ol class="flow">
+      <li><strong>Echo</strong><span>Sente la domanda e la manda ad Amazon.</span></li>
+      <li><strong>Alexa</strong><span>Trasforma la voce in parole: cosa chiedi, dove, quando.</span></li>
+      <li><strong>La skill, su Vercel</strong><span>Controlla che la richiesta venga da Amazon, poi trova il luogo e i giorni.</span></li>
+      <li><strong>cragcast</strong><span>Fornisce i giudizi, ricalcolati ogni tre ore.</span></li>
+      <li><strong>La risposta</strong><span>Torna indietro come testo, e Alexa la legge.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="giudizio">
+    <h2 id="giudizio">Il giudizio</h2>
+    <p>Lo calcola <a href="https://allan-nava.github.io/cragcast/">cragcast</a>, falesia per falesia. La skill lo legge e conta, non lo cambia mai. Pesano tre cose:</p>
+    <dl class="ask">
+      <div><dt>La pioggia dei due giorni prima</dt><dd>Può lasciare la roccia bagnata anche quando torna il sole.</dd></div>
+      <div><dt>Il meteo del giorno</dt><dd>Pioggia, vento, freddo e caldo nelle ore in cui si scala.</dd></div>
+      <div><dt>L'esposizione della parete</dt><dd>Una parete a sud asciuga prima di una a nord. Se non è nota, viene trattata come in ombra.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="privacy">
+    <h2 id="privacy">Privacy</h2>
+    <ul class="plain">
+      <li><strong>La skill non salva niente:</strong> non ha un archivio, e non chiede nome, email o posizione.</li>
+      <li><strong>Durante la conversazione</strong> ricorda luogo, giorno e argomento. Quando si chiude, li dimentica.</li>
+      <li><strong>La voce resta ad Amazon.</strong> Alla skill arrivano le parole riconosciute e un codice anonimo, che non usa. Le registrazioni si gestiscono nell'app Alexa.</li>
+      <li><strong>Vercel</strong>, che ospita la skill, tiene i normali registri tecnici delle richieste.</li>
+      <li><strong>Questo sito</strong> non ha cookie né statistiche. Ricorda nel browser solo il tema chiaro o scuro, e carica lo stile da jsDelivr.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="aggiornamenti">
+    <h2 id="aggiornamenti">Aggiornamenti</h2>
+    <dl class="ask">
+      <div><dt>Ogni tre ore</dt><dd>cragcast ricalcola i giudizi.</dd></div>
+      <div><dt>Ogni lunedì</dt><dd>Un controllo automatico aggiunge i luoghi nuovi di cragcast, li prova e li manda ad Amazon.</dd></div>
+      <div><dt>A ogni modifica</dt><dd>I test girano da soli, poi Amazon esegue i suoi controlli.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="limiti">
+    <h2 id="limiti">Limiti</h2>
+    <ul class="plain">
+      <li>Il giudizio è una stima fatta dalle previsioni. Non sostituisce uno sguardo alla roccia, né il bollettino valanghe.</li>
+      <li>Per la maggior parte delle pareti OpenStreetMap non indica l'esposizione: vengono giudicate come in ombra.</li>
+      <li>Copre Lombardia, Piemonte e Trentino-Alto Adige; le ferrate solo in Lombardia.</li>
+      <li>Risponde quando chiedi. Non manda notifiche.</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="codice">
+    <h2 id="codice">Il codice</h2>
+    <p>È <a href="https://github.com/Allan-Nava/cragcast-alexa">su GitHub</a>, con licenza MIT e senza dipendenze. Per provarla sui dati veri senza un Echo serve solo Node:</p>
+    <pre data-nv-copy tabindex="0"><code>git clone https://github.com/Allan-Nava/cragcast-alexa
+cd cragcast-alexa
+npm run ask -- lecco</code></pre>
+    <p>Cosa è previsto dopo è nella <a href="https://github.com/Allan-Nava/cragcast-alexa/blob/main/ROADMAP.md">roadmap</a>.</p>
+  </section>
+
+</main>
+
+<footer class="foot nv-wrap nv-wrap--large">
+  <p>Un progetto di <a href="https://allan-nava.github.io/">Allan Nava</a>, licenza MIT. La skill non salva quello che chiedi.</p>
+  <p>Falesie: © OpenStreetMap contributors, ODbL. Meteo: <a href="https://open-meteo.com">Open-Meteo.com</a>, CC BY 4.0. Progetto indipendente, non affiliato ad Amazon.</p>
+</footer>
+</body>
+</html>

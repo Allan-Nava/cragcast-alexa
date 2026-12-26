@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installa — Meteo falesie</title>
+<meta name="description" content="Come mettere Meteo falesie sul tuo Echo, gratis, passo per passo, e cosa fare se non risponde.">
+<meta name="author" content="Allan Nava">
+<link rel="canonical" href="https://cragcast-alexa.vercel.app/installa">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Meteo falesie">
+<meta property="og:title" content="Installa — Meteo falesie">
+<meta property="og:description" content="Come mettere Meteo falesie sul tuo Echo, gratis, passo per passo, e cosa fare se non risponde.">
+<meta property="og:url" content="https://cragcast-alexa.vercel.app/installa">
+<meta property="og:locale" content="it_IT">
+<meta property="og:image" content="https://cragcast-alexa.vercel.app/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Alexa, domani si arrampica? Il logo: una falesia dentro una nuvoletta">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('nv-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.css">
+<link rel="stylesheet" href="/site.css">
+<script defer src="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.js"></script>
+</head>
+<body>
+<a class="nv-skip-link" href="#main">Vai al contenuto</a>
+
+<header class="nv-nav">
+  <div class="nv-nav__inner">
+    <a class="nv-nav__brand" href="/">
+      <img class="nv-nav__avatar" src="/logo.svg" alt="" width="30" height="30">
+      <span class="nv-nav__name">Meteo falesie</span>
+    </a>
+    <ul class="nv-nav__links">
+      <li><a class="nv-nav__link" href="/guida">Guida</a></li>
+      <li><a class="nv-nav__link" href="/installa" aria-current="page">Installa</a></li>
+      <li><a class="nv-nav__link" href="/come-funziona">Come funziona</a></li>
+      <li><a class="nv-nav__link" href="https://github.com/Allan-Nava/cragcast-alexa">GitHub</a></li>
+    </ul>
+    <button class="nv-nav__icon" type="button" data-nv-theme-toggle aria-label="Cambia tema">
+      <svg class="nv-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="nv-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="nv-wrap nv-wrap--large" id="main">
+
+  <section class="intro">
+    <h1>Installa</h1>
+    <p class="lead">Una copia tua della skill, privata e gratuita, sul tuo Echo. Non serve saper programmare.</p>
+    <nav class="toc" aria-label="In questa pagina"><a href="#serve">Cosa serve</a><a href="#passi">I passi</a><a href="#errori">Se non risponde</a><a href="#zona">La tua zona</a><a href="#aggiornare">Aggiornarla</a></nav>
+  </section>
+
+  <section aria-labelledby="serve">
+    <h2 id="serve">Cosa serve</h2>
+    <p>La skill è in attesa di approvazione nello store di Amazon. Fino ad allora si installa così, con tre account gratuiti e senza carta di credito:</p>
+    <dl class="ask">
+      <div><dt>Sviluppatore Amazon</dt><dd>Con la stessa email dell'Echo: è quello che fa comparire la skill sui tuoi dispositivi.</dd></div>
+      <div><dt>GitHub</dt><dd>Tiene la tua copia del codice.</dd></div>
+      <div><dt>Vercel, piano Hobby</dt><dd>Fa girare il codice. È per uso personale; oltre i limiti si ferma, non addebita.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="passi">
+    <h2 id="passi">I passi</h2>
+    <ol class="steps">
+      <li><strong>Crea la skill.</strong> Nella <a href="https://developer.amazon.com/alexa/console/ask">console Alexa</a>, con lo stesso account dell'Echo: lingua <em>Italian (IT)</em>, tipo <em>Custom</em>, hosting <em>Provision your own</em>, modello <em>Start from Scratch</em>.</li>
+      <li><strong>Insegnale le frasi.</strong> In <em>Build → JSON Editor</em> incolla <a href="https://raw.githubusercontent.com/Allan-Nava/cragcast-alexa/main/skill-package/interactionModels/custom/it-IT.json">questo file</a>, salva e premi <em>Build</em>. Poi, in <em>Endpoint</em>, copia lo <em>Skill ID</em>.</li>
+      <li><strong>Pubblica il codice.</strong> <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAllan-Nava%2Fcragcast-alexa&amp;env=ALEXA_SKILL_ID&amp;project-name=cragcast-alexa">Crea la tua copia su Vercel</a>: quando chiede <code>ALEXA_SKILL_ID</code>, incolla lo Skill ID.</li>
+      <li><strong>Collega le due parti.</strong> In <em>Endpoint</em> scegli <em>HTTPS</em> e scrivi <code>https://il-tuo-progetto.vercel.app/api/alexa</code>. Come certificato: <em>sub-domain of a domain that has a wildcard certificate</em>.</li>
+      <li><strong>Prova.</strong> Nella scheda <em>Test</em> scegli <em>Development</em> e di' «Alexa, apri meteo falesie».</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="errori">
+    <h2 id="errori">Se non risponde</h2>
+    <dl class="ask">
+      <div><dt>In console leggi «Slot Types (0)»</dt><dd>Le frasi non sono state salvate. Ripeti il passo 2: incolla, <em>Save</em>, poi <em>Build skill</em>. Devi leggere «Slot Types (2)».</dd></div>
+      <div><dt>L'endpoint contiene «ReflectorTemplateSkill»</dt><dd>È ancora quello di esempio di Amazon. Scegli <em>HTTPS</em> e scrivi il tuo indirizzo.</dd></div>
+      <div><dt>«Problema con la risposta della skill»</dt><dd>Controlla il certificato, che deve essere quello <em>wildcard</em>, e che <code>ALEXA_SKILL_ID</code> sia identico allo Skill ID. Dopo averlo cambiato serve un nuovo deploy. Il motivo esatto è su Vercel, in <em>Logs</em>, nella riga che inizia con <code>refused</code>.</dd></div>
+      <div><dt>Funziona nella scheda Test ma non sull'Echo</dt><dd>L'Echo è registrato con un altro account Amazon, oppure non è in italiano.</dd></div>
+      <div><dt>L'indirizzo aperto nel browser dice «Alexa only.»</dt><dd>È giusto così: risponde solo ad Alexa.</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="zona">
+    <h2 id="zona">La tua zona</h2>
+    <p>Puoi far sì che «Alexa, apri meteo falesie» risponda subito per la tua zona, senza chiedere. Su Vercel aggiungi la variabile <code>SKILL_CONFIG</code>, poi rifai il deploy:</p>
+    <pre data-nv-copy tabindex="0"><code>{ "home": "p-LC" }</code></pre>
+    <p><code>p-LC</code> è la provincia di Lecco: per le altre cambia la sigla. Il codice di ogni comune è nella <a href="/guida#luoghi">ricerca dei luoghi</a>. Vale per chiunque usi la tua copia.</p>
+  </section>
+
+  <section aria-labelledby="aggiornare">
+    <h2 id="aggiornare">Aggiornarla</h2>
+    <p>Quando esce una versione nuova, aggiorna la tua copia su GitHub: Vercel la pubblica da solo. Se sono cambiate anche le frasi, ripeti il passo 2. Si può automatizzare anche quello: i comandi sono nel <a href="https://github.com/Allan-Nava/cragcast-alexa#deploy-the-phrases-by-themselves">README</a> (in inglese).</p>
+    <p>Le novità di ogni versione sono nelle <a href="https://github.com/Allan-Nava/cragcast-alexa/releases">release</a>.</p>
+  </section>
+
+</main>
+
+<footer class="foot nv-wrap nv-wrap--large">
+  <p>Un progetto di <a href="https://allan-nava.github.io/">Allan Nava</a>, licenza MIT. La skill non salva quello che chiedi.</p>
+  <p>Falesie: © OpenStreetMap contributors, ODbL. Meteo: <a href="https://open-meteo.com">Open-Meteo.com</a>, CC BY 4.0. Progetto indipendente, non affiliato ad Amazon.</p>
+</footer>
+</body>
+</html>
