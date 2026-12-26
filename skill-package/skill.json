@@ -1,10 +1,14 @@
 {
   "manifest": {
     "manifestVersion": "1.0",
-    "apis": { "custom": {} },
+    "apis": {
+      "custom": {}
+    },
     "publishingInformation": {
       "category": "WEATHER",
-      "distributionCountries": ["IT"],
+      "distributionCountries": [
+        "IT"
+      ],
       "isAvailableWorldwide": false,
       "testingInstructions": "Say: chiedi a meteo falesie dove si arrampica domani in provincia di Lecco",
       "locales": {
@@ -17,7 +21,14 @@
             "Alexa, chiedi a meteo falesie dove si arrampica domani in provincia di Lecco",
             "Alexa, chiedi a meteo falesie come sono le ferrate"
           ],
-          "keywords": ["arrampicata", "falesie", "ferrate", "meteo"]
+          "keywords": [
+            "arrampicata",
+            "falesie",
+            "ferrate",
+            "meteo"
+          ],
+          "smallIconUri": "https://cragcast-alexa.vercel.app/icon-108.png",
+          "largeIconUri": "https://cragcast-alexa.vercel.app/icon-512.png"
         }
       }
     },

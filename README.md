@@ -1,3 +1,5 @@
+<p align="center"><img src="public/logo.svg" width="96" height="96" alt="Meteo falesie logo"></p>
+
 # cragcast-alexa
 
 **"Alexa, chiedi a meteo falesie dove si arrampica domani."** An Alexa skill, in Italian, that reads
