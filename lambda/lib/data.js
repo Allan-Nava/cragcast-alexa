@@ -1,6 +1,6 @@
 'use strict';
 // cragcast's published data: one JSON file per region, rebuilt every three hours.
-// Node 16 on Alexa-hosted skills has no fetch, hence https.
+// https rather than fetch: it works on every Node the tests cover.
 
 const https = require('https');
 const zlib = require('zlib');

@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        node: [16, 24] # 16 is what Alexa-hosted skills run
+        node: [16, 24] # AWS Lambda runs 24; 16 is the oldest supported
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7

@@ -7,6 +7,7 @@
   "scripts": {
     "test": "node --test test/skill.test.js",
     "areas": "node scripts/build-areas.js",
+    "package": "node scripts/package.js",
     "ask": "node scripts/ask.js"
   }
 }

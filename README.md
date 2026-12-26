@@ -32,18 +32,35 @@ An answer sounds like this:
 
 The skill stays private to your account, as a skill in development: it does not need Amazon's review.
 
-1. Sign in to the [Alexa developer console](https://developer.amazon.com/alexa/console/ask) with the
-   **same Amazon account as your Echo**.
-2. *Create Skill*: any name, primary locale **Italian (IT)**, type **Custom**, hosting
-   **Alexa-hosted (Node.js)**.
-3. On the template page choose *Import skill* and paste this repository's `.git` address. It must be
-   public; for your own settings, fork it first.
-4. When it is built, open the *Test* tab and set testing to **Development**.
-5. Say *Alexa, apri meteo falesie*.
+Amazon stopped offering its free hosting (Alexa-hosted) for new skills on 8 December 2026, so the code
+runs in an AWS Lambda function of your own.
+
+**Build the package:** `npm run package` writes `dist/skill.zip`.
+
+**The skill**, in the [Alexa developer console](https://developer.amazon.com/alexa/console/ask), signed in
+with the **same Amazon account as your Echo**:
+
+1. *Create Skill*: any name, primary locale **Italian (IT)**, type **Custom**, hosting **Provision your
+   own**, template **Start from Scratch**.
+2. *Build → Interaction Model → JSON Editor*: paste
+   [`it-IT.json`](skill-package/interactionModels/custom/it-IT.json), save and build.
+3. *Endpoint*: choose **AWS Lambda ARN** and copy **Your Skill ID**.
+
+**The function**, in the [AWS console](https://console.aws.amazon.com/lambda), region **Europe (Ireland)**:
+
+4. *Create function*: author from scratch, runtime **Node.js 24.x**.
+5. *Code → Upload from → .zip file*: `dist/skill.zip`.
+6. *Configuration → General configuration*: timeout **10 seconds**, memory **512 MB**. The default of 3
+   seconds can be too short for the first answer.
+7. *Add trigger → Alexa* (Alexa Skills Kit), with the Skill ID of step 3. Copy the function's **ARN**.
+
+**Together:** paste the ARN in the skill's *Endpoint* as the default region, save, open the *Test* tab and
+set testing to **Development**. Then say *Alexa, apri meteo falesie*.
 
 ## Your home and your favourites
 
-In [`lambda/config.json`](lambda/config.json), or in the console's *Code* tab followed by *Deploy*:
+In [`lambda/config.json`](lambda/config.json), before `npm run package`, or in the Lambda console's code
+editor followed by *Deploy*:
 
 ```json
 {
