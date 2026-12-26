@@ -35,7 +35,6 @@ const said = (r) => r.response.outputSpeech.ssml;
 test('no date means tomorrow, and a known aspect is named first', async () => {
   const r = await make()(intent('ConditionsIntent', { area: 'Lecco' }));
   assert.match(said(r), /^<speak>Domani, domenica 27 dicembre, in provincia di Lecco, si va in 2 falesie su 3, no in 1\. Per esempio: Placca, a Barzio; Corna Alta &amp; Bassa, a Ballabio\./);
-  assert.strictEqual(r.response.shouldEndSession, true);
   assert.match(r.response.card.content, /OpenStreetMap contributors[\s\S]*Open-Meteo/);
 });
 
@@ -60,6 +59,35 @@ test('a missing half is asked for and then remembered', async () => {
   const far = await skill(intent('ConditionsIntent', { area: 'Lecco', date: '2027-01-20' }));
   assert.match(said(far), /solo per oggi, domani e dopodomani/);
   assert.match(said(await skill(intent('ConditionsIntent', { date: '2026-12-27' }, far.sessionAttributes))), /provincia di Lecco/);
+});
+
+test('after an answer it listens for a follow-up, without asking', async () => {
+  const skill = make({ config: { home: null, favourites: ['b'] } });
+  const next = async (r, slots) => skill(intent('FollowUpIntent', slots, JSON.parse(JSON.stringify(r.sessionAttributes))));
+  const lecco = await skill(intent('ConditionsIntent', { area: 'Lecco' }));
+  assert.strictEqual(lecco.response.shouldEndSession, false);
+  assert.strictEqual(lecco.response.reprompt, undefined);
+  const monday = await next(lecco, { date: '2026-12-28' });
+  assert.match(said(monday), /Dopodomani, lunedì 28 dicembre, in provincia di Lecco/);
+  assert.match(said(await next(monday, { area: 'Canzo' })), /Dopodomani, lunedì 28 dicembre, a Canzo/);
+  const ferrate = await skill(intent('FerrateIntent'));
+  assert.match(said(await next(ferrate, { date: '2026-12-28' })), /Dopodomani[\s\S]*Ferrata Uno/);
+  assert.match(said(await next(ferrate, { area: 'Lecco' })), /provincia di Lecco/);
+  assert.match(said(await next(await skill(intent('FavouritesIntent')), { date: '2026-12-28' })), /Le tue falesie dopodomani/);
+});
+
+test('a day out of range keeps the topic', async () => {
+  const skill = make();
+  const far = await skill(intent('FerrateIntent', { date: '2027-01-20' }));
+  assert.match(said(far), /Per quale giorno/);
+  assert.match(said(await skill(intent('FollowUpIntent', { date: '2026-12-27' }, far.sessionAttributes))), /Ferrata Uno/);
+});
+
+test('noise or a no after an answer closes the session', async () => {
+  const { sessionAttributes } = await make()(intent('ConditionsIntent', { area: 'Lecco' }));
+  for (const name of ['AMAZON.FallbackIntent', 'AMAZON.NoIntent']) {
+    assert.strictEqual((await make()(intent(name, {}, sessionAttributes))).response.shouldEndSession, true);
+  }
 });
 
 test('a place without crags is refused, not guessed', async () => {
@@ -127,6 +155,8 @@ test('slots: the resolved id wins over the words heard', () => {
 test('the model and the code know the same places and intents', () => {
   const lm = model.interactionModel.languageModel;
   assert.deepStrictEqual(lm.types.find((t) => t.name === 'AREA').values.map((v) => v.id), AREAS.map((a) => a.id));
+  const all = lm.intents.flatMap((i) => i.samples);
+  assert.strictEqual(new Set(all).size, all.length, 'a sample in two intents');
   for (const i of lm.intents) {
     assert.strictEqual(new Set(i.samples).size, i.samples.length, `${i.name}: a sample twice`);
     const slots = (i.slots || []).map((s) => s.name);

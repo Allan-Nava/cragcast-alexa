@@ -16,12 +16,19 @@ const CREDITS = 'Falesie: © OpenStreetMap contributors (ODbL). Meteo: Open-Mete
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const ssml = (s) => ({ type: 'SSML', ssml: `<speak>${escape(s)}</speak>` });
 
-function reply(text, { ask, card = false, attributes = {} } = {}) {
-  const response = { outputSpeech: ssml(ask ? `${text} ${ask}`.trim() : text), shouldEndSession: !ask };
+/**
+ * ask: a question, asked again when nobody answers.
+ * listen: the microphone stays open for a follow-up, without a question: silence closes it.
+ */
+function reply(text, { ask, listen = false, card = false, attributes = {} } = {}) {
+  const response = { outputSpeech: ssml(ask ? `${text} ${ask}`.trim() : text), shouldEndSession: !ask && !listen };
   if (ask) response.reprompt = { outputSpeech: ssml(ask) };
   if (card) response.card = { type: 'Simple', title: 'Meteo falesie', content: `${text}\n\n${CREDITS}` };
   return { version: '1.0', sessionAttributes: attributes, response };
 }
+
+/** An answer, and what a follow-up ("e domenica?") needs to know about it. */
+const answer = (text, attributes) => reply(text, { card: true, listen: true, attributes: { ...attributes, answered: true } });
 
 function createHandler({ load = createLoader(), config = require('./config.json'), clock = () => new Date(), log = console.error } = {}) {
   /** One paragraph per day asked, with what is missing said out loud. */
@@ -51,7 +58,7 @@ function createHandler({ load = createLoader(), config = require('./config.json'
     const chosen = config.favourites.filter((id) => found.has(id)).map((id) => found.get(id));
     if (chosen.length === 0) return reply('Non trovo più le tue falesie preferite nei dati di cragcast.');
     const text = overDays(data, value, now, (day) => `Le tue falesie ${dates.say(day, now)}. ${chosen.map((c) => speech.crag(c, day)).join(' ')}`);
-    return text ? reply(text, { card: true }) : outOfRange({});
+    return text ? answer(text, { topic: 'favourites', date: value }) : outOfRange({ topic: 'favourites' });
   }
 
   async function conditions(slots, session, now) {
@@ -65,13 +72,23 @@ function createHandler({ load = createLoader(), config = require('./config.json'
     if (!area) return reply('', { ask: ASK, attributes: { date: value } });
     const data = await load(area.region);
     const text = overDays(data, value, now, (day) => speech.area(data, area, day, now));
-    return text ? reply(text, { card: true }) : outOfRange({ area: area.id });
+    return text ? answer(text, { area: area.id, date: value }) : outOfRange({ area: area.id });
   }
 
-  async function ferrate(slots, now) {
+  async function ferrate(value, now) {
     const data = await load('Lombardia');
-    const text = overDays(data, slots.date && slots.date.value, now, (day) => speech.ferrate(data, day, now));
-    return text ? reply(text, { card: true }) : outOfRange({});
+    const text = overDays(data, value, now, (day) => speech.ferrate(data, day, now));
+    return text ? answer(text, { topic: 'ferrate', date: value }) : outOfRange({ topic: 'ferrate' });
+  }
+
+  /** "e domenica?", "e a Bergamo?": a place is always about crags, a day alone about the last topic. */
+  async function followUp(slots, session, now) {
+    const value = slots.date && slots.date.value;
+    if (value && !(slots.area && slots.area.value)) {
+      if (session.topic === 'ferrate') return ferrate(value, now);
+      if (session.topic === 'favourites') return favourites(value, now);
+    }
+    return conditions(slots, session, now);
   }
 
   async function route(event) {
@@ -85,13 +102,18 @@ function createHandler({ load = createLoader(), config = require('./config.json'
     const slots = request.intent.slots || {};
     switch (request.intent.name) {
       case 'ConditionsIntent': return conditions(slots, session, now);
-      case 'FerrateIntent': return ferrate(slots, now);
+      case 'FollowUpIntent': return followUp(slots, session, now);
+      case 'FerrateIntent': return ferrate(slots.date && slots.date.value, now);
       case 'FavouritesIntent': return favourites(slots.date && slots.date.value, now);
       case 'AMAZON.HelpIntent': return reply(HELP.trim(), { ask: ASK });
+      case 'AMAZON.NoIntent':
       case 'AMAZON.StopIntent':
       case 'AMAZON.CancelIntent':
       case 'AMAZON.NavigateHomeIntent': return reply('Buone scalate!');
-      default: return reply('Non ho capito.', { ask: ASK, attributes: session });
+      default:
+        // After an answer the microphone also hears the room: say it once and close, no question.
+        if (session.answered) return reply('Non ho capito.');
+        return reply('Non ho capito.', { ask: ASK, attributes: session });
     }
   }
 

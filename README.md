@@ -27,6 +27,9 @@ Italian phrases still have to meet a real voice.
 Every question but the first starts with *Alexa, chiedi a meteo falesie…*. Without a day, the answer
 is about tomorrow.
 
+After an answer the microphone stays open for a few seconds: *e domenica?* or *e a Bergamo?* is enough,
+the rest is remembered. Say nothing, or *grazie*, and it closes.
+
 An answer sounds like this:
 
 > Domani, domenica 27 dicembre, in provincia di Lecco, si va in 45 falesie su 48, forse in 3. Per

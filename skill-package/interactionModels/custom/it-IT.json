@@ -94,11 +94,35 @@
             "ad {area}",
             "in {area}",
             "in provincia di {area}",
-            "provincia di {area}",
+            "provincia di {area}"
+          ]
+        },
+        {
+          "name": "FollowUpIntent",
+          "slots": [
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            },
+            {
+              "name": "area",
+              "type": "AREA"
+            }
+          ],
+          "samples": [
             "{date}",
             "e {date}",
+            "per {date}",
+            "e per {date}",
             "e a {area}",
-            "per {date}"
+            "e ad {area}",
+            "e in {area}",
+            "e in provincia di {area}",
+            "e {area}",
+            "e a {area} {date}",
+            "e {date} a {area}",
+            "e in provincia di {area} {date}",
+            "e {date} in provincia di {area}"
           ]
         },
         {
@@ -160,6 +184,15 @@
         {
           "name": "AMAZON.NavigateHomeIntent",
           "samples": []
+        },
+        {
+          "name": "AMAZON.NoIntent",
+          "samples": [
+            "no grazie",
+            "grazie",
+            "basta così",
+            "a posto così"
+          ]
         }
       ],
       "types": [

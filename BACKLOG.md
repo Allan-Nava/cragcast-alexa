@@ -32,9 +32,11 @@ The code is tested and deployed; what is missing is a real voice asking a real d
 
 ## v0.2.0 — A conversation, not a question <!-- ms: phase=next -->
 
-- [ ] **CA-7 — Follow-up questions**: after an answer the session closes, so "e domenica?" or "e a
-  Bergamo?" needs the whole phrase again. Keep it open for a moment, with the place and the day
-  remembered, and without a question that nags. <!-- ca: prio=high size=M labels=voice -->
+- [x] **CA-7 — Follow-up questions**: after an answer the session closed, so "e domenica?" or "e a
+  Bergamo?" needed the whole phrase again. Done: the microphone stays open for a few seconds with no
+  question; the place, the day and the topic (crags, via ferratas, favourites) are remembered; noise,
+  silence or "grazie" closes it. How it feels on a real Echo is part of CA-5.
+  <!-- ca: prio=high size=M labels=voice ver=main -->
 - [ ] **CA-8 — The best day**: "qual è il giorno migliore in provincia di Lecco" compares the three
   days and names one, with the reason. The verdicts stay cragcast's; only the comparison is
   made here. <!-- ca: prio=high size=M labels=voice -->
