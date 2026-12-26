@@ -21,9 +21,10 @@ The code is tested and deployed; what is missing is a real voice asking a real d
   <!-- ca: prio=high size=M labels=hosting ver=main -->
 - [x] **CA-3 — A page and a logo**: what to ask and how to install it, in Italian, at
   <https://cragcast-alexa.vercel.app/>. <!-- ca: prio=med size=S labels=docs ver=main -->
-- [ ] **CA-4 — First answer from Alexa**: the model built in the console, `ALEXA_SKILL_ID` set on
-  Vercel, and a right answer in the console's Test tab: the first request with Amazon's real
-  signature. Any refusal found there gets a test. <!-- ca: prio=high size=S labels=hosting -->
+- [x] **CA-4 — First answer from Alexa**: the model built in the console, `ALEXA_SKILL_ID` set on
+  Vercel, and a right answer in the console's Test tab. Done on 2026-12-26: opening the skill and then
+  "lecco" answered through Amazon's real signature, with nothing refused.
+  <!-- ca: prio=high size=S labels=hosting ver=main -->
 - [ ] **CA-5 — Every phrase tried by voice**: the phrases of the README said to an Echo, at least
   one per intent and ten places among the hard ones; what is misheard is fixed in the model or
   written down as a limit. <!-- ca: prio=high size=M labels=voice -->

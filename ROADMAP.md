@@ -4,13 +4,13 @@
 
 > This page is **generated** from [BACKLOG.md](BACKLOG.md), the single source of truth for planned work. Regenerate it with `npx backlogsync roadmap` after editing the backlog — CI fails when the two disagree.
 
-**14 items · 4 shipped · 10 open · 3 milestones.**
+**14 items · 5 shipped · 9 open · 3 milestones.**
 
 ## At a glance
 
 | Milestone | Phase | Progress | Open | Shipped |
 |---|---|---|---|---|
-| **v0.1.0 — It answers on a real Echo** | now | `#####.....` 50% | 3 | 3 |
+| **v0.1.0 — It answers on a real Echo** | now | `#######...` 67% | 2 | 4 |
 | **v0.2.0 — A conversation, not a question** | next | `##........` 20% | 4 | 1 |
 | **v0.3.0 — Useful to other climbers** | later | `..........` 0% | 3 | 0 |
 
@@ -19,7 +19,7 @@
 - [x] **CA-1** — The skill · high · M · voice, data · `main`
 - [x] **CA-2** — Hosted for free · high · M · hosting · `main`
 - [x] **CA-3** — A page and a logo · med · S · docs · `main`
-- [ ] **CA-4** — First answer from Alexa · high · S · hosting
+- [x] **CA-4** — First answer from Alexa · high · S · hosting · `main`
 - [ ] **CA-5** — Every phrase tried by voice · high · M · voice
 - [ ] **CA-6** — Release v0.1.0 · med · S · ci, docs
 
