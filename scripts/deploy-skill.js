@@ -56,4 +56,4 @@ if (require.main === module) {
   if (!skillId || !token) { console.error('ASK_SKILL_ID and ASK_REFRESH_TOKEN are required'); process.exit(1); }
   deploy({ skillId, smapi: askCli }).catch((e) => { console.error(e.message); process.exit(1); });
 }
-module.exports = { deploy, finished, parse };
+module.exports = { askCli, deploy, finished, parse };

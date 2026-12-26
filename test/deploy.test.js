@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const { deploy, finished, parse } = require('../scripts/deploy-skill');
+const { validate } = require('../scripts/validate-skill');
 
 const done = { manifest: { lastUpdateRequest: { status: 'SUCCEEDED' } }, interactionModel: { 'it-IT': { lastUpdateRequest: { status: 'SUCCEEDED' } } } };
 
@@ -20,4 +21,18 @@ test('a failure of Amazon or of ask-cli is a failure', () => {
   assert.throws(() => parse('{"statusCode": 401, "body": {}}'), /401/);
   assert.deepStrictEqual(parse('{"statusCode": 202, "body": {"a": 1}}'), { a: 1 });
   assert.throws(() => finished({ interactionModel: { 'it-IT': { lastUpdateRequest: { status: 'FAILED', errors: [{ message: 'bad sample' }] } } } }, 'model'), /bad sample/);
+});
+
+test('the validation waits, and fails on a required check only', async () => {
+  const run = (result, status = 'SUCCESSFUL') => {
+    const answers = [{ id: 'v' }, { status: 'IN_PROGRESS' }, { status, result }];
+    return validate({ skillId: 'x', smapi: () => answers.shift(), sleep: async () => {} });
+  };
+  const check = (importance, status) => ({ importance, status, title: 'Icon' });
+  assert.strictEqual((await run({ validations: [check('REQUIRED', 'SUCCESSFUL')] })).ok, true);
+  const optional = await run({ validations: [check('RECOMMENDED', 'FAILED')] });
+  assert.strictEqual(optional.ok, true);
+  assert.match(optional.lines.join('\n'), /0 of 1[\s\S]*RECOMMENDED FAILED: Icon/);
+  assert.strictEqual((await run({ validations: [check('REQUIRED', 'FAILED')] })).ok, false);
+  assert.strictEqual((await run(undefined, 'FAILED')).ok, false);
 });
