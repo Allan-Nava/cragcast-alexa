@@ -4,7 +4,7 @@
 [cragcast](https://github.com/Allan-Nava/cragcast)'s verdicts aloud: 780 crags in Lombardy, Piedmont
 and Trentino-Alto Adige, and Lombardy's via ferratas, for today, tomorrow and the day after.
 
-No server, no account to link, no dependencies: the skill reads the JSON that cragcast publishes on
+No server of your own, no account to link, no dependencies: the skill reads the JSON that cragcast publishes on
 GitHub Pages every three hours.
 
 **Status: 0.1.0, not tried on a real Echo yet.** The code is tested and runs on the live data; the
@@ -32,10 +32,9 @@ An answer sounds like this:
 
 The skill stays private to your account, as a skill in development: it does not need Amazon's review.
 
-Amazon stopped offering its free hosting (Alexa-hosted) for new skills on 8 December 2026, so the code
-runs in an AWS Lambda function of your own.
-
-**Build the package:** `npm run package` writes `dist/skill.zip`.
+Amazon closed its free hosting to new skills on 8 December 2026, so the code runs on
+[Vercel](https://vercel.com), whose Hobby plan is free for personal use and stops, rather than bills, past
+its limits.
 
 **The skill**, in the [Alexa developer console](https://developer.amazon.com/alexa/console/ask), signed in
 with the **same Amazon account as your Echo**:
@@ -44,29 +43,37 @@ with the **same Amazon account as your Echo**:
    own**, template **Start from Scratch**.
 2. *Build → Interaction Model → JSON Editor*: paste
    [`it-IT.json`](skill-package/interactionModels/custom/it-IT.json), save and build.
-3. *Endpoint*: choose **AWS Lambda ARN** and copy **Your Skill ID**.
+3. *Endpoint*: copy **Your Skill ID**.
 
-**The function**, in the [AWS console](https://console.aws.amazon.com/lambda), region **Europe (Ireland)**:
+**The code**, on Vercel:
 
-4. *Create function*: author from scratch, runtime **Node.js 24.x**.
-5. *Code → Upload from → .zip file*: `dist/skill.zip`.
-6. *Configuration → General configuration*: timeout **10 seconds**, memory **512 MB**. The default of 3
-   seconds can be too short for the first answer.
-7. *Add trigger → Alexa* (Alexa Skills Kit), with the Skill ID of step 3. Copy the function's **ARN**.
+4. Fork this repository and import it as a new project, without changing the build settings.
+5. Add the environment variable `ALEXA_SKILL_ID` with the ID of step 3, then deploy. From then on every
+   push to `main` deploys by itself.
 
-**Together:** paste the ARN in the skill's *Endpoint* as the default region, save, open the *Test* tab and
-set testing to **Development**. Then say *Alexa, apri meteo falesie*.
+**Together:**
+
+6. In the skill's *Endpoint* choose **HTTPS**, and as default region
+   `https://<your project>.vercel.app/api/alexa`, with the certificate option *My development endpoint is a
+   sub-domain of a domain that has a wildcard certificate*. Save.
+7. *Test* tab: set testing to **Development**. Then say *Alexa, apri meteo falesie*.
+
+The function answers signed requests from Alexa for your skill only; anything else gets a 400.
+
+<details><summary>On AWS Lambda instead</summary>
+
+`npm run package` writes `dist/skill.zip`. Create a Node.js 24 function in Europe (Ireland), upload the zip,
+set the timeout to 10 seconds and the memory to 512 MB, add the *Alexa* trigger with the Skill ID, and use
+the function's ARN as the skill's endpoint.
+</details>
 
 ## Your home and your favourites
 
-In [`lambda/config.json`](lambda/config.json), before `npm run package`, or in the Lambda console's code
-editor followed by *Deploy*:
+In the environment variable `SKILL_CONFIG` on Vercel, so that they stay out of the repository (or in
+[`lambda/config.json`](lambda/config.json) on Lambda). Deploy again after changing it:
 
 ```json
-{
-  "home": "p-LC",
-  "favourites": ["osm-way-238134303"]
-}
+{ "home": "p-LC", "favourites": ["osm-way-238134303"] }
 ```
 
 - `home` is used when you name no place. Its value is an `id` from [`lambda/areas.json`](lambda/areas.json):
@@ -86,7 +93,8 @@ about the via ferratas.
 ## How it works
 
 ```
- Echo ──▶ Alexa ──▶ lambda/index.js ──▶ cragcast's conditions*.json (GitHub Pages)
+ Echo ──▶ Alexa ──▶ api/alexa.mjs   checks Amazon's signature (lib/verify.js)
+          │         lambda/index.js ──▶ cragcast's conditions*.json (GitHub Pages)
           │         lib/areas.js   the place heard → region, province or municipality
           │         lib/dates.js   "domani", "sabato", "questo weekend" → days
           │         lib/speech.js  the sentences

@@ -3,7 +3,8 @@
 An Alexa skill (it-IT) that reads cragcast's published JSON. `README.md` says what it does.
 
 - **Repository in English, speech in Italian.** Sentences live in `lambda/lib/speech.js` only.
-- **No dependencies in `lambda/`**: the package is a zip of that folder. It runs on AWS Lambda; Alexa-hosted skills closed to new ones on 2026-12-08.
+- **No dependencies.** `lambda/` is the skill; `api/alexa.mjs` serves it on Vercel, which deploys `main` at every push. Alexa-hosted skills closed to new ones on 2026-12-08.
+- **`lambda/lib/verify.js` is the only thing between the internet and the skill**: every check has a refusal test, keep it so.
 - **The layout is the ASK CLI's**: `lambda/index.js`, `lambda/package.json`, `skill-package/`. Do not rename them.
 - `lambda/areas.json` and the model's AREA values are generated: `npm run areas`, never by hand.
 - The verdict is cragcast's. Never recompute it here; a new reason code needs its Italian in `REASON_IT`.

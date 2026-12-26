@@ -5,7 +5,7 @@
   "license": "MIT",
   "engines": { "node": ">=16.17" },
   "scripts": {
-    "test": "node --test test/skill.test.js",
+    "test": "node --test test/skill.test.js test/verify.test.js",
     "areas": "node scripts/build-areas.js",
     "package": "node scripts/package.js",
     "ask": "node scripts/ask.js"
