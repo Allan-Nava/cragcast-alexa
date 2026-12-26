@@ -22,13 +22,12 @@ Italian phrases still have to meet a real voice.
 | *…dove si arrampica domani in provincia di Lecco* | how many crags are a yes, and three of them |
 | *…com'è Arco questo weekend* | the same, day by day |
 | *…come sono le ferrate* | Lombardy's via ferratas |
-| *…come sono le mie falesie* | your favourites, one by one |
 
 Every question but the first starts with *Alexa, chiedi a meteo falesie…*. Without a day, the answer
 is about tomorrow.
 
-After an answer the microphone stays open for a few seconds: *e domenica?* or *e a Bergamo?* is enough,
-the rest is remembered. Say nothing, or *grazie*, and it closes.
+After an answer it asks *Vuoi sapere altro?*: *e domenica?* or *e a Bergamo?* is enough, the rest is
+remembered. Say nothing, or *grazie*, and it closes.
 
 An answer sounds like this:
 
@@ -74,19 +73,46 @@ set the timeout to 10 seconds and the memory to 512 MB, add the *Alexa* trigger 
 the function's ARN as the skill's endpoint.
 </details>
 
-## Your home and your favourites
+## Deploy the phrases by themselves
 
-In the environment variable `SKILL_CONFIG` on Vercel, so that they stay out of the repository (or in
-[`lambda/config.json`](lambda/config.json) on Lambda). Deploy again after changing it:
+Vercel deploys the code at every push, but what Alexa listens for lives at Amazon. With this setup, done
+once, a push that touches `skill-package/` sends it there: the model, the endpoint and the store's texts,
+to the skill's **development** version only. Nothing is submitted for certification.
+
+1. Get a token, limited to skills and models. Open the link it prints, sign in, and paste the code back
+   (the `x` values are placeholders: without them `ask-cli` asks for a configuration file):
+
+   ```bash
+   AWS_ACCESS_KEY_ID=x AWS_SECRET_ACCESS_KEY=x ASK_REFRESH_TOKEN=x ASK_VENDOR_ID=x npx -y ask-cli@2.30.7 util generate-lwa-tokens --no-browser --scopes "alexa::ask:skills:readwrite alexa::ask:models:readwrite"
+   ```
+
+2. Copy the value of `refresh_token` from the output, and paste it when this asks for it:
+
+   ```bash
+   gh secret set ASK_REFRESH_TOKEN
+   ```
+
+3. Set the skill to update. Until this exists the workflow is skipped:
+
+   ```bash
+   gh variable set ALEXA_SKILL_ID --body <your skill ID>
+   ```
+
+In a fork, first change the endpoint and the icons in [`skill.json`](skill-package/skill.json) to your
+own address. The token can change every skill of the developer account: keep it only in the secret. To
+revoke it, remove the app from the Amazon account's *Login with Amazon* settings.
+
+## Your home
+
+On Vercel, the environment variable `SKILL_CONFIG` sets the place used when you name none, so that opening
+the skill answers at once. Deploy again after changing it:
 
 ```json
-{ "home": "p-LC", "favourites": ["osm-way-238134303"] }
+{ "home": "p-LC" }
 ```
 
-- `home` is used when you name no place. Its value is an `id` from [`lambda/areas.json`](lambda/areas.json):
-  `p-LC` is the province of Lecco.
-- `favourites` are cragcast's crag ids: open a crag on [the page](https://allan-nava.github.io/cragcast/)
-  and copy what follows `crag=` in the address.
+Its value is an `id` from [`lambda/areas.json`](lambda/areas.json): `p-LC` is the province of Lecco. It
+holds for everybody who uses the skill, so **leave it unset for a skill others use**.
 
 ## Try it without an Echo
 
@@ -109,7 +135,7 @@ about the via ferratas.
 ```
 
 - **You name a place, not a crag.** Crag names such as *Klettergarten Hintersegg* are hard for Italian
-  speech recognition; provinces and municipalities are not. Your favourites cover single crags.
+  speech recognition; provinces and municipalities are not.
 - **Which crags are named first:** those whose aspect is known, then the drier, then the warmer.
 - **Data older than 12 hours is announced.** If GitHub Pages does not answer, the skill says so.
 - `npm run areas` rebuilds the list of places, in the code and in the model, when cragcast adds some.

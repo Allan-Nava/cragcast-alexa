@@ -14,7 +14,7 @@ from this file (`npx backlogsync roadmap`) and never edited by hand.
 The code is tested and deployed; what is missing is a real voice asking a real device.
 
 - [x] **CA-1 — The skill**: conditions by region, province or municipality for the next three days,
-  the via ferratas, favourites and a home place, from cragcast's published JSON, with no
+  the via ferratas and a home place, from cragcast's published JSON, with no
   dependencies. <!-- ca: prio=high size=M labels=voice,data ver=main -->
 - [x] **CA-2 — Hosted for free**: a Vercel function that accepts only requests signed by Amazon,
   recent, and for the configured skill ID; every refusal has a test.
@@ -34,8 +34,8 @@ The code is tested and deployed; what is missing is a real voice asking a real d
 ## v0.2.0 — A conversation, not a question <!-- ms: phase=next -->
 
 - [x] **CA-7 — Follow-up questions**: after an answer the session closed, so "e domenica?" or "e a
-  Bergamo?" needed the whole phrase again. Done: the microphone stays open for a few seconds with no
-  question; the place, the day and the topic (crags, via ferratas, favourites) are remembered; noise,
+  Bergamo?" needed the whole phrase again. Done: one short question keeps the microphone open, and
+  is not repeated; the place, the day and the topic (crags, via ferratas) are remembered; noise,
   silence or "grazie" closes it. How it feels on a real Echo is part of CA-5.
   <!-- ca: prio=high size=M labels=voice ver=main -->
 - [ ] **CA-8 — The best day**: "qual è il giorno migliore in provincia di Lecco" compares the three
@@ -53,12 +53,17 @@ The code is tested and deployed; what is missing is a real voice asking a real d
 
 ## v0.3.0 — Useful to other climbers <!-- ms: phase=later -->
 
-- [ ] **CA-12 — Favourites without an id**: finding a crag's id in an address is the hardest step of
-  the setup. A small picker on the page that writes the `SKILL_CONFIG` to paste, all in the
-  browser. <!-- ca: prio=med size=M labels=docs,data -->
+- [ ] **CA-12 — Favourites per person**: the first version had one list for everybody and was removed.
+  It takes a place to store each person's choice, for free, and a privacy page, because then the
+  skill keeps data. <!-- ca: prio=low size=L labels=data,voice -->
+- [ ] **CA-15 — The phrases deploy themselves**: a workflow sends `skill-package/` to Amazon at every
+  push that changes it. Written and tested up to the login; done when a run with the real token
+  succeeds. <!-- ca: prio=high size=M labels=ci,hosting -->
+- [ ] **CA-16 — Beta test**: the Distribution page complete, Amazon's validation green, and a few
+  climbers invited, for 90 days. <!-- ca: prio=med size=S labels=hosting,docs -->
 - [ ] **CA-13 — Someone else installs it**: a climber who did not write the skill follows the page
   from start to end; every point where they stop is fixed. <!-- ca: prio=med size=S labels=docs -->
 - [ ] **CA-14 — Decide on the Alexa store**: what certification asks, whether the free plans' terms
-  allow a public skill, and per-user homes and favourites, which today are one per deployment.
+  allow a public skill, after a beta test with people who climb.
   The outcome is a decision written in the README, not a promise to publish.
   <!-- ca: prio=low size=M labels=hosting,voice -->

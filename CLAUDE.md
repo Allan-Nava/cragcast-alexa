@@ -9,7 +9,8 @@ An Alexa skill (it-IT) that reads cragcast's published JSON. `README.md` says wh
 - `lambda/areas.json` and the model's AREA values are generated: `npm run areas`, never by hand.
 - The verdict is cragcast's. Never recompute it here; a new reason code needs its Italian in `REASON_IT`.
 - Every answer from the data carries the OpenStreetMap and Open-Meteo credits in its card.
-- `lambda/config.json` stays empty in this repository: a home and favourites are personal.
+- `lambda/config.json` stays empty in this repository: a home is personal.
 - Before a commit: `npm test`, then `npm run ask -- lecco` on the live data.
 - `public/` is the page Vercel serves at `/`, in Italian, on nava-ui from the CDN; with it, no other file of the repository is public there. The README's install steps and the page's say the same thing.
 - `BACKLOG.md` is the source of the issues and milestones, synced at every push: edit it, never the issues; then `npx backlogsync roadmap`.
+- `skill-package/` goes to Amazon at every push (`.github/workflows/skill.yml`), to the development version. The skill's texts, speech and cards never link `cragcast-alexa.vercel.app`: Amazon refuses "Alexa" in the domain of a URL a skill refers to.

@@ -8,6 +8,8 @@ const speech = require('./lib/speech');
 
 const REGIONS = AREAS.filter((a) => a.kind === 'region').map((a) => a.name);
 const ASK = 'Di quale provincia o comune vuoi sapere?';
+const MORE = 'Vuoi sapere altro?';
+const WHICH = 'Per quale giorno, o per quale zona?';
 const HELP = `Ti dico se si arrampica oggi, domani o dopodomani, in ${speech.list(REGIONS)}. `
   + 'Prova con: dove si arrampica domani in provincia di Lecco. Oppure: come sono le ferrate. ';
 const CREDITS = 'Falesie: © OpenStreetMap contributors (ODbL). Meteo: Open-Meteo.com (CC BY 4.0). '
@@ -18,17 +20,17 @@ const ssml = (s) => ({ type: 'SSML', ssml: `<speak>${escape(s)}</speak>` });
 
 /**
  * ask: a question, asked again when nobody answers.
- * listen: the microphone stays open for a follow-up, without a question: silence closes it.
+ * more: a short question after an answer, for a follow-up; not asked again, so silence closes it.
  */
-function reply(text, { ask, listen = false, card = false, attributes = {} } = {}) {
-  const response = { outputSpeech: ssml(ask ? `${text} ${ask}`.trim() : text), shouldEndSession: !ask && !listen };
+function reply(text, { ask, more = false, card = false, attributes = {} } = {}) {
+  const response = { outputSpeech: ssml([text, ask, more && MORE].filter(Boolean).join(' ')), shouldEndSession: !ask && !more };
   if (ask) response.reprompt = { outputSpeech: ssml(ask) };
   if (card) response.card = { type: 'Simple', title: 'Meteo falesie', content: `${text}\n\n${CREDITS}` };
   return { version: '1.0', sessionAttributes: attributes, response };
 }
 
 /** An answer, and what a follow-up ("e domenica?") needs to know about it. */
-const answer = (text, attributes) => reply(text, { card: true, listen: true, attributes: { ...attributes, answered: true } });
+const answer = (text, attributes) => reply(text, { card: true, more: true, attributes: { ...attributes, answered: true } });
 
 function createHandler({ load = createLoader(), config = require('./config.json'), clock = () => new Date(), log = console.error } = {}) {
   /** One paragraph per day asked, with what is missing said out loud. */
@@ -44,22 +46,6 @@ function createHandler({ load = createLoader(), config = require('./config.json'
   }
 
   const outOfRange = (attributes) => reply('Ho le previsioni solo per oggi, domani e dopodomani.', { ask: 'Per quale giorno?', attributes });
-
-  async function favourites(value, now) {
-    const wanted = new Set(config.favourites);
-    if (wanted.size === 0) return reply('Non hai ancora falesie preferite. Si aggiungono nel file di configurazione della skill.');
-    const found = new Map();
-    let data;
-    for (const region of REGIONS) {
-      if (found.size === wanted.size) break;
-      data = await load(region);
-      for (const c of data.crags) if (wanted.has(c.id)) found.set(c.id, c);
-    }
-    const chosen = config.favourites.filter((id) => found.has(id)).map((id) => found.get(id));
-    if (chosen.length === 0) return reply('Non trovo più le tue falesie preferite nei dati di cragcast.');
-    const text = overDays(data, value, now, (day) => `Le tue falesie ${dates.say(day, now)}. ${chosen.map((c) => speech.crag(c, day)).join(' ')}`);
-    return text ? answer(text, { topic: 'favourites', date: value }) : outOfRange({ topic: 'favourites' });
-  }
 
   async function conditions(slots, session, now) {
     const { heard, area: named } = fromSlot(slots.area);
@@ -84,10 +70,7 @@ function createHandler({ load = createLoader(), config = require('./config.json'
   /** "e domenica?", "e a Bergamo?": a place is always about crags, a day alone about the last topic. */
   async function followUp(slots, session, now) {
     const value = slots.date && slots.date.value;
-    if (value && !(slots.area && slots.area.value)) {
-      if (session.topic === 'ferrate') return ferrate(value, now);
-      if (session.topic === 'favourites') return favourites(value, now);
-    }
+    if (session.topic === 'ferrate' && value && !(slots.area && slots.area.value)) return ferrate(value, now);
     return conditions(slots, session, now);
   }
 
@@ -104,7 +87,7 @@ function createHandler({ load = createLoader(), config = require('./config.json'
       case 'ConditionsIntent': return conditions(slots, session, now);
       case 'FollowUpIntent': return followUp(slots, session, now);
       case 'FerrateIntent': return ferrate(slots.date && slots.date.value, now);
-      case 'FavouritesIntent': return favourites(slots.date && slots.date.value, now);
+      case 'AMAZON.YesIntent': return reply('', { ask: session.answered ? WHICH : ASK, attributes: { ...session, answered: undefined } });
       case 'AMAZON.HelpIntent': return reply(HELP.trim(), { ask: ASK });
       case 'AMAZON.NoIntent':
       case 'AMAZON.StopIntent':

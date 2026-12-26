@@ -147,25 +147,6 @@
           ]
         },
         {
-          "name": "FavouritesIntent",
-          "slots": [
-            {
-              "name": "date",
-              "type": "AMAZON.DATE"
-            }
-          ],
-          "samples": [
-            "le mie falesie",
-            "le mie falesie {date}",
-            "come sono le mie falesie",
-            "come sono le mie falesie {date}",
-            "le preferite",
-            "le preferite {date}",
-            "le mie preferite",
-            "le mie preferite {date}"
-          ]
-        },
-        {
           "name": "AMAZON.HelpIntent",
           "samples": []
         },
@@ -193,6 +174,10 @@
             "basta così",
             "a posto così"
           ]
+        },
+        {
+          "name": "AMAZON.YesIntent",
+          "samples": []
         }
       ],
       "types": [

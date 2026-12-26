@@ -8,7 +8,7 @@ main > section { margin: 0; padding-block: clamp(28px, 5vw, 56px); }
 .talk p { margin: 0; padding: 16px 20px; border-radius: 20px; max-width: 92%; line-height: 1.5; }
 .talk .me { justify-self: end; background: var(--nv-accent); color: var(--nv-on-accent); border-bottom-right-radius: 4px; }
 .talk .echo { background: var(--nv-surface); color: var(--nv-fg); border: 1px solid var(--nv-border); border-bottom-left-radius: 4px; }
-.talk figcaption { font-size: 14px; color: var(--nv-fg-muted); }
+.talk figcaption { margin: 0; text-align: left; font-size: 14px; color: var(--nv-fg-muted); }
 
 .ask { margin: 24px 0; }
 .ask div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 32px; padding: 16px 0; border-top: 1px solid var(--nv-border); }

@@ -6,7 +6,7 @@
 import skill from '../lambda/index.js';
 import verifier from '../lambda/lib/verify.js';
 
-const config = process.env.SKILL_CONFIG ? { home: null, favourites: [], ...JSON.parse(process.env.SKILL_CONFIG) } : undefined;
+const config = process.env.SKILL_CONFIG ? { home: null, ...JSON.parse(process.env.SKILL_CONFIG) } : undefined;
 const handler = skill.createHandler(config ? { config } : {});
 const verify = verifier.createVerifier({ skillId: process.env.ALEXA_SKILL_ID });
 

@@ -12,7 +12,6 @@ const [what, date] = process.argv.slice(2);
 const slots = { ...(date ? { date: { name: 'date', value: date } } : {}) };
 let request = { type: 'LaunchRequest' };
 if (what === 'ferrate') request = { type: 'IntentRequest', intent: { name: 'FerrateIntent', slots } };
-else if (what === 'preferite') request = { type: 'IntentRequest', intent: { name: 'FavouritesIntent', slots } };
 else if (what) request = { type: 'IntentRequest', intent: { name: 'ConditionsIntent', slots: { ...slots, area: { name: 'area', value: what } } } };
 
 handler({ version: '1.0', session: { new: true }, request })

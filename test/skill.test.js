@@ -25,7 +25,7 @@ const DATA = {
   ferrate: [{ id: 'f', name: 'Ferrata Uno', days: every(day('GO')) }, { id: 'g', name: 'Ferrata Due', days: every(day('NO_GO', ['fresh snow at the top'])) }],
 };
 
-const make = (over = {}) => createHandler({ load: async () => DATA, config: { home: null, favourites: [] }, clock: () => NOW, log: () => {}, ...over });
+const make = (over = {}) => createHandler({ load: async () => DATA, config: { home: null }, clock: () => NOW, log: () => {}, ...over });
 const intent = (name, slots = {}, attributes) => ({
   session: { attributes },
   request: { type: 'IntentRequest', intent: { name, slots: Object.fromEntries(Object.entries(slots).map(([k, value]) => [k, { name: k, value }])) } },
@@ -61,19 +61,23 @@ test('a missing half is asked for and then remembered', async () => {
   assert.match(said(await skill(intent('ConditionsIntent', { date: '2026-12-27' }, far.sessionAttributes))), /provincia di Lecco/);
 });
 
-test('after an answer it listens for a follow-up, without asking', async () => {
-  const skill = make({ config: { home: null, favourites: ['b'] } });
+test('after an answer it asks once for a follow-up', async () => {
+  const skill = make();
   const next = async (r, slots) => skill(intent('FollowUpIntent', slots, JSON.parse(JSON.stringify(r.sessionAttributes))));
   const lecco = await skill(intent('ConditionsIntent', { area: 'Lecco' }));
   assert.strictEqual(lecco.response.shouldEndSession, false);
   assert.strictEqual(lecco.response.reprompt, undefined);
+  assert.match(said(lecco), /Vuoi sapere altro\?<\/speak>$/);
+  assert.doesNotMatch(lecco.response.card.content, /Vuoi sapere altro/);
+  const yes = await skill(intent('AMAZON.YesIntent', {}, lecco.sessionAttributes));
+  assert.match(said(yes), /Per quale giorno, o per quale zona/);
+  assert.match(said(await next(yes, { date: '2026-12-28' })), /Dopodomani[\s\S]*provincia di Lecco/);
   const monday = await next(lecco, { date: '2026-12-28' });
   assert.match(said(monday), /Dopodomani, lunedì 28 dicembre, in provincia di Lecco/);
   assert.match(said(await next(monday, { area: 'Canzo' })), /Dopodomani, lunedì 28 dicembre, a Canzo/);
   const ferrate = await skill(intent('FerrateIntent'));
   assert.match(said(await next(ferrate, { date: '2026-12-28' })), /Dopodomani[\s\S]*Ferrata Uno/);
   assert.match(said(await next(ferrate, { area: 'Lecco' })), /provincia di Lecco/);
-  assert.match(said(await next(await skill(intent('FavouritesIntent')), { date: '2026-12-28' })), /Le tue falesie dopodomani/);
 });
 
 test('a day out of range keeps the topic', async () => {
@@ -99,13 +103,7 @@ test('a place without crags is refused, not guessed', async () => {
 test('opening: asks, or answers for home when it is set', async () => {
   const launch = { request: { type: 'LaunchRequest' } };
   assert.match(said(await make()(launch)), /Di quale provincia/);
-  assert.match(said(await make({ config: { home: 'p-LC', favourites: [] } })(launch)), /provincia di Lecco/);
-});
-
-test('favourites, in the order of the configuration', async () => {
-  assert.match(said(await make()(intent('FavouritesIntent'))), /Non hai ancora falesie preferite/);
-  const r = await make({ config: { home: null, favourites: ['c', 'gone', 'b'] } })(intent('FavouritesIntent'));
-  assert.match(said(r), /Parete Nera: no, freddo\. Massima meno 1 grado, .*Placca: si va/);
+  assert.match(said(await make({ config: { home: 'p-LC' } })(launch)), /provincia di Lecco/);
 });
 
 test('via ferratas', async () => {
@@ -150,6 +148,16 @@ test('slots: the resolved id wins over the words heard', () => {
   assert.strictEqual(fromSlot(slot('ER_SUCCESS_MATCH', 'p-LC')).area.name, 'Lecco');
   assert.strictEqual(fromSlot({ value: 'leco', resolutions: { resolutionsPerAuthority: [{ status: { code: 'ER_SUCCESS_NO_MATCH' } }] } }).area, null);
   assert.strictEqual(fromSlot({ value: 'Trentino Alto Adige' }).area.kind, 'region');
+});
+
+test('the store texts keep Amazon\'s limits, and the examples are phrases of the model', () => {
+  const { manifest } = require('../skill-package/skill.json');
+  const it = manifest.publishingInformation.locales['it-IT'];
+  assert.ok(it.summary.length <= 160 && it.description.length <= 4000 && it.name.length <= 50);
+  assert.strictEqual(it.examplePhrases.length, 3);
+  assert.doesNotMatch(it.summary + it.description, /alexa\.vercel\.app/); // Amazon: no "Alexa" in a domain the skill refers to
+  const samples = model.interactionModel.languageModel.intents.flatMap((i) => i.samples);
+  assert.ok(samples.includes('dove si arrampica {date} in provincia di {area}') && samples.includes('come sono le ferrate'));
 });
 
 test('the model and the code know the same places and intents', () => {

@@ -2,7 +2,12 @@
   "manifest": {
     "manifestVersion": "1.0",
     "apis": {
-      "custom": {}
+      "custom": {
+        "endpoint": {
+          "uri": "https://cragcast-alexa.vercel.app/api/alexa",
+          "sslCertificateType": "Wildcard"
+        }
+      }
     },
     "publishingInformation": {
       "category": "WEATHER",
@@ -10,12 +15,12 @@
         "IT"
       ],
       "isAvailableWorldwide": false,
-      "testingInstructions": "Say: chiedi a meteo falesie dove si arrampica domani in provincia di Lecco",
+      "testingInstructions": "No account is needed. Say: \"Alexa, apri meteo falesie\", then \"Lecco\", then \"e lunedì\" for another day. Or in one sentence: \"Alexa, chiedi a meteo falesie dove si arrampica domani in provincia di Lecco\". Forecasts cover today, tomorrow and the day after.",
       "locales": {
         "it-IT": {
           "name": "Meteo falesie",
           "summary": "Si arrampica domani? Le condizioni delle falesie in Lombardia, Piemonte e Trentino-Alto Adige.",
-          "description": "Chiedi dove si arrampica oggi, domani o dopodomani, per provincia o comune. Il giudizio viene da cragcast: meteo del giorno, pioggia dei due giorni prima ed esposizione della parete. È una stima, sul posto decidi tu. Falesie: OpenStreetMap contributors (ODbL). Meteo: Open-Meteo.com (CC BY 4.0).",
+          "description": "Meteo falesie ti dice dove si arrampica oggi, domani e dopodomani: quante falesie vanno bene, quante forse e quante no, con tre da cui partire.\n\nCopre 780 falesie in Lombardia, Piemonte e Trentino-Alto Adige, e le vie ferrate della Lombardia. Puoi chiedere per regione, provincia o comune.\n\nProva a dire:\n- \"Alexa, apri meteo falesie\"\n- \"Alexa, chiedi a meteo falesie dove si arrampica domani in provincia di Lecco\"\n- \"Alexa, chiedi a meteo falesie come sono le ferrate\"\n\nDopo la risposta puoi aggiungere solo \"e lunedì\" oppure \"e a Bergamo\".\n\nIl giudizio tiene conto del meteo del giorno, della pioggia dei due giorni prima e dell'esposizione della parete. È una stima automatica e non garantisce la sicurezza: sul posto controlla la roccia e decidi tu, e in inverno leggi il bollettino valanghe.\n\nLa skill non richiede account e non salva quello che chiedi.\n\nFalesie: OpenStreetMap contributors, licenza ODbL. Meteo: Open-Meteo.com, licenza CC BY 4.0. Progetto indipendente e open source.",
           "examplePhrases": [
             "Alexa, apri meteo falesie",
             "Alexa, chiedi a meteo falesie dove si arrampica domani in provincia di Lecco",
@@ -24,13 +29,18 @@
           "keywords": [
             "arrampicata",
             "falesie",
+            "falesia",
             "ferrate",
+            "vie ferrate",
+            "climbing",
+            "montagna",
             "meteo"
           ],
           "smallIconUri": "https://cragcast-alexa.vercel.app/icon-108.png",
           "largeIconUri": "https://cragcast-alexa.vercel.app/icon-512.png"
         }
-      }
+      },
+      "distributionMode": "PUBLIC"
     },
     "privacyAndCompliance": {
       "allowsPurchases": false,
