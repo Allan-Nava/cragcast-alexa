@@ -11,7 +11,7 @@ const ASK = 'Di quale provincia o comune vuoi sapere?';
 const MORE = 'Vuoi sapere altro?';
 const WHICH = 'Per quale giorno, o per quale zona?';
 const HELP = `Ti dico se si arrampica oggi, domani o dopodomani, in ${speech.list(REGIONS)}. `
-  + 'Prova con: dove si arrampica domani in provincia di Lecco. Oppure: come sono le ferrate. ';
+  + 'Prova con: dove si arrampica domani in provincia di Lecco. Oppure: qual è il giorno migliore ad Arco. O ancora: come sono le ferrate. ';
 const CREDITS = 'Falesie: © OpenStreetMap contributors (ODbL). Meteo: Open-Meteo.com (CC BY 4.0). '
   + 'Il giudizio è una stima: sul posto decidi tu.\nhttps://allan-nava.github.io/cragcast/';
 
@@ -48,6 +48,7 @@ function createHandler({ load = createLoader(), config = require('./config.json'
   const outOfRange = (attributes) => reply('Ho le previsioni solo per oggi, domani e dopodomani.', { ask: 'Per quale giorno?', attributes });
 
   async function conditions(slots, session, now) {
+    if (session.topic === 'best') return bestDay(slots, session, now); // the place it was waiting for
     const { heard, area: named } = fromSlot(slots.area);
     // A follow-up ("e domenica?", "Lecco") keeps the half of the question already given.
     const value = (slots.date && slots.date.value) || session.date;
@@ -65,6 +66,29 @@ function createHandler({ load = createLoader(), config = require('./config.json'
     const data = await load('Lombardia');
     const text = overDays(data, value, now, (day) => speech.ferrate(data, day, now));
     return text ? answer(text, { topic: 'ferrate', date: value }) : outOfRange({ topic: 'ferrate' });
+  }
+
+  async function bestDay(slots, session, now) {
+    const { heard, area: named } = fromSlot(slots.area);
+    const onFerrate = heard ? /ferrat/i.test(heard) : session.topic === 'ferrate';
+    if (heard && !named && !onFerrate) return reply(`Non conosco falesie a ${heard}. Copro ${speech.list(REGIONS)}.`, { ask: ASK, attributes: { topic: 'best' } });
+    const area = onFerrate ? null : named || byId.get(session.area) || byId.get(config.home);
+    if (!area && !onFerrate) return reply('', { ask: ASK, attributes: { topic: 'best' } });
+    const data = await load(onFerrate ? 'Lombardia' : area.region);
+    const days = dates.ahead(data.days, now);
+    if (days.length === 0) return reply('Non ho ancora le previsioni per i prossimi giorni. Riprova più tardi.');
+    const { day, text } = speech.bestDay(speech.subject(data, area), days, now);
+    // The day named is the one a "perché?" or an "e a Bergamo?" is about.
+    return answer([speech.staleness(data, now), text].filter(Boolean).join(' '), { ...(area ? { area: area.id } : { topic: 'ferrate' }), date: day });
+  }
+
+  /** "perché no?", about the answer just given. */
+  async function why(session, now) {
+    const area = session.topic === 'ferrate' ? null : byId.get(session.area);
+    if (!area && session.topic !== 'ferrate') return reply('', { ask: ASK, attributes: session });
+    const data = await load(area ? area.region : 'Lombardia');
+    const text = overDays(data, session.date, now, (day) => speech.why(speech.subject(data, area), day, now));
+    return text ? answer(text, session) : outOfRange(session);
   }
 
   /** "e domenica?", "e a Bergamo?": a place is always about crags, a day alone about the last topic. */
@@ -86,6 +110,8 @@ function createHandler({ load = createLoader(), config = require('./config.json'
     switch (request.intent.name) {
       case 'ConditionsIntent': return conditions(slots, session, now);
       case 'FollowUpIntent': return followUp(slots, session, now);
+      case 'BestDayIntent': return bestDay(slots, session, now);
+      case 'WhyIntent': return why(session, now);
       case 'FerrateIntent': return ferrate(slots.date && slots.date.value, now);
       case 'AMAZON.YesIntent': return reply('', { ask: session.answered ? WHICH : ASK, attributes: { ...session, answered: undefined } });
       case 'AMAZON.HelpIntent': return reply(HELP.trim(), { ask: ASK });

@@ -11,6 +11,13 @@ function today(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 
+/** The days still worth proposing: from 3 pm in Italy, today is not one of them. */
+function ahead(available, now) {
+  const hour = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', hour: '2-digit', hourCycle: 'h23' }).format(now));
+  const first = hour >= 15 ? addDays(today(now), 1) : today(now);
+  return available.filter((d) => d >= first);
+}
+
 /** Saturday and Sunday of an ISO week. */
 function weekend(year, week) {
   const jan4 = `${year}-01-04`; // always in ISO week 1
@@ -45,4 +52,4 @@ function say(day, now) {
   return near ? `${near}, ${long}` : long;
 }
 
-module.exports = { today, addDays, weekend, resolve, say };
+module.exports = { today, addDays, ahead, weekend, resolve, say };

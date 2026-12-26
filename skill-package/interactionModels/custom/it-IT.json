@@ -126,6 +126,69 @@
           ]
         },
         {
+          "name": "BestDayIntent",
+          "slots": [
+            {
+              "name": "area",
+              "type": "AREA"
+            }
+          ],
+          "samples": [
+            "qual è il giorno migliore",
+            "qual è il giorno migliore a {area}",
+            "qual è il giorno migliore ad {area}",
+            "qual è il giorno migliore in {area}",
+            "qual è il giorno migliore in provincia di {area}",
+            "il giorno migliore",
+            "il giorno migliore a {area}",
+            "il giorno migliore ad {area}",
+            "il giorno migliore in {area}",
+            "il giorno migliore in provincia di {area}",
+            "che giorno conviene",
+            "che giorno conviene a {area}",
+            "che giorno conviene ad {area}",
+            "che giorno conviene in {area}",
+            "che giorno conviene in provincia di {area}",
+            "quale giorno è meglio",
+            "quale giorno è meglio a {area}",
+            "quale giorno è meglio ad {area}",
+            "quale giorno è meglio in {area}",
+            "quale giorno è meglio in provincia di {area}",
+            "qual è il giorno migliore per arrampicare",
+            "qual è il giorno migliore per arrampicare a {area}",
+            "qual è il giorno migliore per arrampicare ad {area}",
+            "qual è il giorno migliore per arrampicare in {area}",
+            "qual è il giorno migliore per arrampicare in provincia di {area}",
+            "quando conviene arrampicare",
+            "quando conviene arrampicare a {area}",
+            "quando conviene arrampicare ad {area}",
+            "quando conviene arrampicare in {area}",
+            "quando conviene arrampicare in provincia di {area}",
+            "quando si arrampica",
+            "quando si arrampica a {area}",
+            "quando si arrampica ad {area}",
+            "quando si arrampica in {area}",
+            "quando si arrampica in provincia di {area}",
+            "qual è il giorno migliore per {area}",
+            "il giorno migliore per {area}"
+          ]
+        },
+        {
+          "name": "WhyIntent",
+          "slots": [],
+          "samples": [
+            "perché",
+            "perché no",
+            "e perché",
+            "come mai",
+            "per quale motivo",
+            "qual è il motivo",
+            "cosa c'è che non va",
+            "perché non si arrampica",
+            "perché non si va"
+          ]
+        },
+        {
           "name": "FerrateIntent",
           "slots": [
             {

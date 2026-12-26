@@ -9,6 +9,8 @@
 - A logo, `public/logo.svg`: cragcast's crag inside a speech bubble, with the skill's icons and a social card.
 - Follow-ups: after an answer the skill asks *Vuoi sapere altro?*, and *e domenica?* or *e a Bergamo?*
   keeps the place, the day or the topic of the question before.
+- *Qual è il giorno migliore?* compares the days, for a place or the via ferratas; *perché no?* gives the
+  reasons behind the last answer.
 - `skill-package/` is sent to Amazon by a workflow at every push that changes it, once a token is set.
 - The store's texts and icons, ready for a beta test.
 

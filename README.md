@@ -21,13 +21,14 @@ Italian phrases still have to meet a real voice.
 | *Alexa, apri meteo falesie* | a question: which province or municipality |
 | *…dove si arrampica domani in provincia di Lecco* | how many crags are a yes, and three of them |
 | *…com'è Arco questo weekend* | the same, day by day |
+| *…qual è il giorno migliore ad Arco* | the three days compared; from 3 pm, without today |
 | *…come sono le ferrate* | Lombardy's via ferratas |
 
 Every question but the first starts with *Alexa, chiedi a meteo falesie…*. Without a day, the answer
 is about tomorrow.
 
 After an answer it asks *Vuoi sapere altro?*: *e domenica?* or *e a Bergamo?* is enough, the rest is
-remembered. Say nothing, or *grazie*, and it closes.
+remembered. *Perché no?* gives the reasons, *qual è il giorno migliore* compares the days. Say nothing, or *grazie*, and it closes.
 
 An answer sounds like this:
 

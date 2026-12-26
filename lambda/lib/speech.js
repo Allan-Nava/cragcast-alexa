@@ -105,10 +105,52 @@ function ferrate(data, day, now) {
   return `${open}: si va in ${go.length} su ${all.length}, forse in ${maybe.length}. Per esempio: ${names.join('; ')}.`;
 }
 
+/** What a comparison or a "why" is about: the crags of a place, or the via ferratas. */
+const subject = (data, a) => (a ? { items: data.crags.filter((c) => contains(a, c)), place: where(a) }
+  : { items: data.ferrate || [], place: 'per le vie ferrate in Lombardia' });
+
+/** The day with the most "go", then the most "maybe". { day, text }: the verdicts are cragcast's, only counted here. */
+function bestDay({ items, place }, days, now) {
+  const n = (day, v) => items.filter((c) => c.days[day].verdict === v).length;
+  const ranked = days.map((day) => ({ day, go: n(day, 'GO'), maybe: n(day, 'MAYBE') }))
+    .sort((a, b) => b.go - a.go || b.maybe - a.maybe || (a.day < b.day ? -1 : 1));
+  const top = ranked[0];
+  const near = (d) => say(d, now).split(',')[0];
+  if (top.go + top.maybe === 0) {
+    const why = commonReason(items.flatMap((c) => days.map((d) => c.days[d])));
+    return { day: top.day, text: `${capital(place)}, nei giorni che vedo è tutto da evitare.${why ? ` Il motivo più comune: ${why}.` : ''}` };
+  }
+  const score = (r) => (items.length === 1 ? VERDICT_IT[r.go ? 'GO' : r.maybe ? 'MAYBE' : 'NO_GO']
+    : r.go ? `si va in ${r.go} su ${items.length}` : r.maybe ? `nessun sì, forse in ${r.maybe} su ${items.length}` : 'tutto da evitare');
+  const same = ranked.filter((r) => r.go === top.go && r.maybe === top.maybe);
+  const rest = ranked.filter((r) => !same.includes(r));
+  const head = same.length > 1 ? `${list(same.map((r) => near(r.day)))} si equivalgono: ${score(top)}.`
+    : `${top.go ? 'il giorno migliore' : 'il meno peggio'} è ${say(top.day, now)}: ${score(top)}.`;
+  const why = commonReason(rest.flatMap((r) => items.map((c) => c.days[r.day]).filter((d) => d.verdict !== 'GO')));
+  return {
+    day: top.day,
+    text: [`${capital(place)}, ${head}`, ...rest.map((r) => `${capital(near(r.day))}: ${score(r)}.`), rest.length && why ? `Pesa soprattutto: ${why}.` : '']
+      .filter(Boolean).join(' '),
+  };
+}
+
+/** What keeps the others from being a "go", most common first. */
+function why({ items, place }, day, now) {
+  const open = `${capital(say(day, now))}, ${place}`;
+  const held = items.map((c) => c.days[day]).filter((d) => d.verdict !== 'GO');
+  if (held.length === 0) return `${open}, ${items.length === 1 ? 'è un sì' : 'sono tutte un sì'}: non pesa niente.`;
+  const count = new Map();
+  for (const d of held) for (const r of reasons(d)) count.set(r, (count.get(r) || 0) + 1);
+  const top = [...count].sort((a, b) => b[1] - a[1]).slice(0, 3);
+  if (top.length === 0) return `${open}, i dati non dicono il motivo.`;
+  if (items.length === 1) return `${open}: ${list(top.map(([r]) => r))}.`;
+  return `${open}, ${held.length} su ${items.length} non ${held.length === 1 ? 'è un sì' : 'sono un sì'}: ${top.map(([r, n]) => `${r}, in ${n}`).join('; ')}.`;
+}
+
 /** A warning when the data is old, or ''. */
 function staleness(data, now) {
   const hours = Math.floor((now - new Date(data.generatedAt)) / 3600000);
   return hours >= STALE_HOURS ? `Attenzione, i dati sono di ${hours} ore fa.` : '';
 }
 
-module.exports = { REASON_IT, area, crag, ferrate, staleness, list };
+module.exports = { REASON_IT, area, bestDay, crag, ferrate, staleness, subject, why, list };

@@ -38,12 +38,12 @@ The code is tested and deployed; what is missing is a real voice asking a real d
   is not repeated; the place, the day and the topic (crags, via ferratas) are remembered; noise,
   silence or "grazie" closes it. How it feels on a real Echo is part of CA-5.
   <!-- ca: prio=high size=M labels=voice ver=main -->
-- [ ] **CA-8 — The best day**: "qual è il giorno migliore in provincia di Lecco" compares the three
-  days and names one, with the reason. The verdicts stay cragcast's; only the comparison is
-  made here. <!-- ca: prio=high size=M labels=voice -->
-- [ ] **CA-9 — Why not**: "perché no?" after an answer says what holds the crags back, such as the
-  rain of the days before or the wind, from the reason codes cragcast already gives.
-  <!-- ca: prio=med size=S labels=voice -->
+- [x] **CA-8 — The best day**: "qual è il giorno migliore in provincia di Lecco" compares the days and
+  names one, or says they are the same, with what weighs on the others. The verdicts stay cragcast's;
+  only the count is made here. From 3 pm today is left out. Works for the via ferratas too.
+  <!-- ca: prio=high size=M labels=voice ver=main -->
+- [x] **CA-9 — Why not**: "perché no?" after an answer gives up to three reasons, with how many crags
+  each holds back, from cragcast's reason codes. <!-- ca: prio=med size=S labels=voice ver=main -->
 - [ ] **CA-10 — In a routine**: check that an Alexa routine can open the skill, for instance on
   Friday evening, and document the steps. It is the closest thing to a notification that needs no
   permission. <!-- ca: prio=med size=S labels=docs -->

@@ -80,6 +80,40 @@ test('after an answer it asks once for a follow-up', async () => {
   assert.match(said(await next(ferrate, { area: 'Lecco' })), /provincia di Lecco/);
 });
 
+test('the best day: counted from the verdicts, today only until 3 pm', async () => {
+  const d = (...v) => Object.fromEntries(DAYS.map((x, i) => [x, day(v[i], v[i] === 'GO' ? [] : ['cold'])]));
+  const crags = [['GO', 'GO', 'NO_GO'], ['GO', 'MAYBE', 'NO_GO']].map((v, i) => ({ ...crag(`x${i}`, `X${i}`, 'Barzio', 'LC', null), days: d(...v) }));
+  const load = async () => ({ ...DATA, crags });
+  const morning = await make({ load })(intent('BestDayIntent', { area: 'Lecco' }));
+  assert.match(said(morning), /In provincia di Lecco, il giorno migliore è oggi, sabato 26 dicembre: si va in 2 su 2\. Domani: si va in 1 su 2\. Dopodomani: tutto da evitare\. Pesa soprattutto: freddo\./);
+  assert.strictEqual(morning.sessionAttributes.date, '2026-12-26');
+  const evening = make({ load, clock: () => new Date('2026-12-26T15:00:00Z') });
+  assert.match(said(await evening(intent('BestDayIntent', { area: 'Lecco' }))), /è domani, domenica 27 dicembre: si va in 1 su 2\. Dopodomani/);
+  const same = await make()(intent('BestDayIntent', { area: 'Lecco' }));
+  assert.match(said(same), /oggi, domani e dopodomani si equivalgono: si va in 2 su 3\. Vuoi/);
+  const none = async () => ({ ...DATA, crags: [crag('n', 'N', 'Barzio', 'LC', day('NO_GO', ['cold']))] });
+  assert.match(said(await make({ load: none })(intent('BestDayIntent', { area: 'Lecco' }))), /tutto da evitare\. Il motivo più comune: freddo/);
+});
+
+test('the best day asks for the place, and knows the via ferratas', async () => {
+  const skill = make();
+  const first = await skill(intent('BestDayIntent'));
+  assert.match(said(first), /Di quale provincia/);
+  assert.match(said(await skill(intent('ConditionsIntent', { area: 'Canzo' }, first.sessionAttributes))), /A Canzo, .*si equivalgono: forse/);
+  assert.match(said(await skill(intent('BestDayIntent', { area: 'le ferrate' }))), /vie ferrate in Lombardia/);
+  assert.match(said(await skill(intent('BestDayIntent', {}, { topic: 'ferrate' }))), /vie ferrate in Lombardia/);
+  assert.match(said(await skill(intent('BestDayIntent', { area: 'Roma' }))), /Non conosco falesie a Roma/);
+});
+
+test('why: the reasons behind the last answer', async () => {
+  const skill = make();
+  const lecco = await skill(intent('ConditionsIntent', { area: 'Lecco' }));
+  assert.match(said(await skill(intent('WhyIntent', {}, lecco.sessionAttributes))), /Domani, domenica 27 dicembre, in provincia di Lecco, 1 su 3 non è un sì: freddo, in 1\./);
+  assert.match(said(await skill(intent('WhyIntent', {}, { topic: 'ferrate', answered: true }))), /neve fresca in cima, in 1/);
+  assert.match(said(await skill(intent('WhyIntent', {}, { area: 'm-CO-canzo' }))), /a Canzo: vento forte\./);
+  assert.match(said(await skill(intent('WhyIntent'))), /Di quale provincia/);
+});
+
 test('a day out of range keeps the topic', async () => {
   const skill = make();
   const far = await skill(intent('FerrateIntent', { date: '2027-01-20' }));
