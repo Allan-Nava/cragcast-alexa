@@ -31,7 +31,7 @@ The first release: a real voice asks a real device, and gets a right answer.
 - [x] **CA-6 — Release v0.1.0**: the README says it runs on a real Echo; changelog, tag and GitHub
   release, with the Lambda zip attached. <!-- ca: prio=med size=S labels=ci,docs ver=0.1.0 -->
 
-## v0.2.0 — A conversation, not a question <!-- ms: phase=now -->
+## v0.2.0 — A conversation, not a question <!-- ms: phase=shipped -->
 
 - [x] **CA-7 — Follow-up questions**: after an answer the session closed, so "e domenica?" or "e a
   Bergamo?" needed the whole phrase again. Done: one short question keeps the microphone open, and
@@ -44,15 +44,15 @@ The first release: a real voice asks a real device, and gets a right answer.
   <!-- ca: prio=high size=M labels=voice ver=0.1.0 -->
 - [x] **CA-9 — Why not**: "perché no?" after an answer gives up to three reasons, with how many crags
   each holds back, from cragcast's reason codes. <!-- ca: prio=med size=S labels=voice ver=0.1.0 -->
+- [x] **CA-11 — Places that follow cragcast**: a weekly workflow rebuilds the places, tests, commits and
+  sends the model to Amazon, with nobody's computer involved. It stops, and says so, when more than
+  one place in twenty is gone at once. <!-- ca: prio=med size=S labels=data,ci ver=0.2.0 -->
+
+## v0.3.0 — Useful to other climbers <!-- ms: phase=now -->
+
 - [ ] **CA-10 — In a routine**: check that an Alexa routine can open the skill, for instance on
   Friday evening, and document the steps. It is the closest thing to a notification that needs no
   permission. <!-- ca: prio=med size=S labels=docs -->
-- [x] **CA-11 — Places that follow cragcast**: a weekly workflow rebuilds the places, tests, commits and
-  sends the model to Amazon, with nobody's computer involved. It stops, and says so, when more than
-  one place in twenty is gone at once. <!-- ca: prio=med size=S labels=data,ci ver=main -->
-
-## v0.3.0 — Useful to other climbers <!-- ms: phase=later -->
-
 - [ ] **CA-12 — Favourites per person**: the first version had one list for everybody and was removed.
   It takes a place to store each person's choice, for free, and a privacy page, because then the
   skill keeps data. <!-- ca: prio=low size=L labels=data,voice -->

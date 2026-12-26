@@ -11,8 +11,8 @@
 | Milestone | Phase | Progress | Open | Shipped |
 |---|---|---|---|---|
 | **v0.1.0 — It answers on a real Echo** | shipped | `##########` 100% | 0 | 6 |
-| **v0.2.0 — A conversation, not a question** | now | `########..` 80% | 1 | 4 |
-| **v0.3.0 — Useful to other climbers** | later | `##........` 20% | 4 | 1 |
+| **v0.2.0 — A conversation, not a question** | shipped | `##########` 100% | 0 | 4 |
+| **v0.3.0 — Useful to other climbers** | now | `##........` 17% | 5 | 1 |
 
 ## v0.1.0 — It answers on a real Echo
 
@@ -28,11 +28,11 @@
 - [x] **CA-7** — Follow-up questions · high · M · voice · `0.1.0`
 - [x] **CA-8** — The best day · high · M · voice · `0.1.0`
 - [x] **CA-9** — Why not · med · S · voice · `0.1.0`
-- [ ] **CA-10** — In a routine · med · S · docs
-- [x] **CA-11** — Places that follow cragcast · med · S · data, ci · `main`
+- [x] **CA-11** — Places that follow cragcast · med · S · data, ci · `0.2.0`
 
 ## v0.3.0 — Useful to other climbers
 
+- [ ] **CA-10** — In a routine · med · S · docs
 - [ ] **CA-12** — Favourites per person · low · L · data, voice
 - [x] **CA-15** — The phrases deploy themselves · high · M · ci, hosting · `0.1.0`
 - [ ] **CA-16** — Beta test · med · S · hosting, docs

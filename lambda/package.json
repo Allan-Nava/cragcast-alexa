@@ -1,6 +1,6 @@
 {
   "name": "cragcast-alexa",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Alexa skill, in Italian, that reads cragcast's climbing conditions aloud",
   "main": "index.js",
