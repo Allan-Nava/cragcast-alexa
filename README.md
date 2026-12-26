@@ -11,8 +11,8 @@ GitHub Pages every three hours.
 
 **What it is, in Italian:** <https://cragcast-alexa.vercel.app/>
 
-**Status: 0.1.0, not tried on a real Echo yet.** It answers in Alexa's simulator, on the live data; the
-Italian phrases still have to meet a real voice.
+**Status: 0.1.0.** It answers by voice on a real Echo, as a private skill; it is not in the Alexa store.
+A place the Echo mishears is worth an [issue](https://github.com/Allan-Nava/cragcast-alexa/issues).
 
 ## What you can ask
 

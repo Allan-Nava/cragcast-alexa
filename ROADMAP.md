@@ -4,37 +4,37 @@
 
 > This page is **generated** from [BACKLOG.md](BACKLOG.md), the single source of truth for planned work. Regenerate it with `npx backlogsync roadmap` after editing the backlog — CI fails when the two disagree.
 
-**16 items · 8 shipped · 8 open · 3 milestones.**
+**16 items · 10 shipped · 6 open · 3 milestones.**
 
 ## At a glance
 
 | Milestone | Phase | Progress | Open | Shipped |
 |---|---|---|---|---|
-| **v0.1.0 — It answers on a real Echo** | now | `#######...` 67% | 2 | 4 |
-| **v0.2.0 — A conversation, not a question** | next | `######....` 60% | 2 | 3 |
+| **v0.1.0 — It answers on a real Echo** | shipped | `##########` 100% | 0 | 6 |
+| **v0.2.0 — A conversation, not a question** | now | `######....` 60% | 2 | 3 |
 | **v0.3.0 — Useful to other climbers** | later | `##........` 20% | 4 | 1 |
 
 ## v0.1.0 — It answers on a real Echo
 
-- [x] **CA-1** — The skill · high · M · voice, data · `main`
-- [x] **CA-2** — Hosted for free · high · M · hosting · `main`
-- [x] **CA-3** — A page and a logo · med · S · docs · `main`
-- [x] **CA-4** — First answer from Alexa · high · S · hosting · `main`
-- [ ] **CA-5** — Every phrase tried by voice · high · M · voice
-- [ ] **CA-6** — Release v0.1.0 · med · S · ci, docs
+- [x] **CA-1** — The skill · high · M · voice, data · `0.1.0`
+- [x] **CA-2** — Hosted for free · high · M · hosting · `0.1.0`
+- [x] **CA-3** — A page and a logo · med · S · docs · `0.1.0`
+- [x] **CA-4** — First answer from Alexa · high · S · hosting · `0.1.0`
+- [x] **CA-5** — Tried by voice · high · M · voice · `0.1.0`
+- [x] **CA-6** — Release v0.1.0 · med · S · ci, docs · `0.1.0`
 
 ## v0.2.0 — A conversation, not a question
 
-- [x] **CA-7** — Follow-up questions · high · M · voice · `main`
-- [x] **CA-8** — The best day · high · M · voice · `main`
-- [x] **CA-9** — Why not · med · S · voice · `main`
+- [x] **CA-7** — Follow-up questions · high · M · voice · `0.1.0`
+- [x] **CA-8** — The best day · high · M · voice · `0.1.0`
+- [x] **CA-9** — Why not · med · S · voice · `0.1.0`
 - [ ] **CA-10** — In a routine · med · S · docs
 - [ ] **CA-11** — Places that follow cragcast · med · S · data, ci
 
 ## v0.3.0 — Useful to other climbers
 
 - [ ] **CA-12** — Favourites per person · low · L · data, voice
-- [x] **CA-15** — The phrases deploy themselves · high · M · ci, hosting · `main`
+- [x] **CA-15** — The phrases deploy themselves · high · M · ci, hosting · `0.1.0`
 - [ ] **CA-16** — Beta test · med · S · hosting, docs
 - [ ] **CA-13** — Someone else installs it · med · S · docs
 - [ ] **CA-14** — Decide on the Alexa store · low · M · hosting, voice
