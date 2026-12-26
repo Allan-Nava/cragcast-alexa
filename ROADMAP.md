@@ -4,14 +4,14 @@
 
 > This page is **generated** from [BACKLOG.md](BACKLOG.md), the single source of truth for planned work. Regenerate it with `npx backlogsync roadmap` after editing the backlog — CI fails when the two disagree.
 
-**16 items · 10 shipped · 6 open · 3 milestones.**
+**16 items · 11 shipped · 5 open · 3 milestones.**
 
 ## At a glance
 
 | Milestone | Phase | Progress | Open | Shipped |
 |---|---|---|---|---|
 | **v0.1.0 — It answers on a real Echo** | shipped | `##########` 100% | 0 | 6 |
-| **v0.2.0 — A conversation, not a question** | now | `######....` 60% | 2 | 3 |
+| **v0.2.0 — A conversation, not a question** | now | `########..` 80% | 1 | 4 |
 | **v0.3.0 — Useful to other climbers** | later | `##........` 20% | 4 | 1 |
 
 ## v0.1.0 — It answers on a real Echo
@@ -29,7 +29,7 @@
 - [x] **CA-8** — The best day · high · M · voice · `0.1.0`
 - [x] **CA-9** — Why not · med · S · voice · `0.1.0`
 - [ ] **CA-10** — In a routine · med · S · docs
-- [ ] **CA-11** — Places that follow cragcast · med · S · data, ci
+- [x] **CA-11** — Places that follow cragcast · med · S · data, ci · `main`
 
 ## v0.3.0 — Useful to other climbers
 

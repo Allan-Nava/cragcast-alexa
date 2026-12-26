@@ -2,7 +2,8 @@
 // Rebuilds lambda/areas.json and the AREA slot of the interaction model from cragcast's data,
 // so that the places Alexa can hear and the places the code knows are the same list.
 //
-//   npm run areas
+//   npm run areas              writes both files, and lists what changed
+//   npm run areas -- --force   also when many places are gone at once
 
 const fs = require('fs');
 const path = require('path');
@@ -36,10 +37,32 @@ function build(files) {
   return [...areas.values()].sort((a, b) => (a.id < b.id ? -1 : 1));
 }
 
+/** What changed between two lists of areas, one line each; empty when they are the same. */
+function diff(before, after) {
+  const line = (a) => `${a.name} (${a.id})`;
+  const index = (areas) => new Map(areas.map((a) => [a.id, a]));
+  const [old, now] = [index(before), index(after)];
+  return [
+    ...after.filter((a) => !old.has(a.id)).map((a) => `new: ${line(a)}`),
+    ...before.filter((a) => !now.has(a.id)).map((a) => `gone: ${line(a)}`),
+    ...after.filter((a) => old.has(a.id) && JSON.stringify(a) !== JSON.stringify(old.get(a.id))).map((a) => `changed: ${line(a)}`),
+  ];
+}
+
+/** More than one place in twenty gone looks like broken data, not like cragcast's usual changes. */
+const tooMany = (before, changes) => changes.filter((c) => c.startsWith('gone: ')).length > before.length / 20;
+
 async function main() {
   const files = [];
   for (const [region, file] of Object.entries(FILES)) files.push([region, await getJson(BASE + file, 30000)]);
   const areas = build(files);
+  const before = require('../lambda/areas.json');
+  const changes = diff(before, JSON.parse(JSON.stringify(areas)));
+  if (changes.length === 0) { console.log(`${areas.length} areas, nothing to change`); return; }
+  console.log(changes.map((c) => `- ${c}`).join('\n'));
+  if (tooMany(before, changes) && !process.argv.includes('--force')) {
+    throw new Error('too many places gone at once: cragcast\'s data may be incomplete. Nothing written; --force writes anyway.');
+  }
   fs.writeFileSync(path.join(ROOT, 'lambda/areas.json'), `${JSON.stringify(areas, null, 1)}\n`);
   const model = JSON.parse(fs.readFileSync(MODEL, 'utf8'));
   model.interactionModel.languageModel.types.find((t) => t.name === 'AREA').values = areas.map((a) => ({
@@ -49,5 +72,5 @@ async function main() {
   console.log(`${areas.length} areas: ${['region', 'province', 'municipality'].map((k) => `${areas.filter((a) => a.kind === k).length} ${k}`).join(', ')}`);
 }
 
-if (require.main === module) main().catch((e) => { console.error(e); process.exit(1); });
-module.exports = { build };
+if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
+module.exports = { build, diff, tooMany };

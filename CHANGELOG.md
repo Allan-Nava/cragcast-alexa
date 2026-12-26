@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Added
+- The places follow cragcast by themselves: a weekly workflow rebuilds the list, tests, commits, and sends
+  the model to Amazon. It stops when too many places are gone at once.
+
 ## [0.1.0] - 2026-12-26
 
 First release.

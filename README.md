@@ -139,7 +139,8 @@ about the via ferratas.
   speech recognition; provinces and municipalities are not.
 - **Which crags are named first:** those whose aspect is known, then the drier, then the warmer.
 - **Data older than 12 hours is announced.** If GitHub Pages does not answer, the skill says so.
-- `npm run areas` rebuilds the list of places, in the code and in the model, when cragcast adds some.
+- `npm run areas` rebuilds the list of places, in the code and in the model, when cragcast adds some. A weekly
+  workflow does it alone: it rebuilds, tests, commits and sends the model to Amazon.
 
 `npm test` runs the tests, with Node 16.17 or later; there is nothing to install.
 

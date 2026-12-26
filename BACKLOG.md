@@ -47,9 +47,9 @@ The first release: a real voice asks a real device, and gets a right answer.
 - [ ] **CA-10 — In a routine**: check that an Alexa routine can open the skill, for instance on
   Friday evening, and document the steps. It is the closest thing to a notification that needs no
   permission. <!-- ca: prio=med size=S labels=docs -->
-- [ ] **CA-11 — Places that follow cragcast**: a weekly job that rebuilds `areas.json` and fails when
-  it differs from the committed one. The model still has to be pasted in the console by hand, so
-  the failure says so. <!-- ca: prio=med size=S labels=data,ci -->
+- [x] **CA-11 — Places that follow cragcast**: a weekly workflow rebuilds the places, tests, commits and
+  sends the model to Amazon, with nobody's computer involved. It stops, and says so, when more than
+  one place in twenty is gone at once. <!-- ca: prio=med size=S labels=data,ci ver=main -->
 
 ## v0.3.0 — Useful to other climbers <!-- ms: phase=later -->
 

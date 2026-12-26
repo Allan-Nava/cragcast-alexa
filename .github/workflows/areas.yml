@@ -1,0 +1,43 @@
+# cragcast adds crags over time, and with them places the skill has never heard of. Every week this
+# rebuilds the list, tests it, commits it, and sends the model to Amazon; Vercel deploys the commit.
+# It fails, and GitHub e-mails it, when the tests fail or too many places are gone at once.
+name: Places
+
+on:
+  schedule:
+    - cron: '23 6 * * 1' # Mondays
+  workflow_dispatch:
+
+permissions:
+  contents: write # the commit
+  actions: write # starting skill.yml: a push made with the job's own token starts no workflow
+
+concurrency:
+  group: places
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the maintainer's name and address are read from the history
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: |
+          set -o pipefail
+          npm run --silent areas | tee -a "$GITHUB_STEP_SUMMARY"
+      - run: npm test
+      - name: Commit, and send the model to Amazon
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "$(git log -1 --author='^Allan Nava <' --format=%an)"
+          git config user.email "$(git log -1 --author='^Allan Nava <' --format=%ae)"
+          git commit -am "Places: follow cragcast"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          gh workflow run skill.yml --ref "$GITHUB_REF_NAME"
