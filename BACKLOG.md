@@ -56,9 +56,9 @@ The code is tested and deployed; what is missing is a real voice asking a real d
 - [ ] **CA-12 — Favourites per person**: the first version had one list for everybody and was removed.
   It takes a place to store each person's choice, for free, and a privacy page, because then the
   skill keeps data. <!-- ca: prio=low size=L labels=data,voice -->
-- [ ] **CA-15 — The phrases deploy themselves**: a workflow sends `skill-package/` to Amazon at every
-  push that changes it. Written and tested up to the login; done when a run with the real token
-  succeeds. <!-- ca: prio=high size=M labels=ci,hosting -->
+- [x] **CA-15 — The phrases deploy themselves**: a workflow sends `skill-package/` to Amazon at every
+  push that changes it. Done: the first run with the real token updated the manifest and the model.
+  <!-- ca: prio=high size=M labels=ci,hosting ver=main -->
 - [ ] **CA-16 — Beta test**: the Distribution page complete, Amazon's validation green, and a few
   climbers invited, for 90 days. <!-- ca: prio=med size=S labels=hosting,docs -->
 - [ ] **CA-13 — Someone else installs it**: a climber who did not write the skill follows the page

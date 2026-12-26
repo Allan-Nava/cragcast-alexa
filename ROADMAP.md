@@ -4,7 +4,7 @@
 
 > This page is **generated** from [BACKLOG.md](BACKLOG.md), the single source of truth for planned work. Regenerate it with `npx backlogsync roadmap` after editing the backlog — CI fails when the two disagree.
 
-**16 items · 5 shipped · 11 open · 3 milestones.**
+**16 items · 6 shipped · 10 open · 3 milestones.**
 
 ## At a glance
 
@@ -12,7 +12,7 @@
 |---|---|---|---|---|
 | **v0.1.0 — It answers on a real Echo** | now | `#######...` 67% | 2 | 4 |
 | **v0.2.0 — A conversation, not a question** | next | `##........` 20% | 4 | 1 |
-| **v0.3.0 — Useful to other climbers** | later | `..........` 0% | 5 | 0 |
+| **v0.3.0 — Useful to other climbers** | later | `##........` 20% | 4 | 1 |
 
 ## v0.1.0 — It answers on a real Echo
 
@@ -34,7 +34,7 @@
 ## v0.3.0 — Useful to other climbers
 
 - [ ] **CA-12** — Favourites per person · low · L · data, voice
-- [ ] **CA-15** — The phrases deploy themselves · high · M · ci, hosting
+- [x] **CA-15** — The phrases deploy themselves · high · M · ci, hosting · `main`
 - [ ] **CA-16** — Beta test · med · S · hosting, docs
 - [ ] **CA-13** — Someone else installs it · med · S · docs
 - [ ] **CA-14** — Decide on the Alexa store · low · M · hosting, voice
