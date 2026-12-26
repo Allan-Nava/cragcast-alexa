@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meteo falesie — chiedi ad Alexa se domani si arrampica</title>
+<meta name="description" content="Una skill Alexa gratuita e open source che dice dove si arrampica oggi, domani e dopodomani in Lombardia, Piemonte e Trentino-Alto Adige. Come si usa e come metterla sul tuo Echo.">
+<meta name="author" content="Allan Nava">
+<link rel="canonical" href="https://cragcast-alexa.vercel.app/">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Meteo falesie — chiedi ad Alexa se domani si arrampica">
+<meta property="og:description" content="Le condizioni di 780 falesie, a voce. Skill Alexa gratuita e open source.">
+<meta property="og:url" content="https://cragcast-alexa.vercel.app/">
+<meta property="og:locale" content="it_IT">
+<script>
+(function () {
+  try {
+    var t = localStorage.getItem('nv-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.css">
+<link rel="stylesheet" href="/site.css">
+<script defer src="https://cdn.jsdelivr.net/gh/Allan-Nava/nava-ui@v0.11.0/dist/nava-ui.min.js"></script>
+</head>
+<body>
+<a class="nv-skip-link" href="#main">Vai al contenuto</a>
+
+<header class="nv-nav">
+  <div class="nv-nav__inner">
+    <a class="nv-nav__brand" href="/">
+      <img class="nv-nav__avatar" src="/logo.svg" alt="" width="30" height="30">
+      <span class="nv-nav__name">Meteo falesie</span>
+    </a>
+    <ul class="nv-nav__links">
+      <li><a class="nv-nav__link" href="#frasi">Cosa chiedere</a></li>
+      <li><a class="nv-nav__link" href="#installa">Installa</a></li>
+      <li><a class="nv-nav__link" href="https://github.com/Allan-Nava/cragcast-alexa">GitHub</a></li>
+    </ul>
+    <button class="nv-nav__icon" type="button" data-nv-theme-toggle aria-label="Cambia tema">
+      <svg class="nv-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="nv-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="nv-wrap nv-wrap--large" id="main">
+
+  <section class="hero">
+    <div class="nv-lede">
+      <h1 class="nv-lede__title">Alexa, domani si arrampica?</h1>
+      <p class="nv-lede__sub">Meteo falesie è una skill che risponde a voce: dove si va, dove forse e dove no, per 780 falesie in Lombardia, Piemonte e Trentino-Alto Adige. È gratuita e open source.</p>
+      <div class="actions">
+        <a class="nv-button nv-button--primary" href="#installa">Mettila sul tuo Echo</a>
+        <a class="nv-button" href="https://allan-nava.github.io/cragcast/">Apri la mappa</a>
+      </div>
+    </div>
+    <figure class="talk">
+      <p class="me">Alexa, chiedi a meteo falesie dove si arrampica domani in provincia di Lecco</p>
+      <p class="echo">Domani, domenica 27 dicembre, in provincia di Lecco, si va in 47 falesie su 48, forse in 1. Per esempio: Placca del Bhikku, a Barzio; Lagoland, a Varenna; Sass Negher, a Colico.</p>
+      <figcaption>Risposta della skill con i dati del 26 dicembre 2026.</figcaption>
+    </figure>
+  </section>
+
+  <section aria-labelledby="frasi">
+    <h2 id="frasi">Cosa puoi chiedere</h2>
+    <p class="lead">Inizia con «Alexa, chiedi a meteo falesie…» e continua così. Se non dici il giorno, risponde per domani.</p>
+    <dl class="ask">
+      <div><dt>…dove si arrampica sabato in provincia di Bergamo</dt><dd>Quante falesie vanno bene, e tre da cui partire.</dd></div>
+      <div><dt>…com'è Arco questo weekend</dt><dd>Lo stesso per un comune, un giorno alla volta.</dd></div>
+      <div><dt>…come sono le ferrate</dt><dd>Le vie ferrate della Lombardia.</dd></div>
+      <div><dt>…come sono le mie falesie</dt><dd>Le tue preferite, una per una, con il motivo e il meteo.</dd></div>
+    </dl>
+    <p>Oppure di' solo «Alexa, apri meteo falesie»: ti chiede lei la provincia o il comune. Le previsioni coprono oggi, domani e dopodomani.</p>
+  </section>
+
+  <section aria-labelledby="come">
+    <h2 id="come">Da dove viene la risposta</h2>
+    <p class="lead">La skill legge i giudizi di <a href="https://allan-nava.github.io/cragcast/">cragcast</a>, ricalcolati ogni tre ore. Contano tre cose:</p>
+    <ul class="nv-bento">
+      <li class="nv-tile nv-tile--w2"><h3 class="nv-tile__title">La pioggia dei due giorni prima</h3><p class="nv-tile__text">È quella che lascia la roccia bagnata anche quando torna il sole.</p></li>
+      <li class="nv-tile nv-tile--w2"><h3 class="nv-tile__title">Il meteo del giorno</h3><p class="nv-tile__text">Pioggia, vento, freddo e caldo nelle ore in cui si scala.</p></li>
+      <li class="nv-tile nv-tile--w2"><h3 class="nv-tile__title">L'esposizione della parete</h3><p class="nv-tile__text">Una parete a sud asciuga prima di una a nord. Se non è nota, viene trattata come in ombra.</p></li>
+    </ul>
+    <p class="nv-alert nv-alert--warning note"><strong>È una stima, non un via libera.</strong> Sul posto guarda la roccia e decidi tu; in inverno leggi anche il bollettino valanghe.</p>
+  </section>
+
+  <section aria-labelledby="installa">
+    <h2 id="installa">Mettila sul tuo Echo</h2>
+    <p class="lead">La skill non è nello store di Amazon: ne installi una copia tua, che resta privata sul tuo account. Servono tre account gratuiti: sviluppatore Amazon, GitHub e Vercel.</p>
+    <ol class="steps">
+      <li><strong>Crea la skill.</strong> Nella <a href="https://developer.amazon.com/alexa/console/ask">console Alexa</a>, con lo stesso account dell'Echo: lingua <em>Italian (IT)</em>, tipo <em>Custom</em>, hosting <em>Provision your own</em>, modello <em>Start from Scratch</em>.</li>
+      <li><strong>Insegnale le frasi.</strong> In <em>Build → JSON Editor</em> incolla <a href="https://raw.githubusercontent.com/Allan-Nava/cragcast-alexa/main/skill-package/interactionModels/custom/it-IT.json">questo file</a>, salva e premi <em>Build</em>. Poi, in <em>Endpoint</em>, copia lo <em>Skill ID</em>.</li>
+      <li><strong>Pubblica il codice.</strong> <a href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FAllan-Nava%2Fcragcast-alexa&amp;env=ALEXA_SKILL_ID&amp;project-name=cragcast-alexa">Crea la tua copia su Vercel</a>: quando chiede <code>ALEXA_SKILL_ID</code>, incolla lo Skill ID.</li>
+      <li><strong>Collega le due parti.</strong> In <em>Endpoint</em> scegli <em>HTTPS</em> e scrivi <code>https://il-tuo-progetto.vercel.app/api/alexa</code>. Come certificato: <em>sub-domain of a domain that has a wildcard certificate</em>.</li>
+      <li><strong>Prova.</strong> Nella scheda <em>Test</em> scegli <em>Development</em> e di' «Alexa, apri meteo falesie».</li>
+    </ol>
+    <p>Per impostare la tua zona e le falesie preferite, vedi il <a href="https://github.com/Allan-Nava/cragcast-alexa#your-home-and-your-favourites">README</a> (in inglese).</p>
+  </section>
+
+</main>
+
+<footer class="foot nv-wrap nv-wrap--large">
+  <p>Un progetto di <a href="https://allan-nava.github.io/">Allan Nava</a>, licenza MIT. La skill non salva quello che chiedi.</p>
+  <p>Falesie: © OpenStreetMap contributors, ODbL. Meteo: <a href="https://open-meteo.com">Open-Meteo.com</a>, CC BY 4.0. Progetto indipendente, non affiliato ad Amazon.</p>
+</footer>
+</body>
+</html>

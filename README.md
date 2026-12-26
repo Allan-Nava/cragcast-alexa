@@ -7,6 +7,8 @@ and Trentino-Alto Adige, and Lombardy's via ferratas, for today, tomorrow and th
 No server of your own, no account to link, no dependencies: the skill reads the JSON that cragcast publishes on
 GitHub Pages every three hours.
 
+**What it is, in Italian:** <https://cragcast-alexa.vercel.app/>
+
 **Status: 0.1.0, not tried on a real Echo yet.** The code is tested and runs on the live data; the
 Italian phrases still have to meet a real voice.
 
