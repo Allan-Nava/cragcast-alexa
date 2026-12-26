@@ -1,0 +1,136 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert');
+const { createHandler } = require('../lambda/index');
+const { createLoader } = require('../lambda/lib/data');
+const dates = require('../lambda/lib/dates');
+const { AREAS, fromSlot } = require('../lambda/lib/areas');
+const model = require('../skill-package/interactionModels/custom/it-IT.json');
+
+const NOW = new Date('2026-12-26T09:00:00Z'); // a Saturday
+const DAYS = ['2026-12-26', '2026-12-27', '2026-12-28'];
+
+const day = (verdict, reasons = [], w = {}) => ({ verdict, reasons, weather: { rainLast48hMm: 0, rainDuringDayMm: 0, maxTemperatureC: 10, maxWindKmh: 5, ...w } });
+const every = (d) => Object.fromEntries(DAYS.map((x) => [x, d]));
+const crag = (id, name, municipality, provinceCode, d, aspect = null) => ({ id, name, municipality, provinceCode, region: 'Lombardia', aspect, days: every(d) });
+const DATA = {
+  generatedAt: '2026-12-26T07:00:00Z',
+  days: DAYS,
+  crags: [
+    crag('a', 'Corna "Alta" & Bassa', 'Ballabio', 'LC', day('GO', [], { rainLast48hMm: 3 })),
+    crag('b', 'Placca', 'Barzio', 'LC', day('GO'), 'S'),
+    crag('c', 'Parete Nera', 'Barzio', 'LC', day('NO_GO', ['wall aspect not mapped: judged as a shaded wall', 'cold'], { maxTemperatureC: -1.2 })),
+    crag('d', 'Sasso', 'Canzo', 'CO', day('MAYBE', ['strong wind'], { rainDuringDayMm: 1.2 })),
+  ],
+  ferrate: [{ id: 'f', name: 'Ferrata Uno', days: every(day('GO')) }, { id: 'g', name: 'Ferrata Due', days: every(day('NO_GO', ['fresh snow at the top'])) }],
+};
+
+const make = (over = {}) => createHandler({ load: async () => DATA, config: { home: null, favourites: [] }, clock: () => NOW, log: () => {}, ...over });
+const intent = (name, slots = {}, attributes) => ({
+  session: { attributes },
+  request: { type: 'IntentRequest', intent: { name, slots: Object.fromEntries(Object.entries(slots).map(([k, value]) => [k, { name: k, value }])) } },
+});
+const said = (r) => r.response.outputSpeech.ssml;
+
+test('no date means tomorrow, and a known aspect is named first', async () => {
+  const r = await make()(intent('ConditionsIntent', { area: 'Lecco' }));
+  assert.match(said(r), /^<speak>Domani, domenica 27 dicembre, in provincia di Lecco, si va in 2 falesie su 3, no in 1\. Per esempio: Placca, a Barzio; Corna Alta &amp; Bassa, a Ballabio\./);
+  assert.strictEqual(r.response.shouldEndSession, true);
+  assert.match(r.response.card.content, /OpenStreetMap contributors[\s\S]*Open-Meteo/);
+});
+
+test('a single crag: verdict, reasons, weather, and the aspect not known', async () => {
+  assert.match(said(await make()(intent('ConditionsIntent', { area: 'canzo', date: '2026-12-26' }))),
+    /Oggi, sabato 26 dicembre, a Canzo\. Sasso: forse, vento forte\. Massima 10 gradi, 1 millimetro di pioggia\. Non so com'è esposta/);
+});
+
+test('the weekend is both days; the part without data is said', async () => {
+  const text = said(await make()(intent('ConditionsIntent', { area: 'Lecco', date: '2026-W52-WE' })));
+  assert.match(text, /Oggi, sabato/);
+  assert.match(text, /Domani, domenica/);
+  const thursday = make({ clock: () => new Date('2026-12-24T09:00:00Z'), load: async () => ({ ...DATA, generatedAt: '2026-12-24T07:00:00Z', days: ['2026-12-24', '2026-12-25', '2026-12-26'] }) });
+  assert.match(said(await thursday(intent('ConditionsIntent', { area: 'Lecco', date: '2026-W52-WE' }))), /Per domenica 27 dicembre non ho ancora i dati/);
+});
+
+test('a missing half is asked for and then remembered', async () => {
+  const skill = make();
+  const first = await skill(intent('ConditionsIntent', { date: '2026-12-28' }));
+  assert.strictEqual(first.response.shouldEndSession, false);
+  assert.match(said(await skill(intent('ConditionsIntent', { area: 'Lecco' }, first.sessionAttributes))), /Dopodomani, lunedì 28/);
+  const far = await skill(intent('ConditionsIntent', { area: 'Lecco', date: '2027-01-20' }));
+  assert.match(said(far), /solo per oggi, domani e dopodomani/);
+  assert.match(said(await skill(intent('ConditionsIntent', { date: '2026-12-27' }, far.sessionAttributes))), /provincia di Lecco/);
+});
+
+test('a place without crags is refused, not guessed', async () => {
+  const r = await make()(intent('ConditionsIntent', { area: 'Roma' }));
+  assert.match(said(r), /Non conosco falesie a Roma/);
+  assert.strictEqual(r.response.shouldEndSession, false);
+});
+
+test('opening: asks, or answers for home when it is set', async () => {
+  const launch = { request: { type: 'LaunchRequest' } };
+  assert.match(said(await make()(launch)), /Di quale provincia/);
+  assert.match(said(await make({ config: { home: 'p-LC', favourites: [] } })(launch)), /provincia di Lecco/);
+});
+
+test('favourites, in the order of the configuration', async () => {
+  assert.match(said(await make()(intent('FavouritesIntent'))), /Non hai ancora falesie preferite/);
+  const r = await make({ config: { home: null, favourites: ['c', 'gone', 'b'] } })(intent('FavouritesIntent'));
+  assert.match(said(r), /Parete Nera: no, freddo\. Massima meno 1 grado, .*Placca: si va/);
+});
+
+test('via ferratas', async () => {
+  assert.match(said(await make()(intent('FerrateIntent'))), /si va in 1 su 2, forse in 0\. Per esempio: Ferrata Uno/);
+});
+
+test('old data is announced', async () => {
+  const r = await make({ load: async () => ({ ...DATA, generatedAt: '2026-12-25T09:00:00Z' }) })(intent('FerrateIntent'));
+  assert.match(said(r), /i dati sono di 24 ore fa/);
+});
+
+test('a failure is an answer, never an exception', async () => {
+  assert.match(said(await make({ load: async () => { throw new Error('down'); } })(intent('FerrateIntent'))), /Riprova tra poco/);
+  assert.deepStrictEqual(await make()({ request: { type: 'SessionEndedRequest' } }), { version: '1.0', response: {} });
+  assert.match(said(await make()(intent('AMAZON.StopIntent'))), /Buone scalate/);
+  assert.match(said(await make()(intent('AMAZON.FallbackIntent'))), /Non ho capito/);
+});
+
+test('the loader keeps fresh data, and old data when the site is down', async () => {
+  let now = 0;
+  let calls = 0;
+  const load = createLoader(async () => { calls += 1; if (calls > 1) throw new Error('down'); return { n: calls }; }, () => now);
+  assert.deepStrictEqual(await load('Lombardia'), { n: 1 });
+  now = 60000;
+  await load('Lombardia');
+  assert.strictEqual(calls, 1);
+  now = 3600000;
+  assert.deepStrictEqual(await load('Lombardia'), { n: 1 });
+  assert.strictEqual(calls, 2);
+  await assert.rejects(load('Piemonte'));
+});
+
+test('dates: Italy decides the day, weeks cross the year', () => {
+  assert.strictEqual(dates.today(new Date('2026-12-26T23:30:00Z')), '2026-12-27');
+  assert.deepStrictEqual(dates.weekend(2026, 53), ['2027-01-02', '2027-01-03']);
+  assert.strictEqual(dates.resolve('2026-W52', NOW, DAYS), null);
+  assert.deepStrictEqual(dates.resolve('PRESENT_REF', NOW, DAYS).days, ['2026-12-26']);
+});
+
+test('slots: the resolved id wins over the words heard', () => {
+  const slot = (code, id) => ({ value: 'leco', resolutions: { resolutionsPerAuthority: [{ status: { code }, values: [{ value: { id } }] }] } });
+  assert.strictEqual(fromSlot(slot('ER_SUCCESS_MATCH', 'p-LC')).area.name, 'Lecco');
+  assert.strictEqual(fromSlot({ value: 'leco', resolutions: { resolutionsPerAuthority: [{ status: { code: 'ER_SUCCESS_NO_MATCH' } }] } }).area, null);
+  assert.strictEqual(fromSlot({ value: 'Trentino Alto Adige' }).area.kind, 'region');
+});
+
+test('the model and the code know the same places and intents', () => {
+  const lm = model.interactionModel.languageModel;
+  assert.deepStrictEqual(lm.types.find((t) => t.name === 'AREA').values.map((v) => v.id), AREAS.map((a) => a.id));
+  for (const i of lm.intents) {
+    assert.strictEqual(new Set(i.samples).size, i.samples.length, `${i.name}: a sample twice`);
+    const slots = (i.slots || []).map((s) => s.name);
+    for (const s of i.samples) for (const [, used] of s.matchAll(/\{(\w+)\}/g)) assert.ok(slots.includes(used), `${i.name}: {${used}}`);
+  }
+  assert.ok(lm.invocationName.split(' ').length >= 2);
+});

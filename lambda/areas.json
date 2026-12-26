@@ -1,0 +1,2515 @@
+[
+ {
+  "id": "m-BG-algua",
+  "kind": "municipality",
+  "name": "Algua",
+  "osm": "Algua",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-alme",
+  "kind": "municipality",
+  "name": "Almè",
+  "osm": "Almè",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-almenno-san-bartolomeo",
+  "kind": "municipality",
+  "name": "Almenno San Bartolomeo",
+  "osm": "Almenno San Bartolomeo",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-almenno-san-salvatore",
+  "kind": "municipality",
+  "name": "Almenno San Salvatore",
+  "osm": "Almenno San Salvatore",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-aviatico",
+  "kind": "municipality",
+  "name": "Aviatico",
+  "osm": "Aviatico",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-calusco-d-adda",
+  "kind": "municipality",
+  "name": "Calusco d'Adda",
+  "osm": "Calusco d'Adda",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-casazza",
+  "kind": "municipality",
+  "name": "Casazza",
+  "osm": "Casazza",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-castione-della-presolana",
+  "kind": "municipality",
+  "name": "Castione della Presolana",
+  "osm": "Castione della Presolana",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-castro",
+  "kind": "municipality",
+  "name": "Castro",
+  "osm": "Castro",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-colere",
+  "kind": "municipality",
+  "name": "Colere",
+  "osm": "Colere",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-cornalba",
+  "kind": "municipality",
+  "name": "Cornalba",
+  "osm": "Cornalba",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-costa-volpino",
+  "kind": "municipality",
+  "name": "Costa Volpino",
+  "osm": "Costa Volpino",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-gandino",
+  "kind": "municipality",
+  "name": "Gandino",
+  "osm": "Gandino",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-grone",
+  "kind": "municipality",
+  "name": "Grone",
+  "osm": "Grone",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-locatello",
+  "kind": "municipality",
+  "name": "Locatello",
+  "osm": "Locatello",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-oltressenda-alta",
+  "kind": "municipality",
+  "name": "Oltressenda Alta",
+  "osm": "Oltressenda Alta",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-oneta",
+  "kind": "municipality",
+  "name": "Oneta",
+  "osm": "Oneta",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-parre",
+  "kind": "municipality",
+  "name": "Parre",
+  "osm": "Parre",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-piazza-brembana",
+  "kind": "municipality",
+  "name": "Piazza Brembana",
+  "osm": "Piazza Brembana",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-predore",
+  "kind": "municipality",
+  "name": "Predore",
+  "osm": "Predore",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-riva-di-solto",
+  "kind": "municipality",
+  "name": "Riva di Solto",
+  "osm": "Riva di Solto",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-rogno",
+  "kind": "municipality",
+  "name": "Rogno",
+  "osm": "Rogno",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-roncobello",
+  "kind": "municipality",
+  "name": "Roncobello",
+  "osm": "Roncobello",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-san-pellegrino-terme",
+  "kind": "municipality",
+  "name": "San Pellegrino Terme",
+  "osm": "San Pellegrino Terme",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-sant-omobono-terme",
+  "kind": "municipality",
+  "name": "Sant'Omobono Terme",
+  "osm": "Sant'Omobono Terme",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-sorisole",
+  "kind": "municipality",
+  "name": "Sorisole",
+  "osm": "Sorisole",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-sovere",
+  "kind": "municipality",
+  "name": "Sovere",
+  "osm": "Sovere",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-strozza",
+  "kind": "municipality",
+  "name": "Strozza",
+  "osm": "Strozza",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-torre-de-busi",
+  "kind": "municipality",
+  "name": "Torre de' Busi",
+  "osm": "Torre de' Busi",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-val-brembilla",
+  "kind": "municipality",
+  "name": "Val Brembilla",
+  "osm": "Val Brembilla",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-valgoglio",
+  "kind": "municipality",
+  "name": "Valgoglio",
+  "osm": "Valgoglio",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-valleve",
+  "kind": "municipality",
+  "name": "Valleve",
+  "osm": "Valleve",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-villa-d-alme",
+  "kind": "municipality",
+  "name": "Villa d'Almè",
+  "osm": "Villa d'Almè",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BG-zogno",
+  "kind": "municipality",
+  "name": "Zogno",
+  "osm": "Zogno",
+  "code": "BG",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BI-campiglia-cervo",
+  "kind": "municipality",
+  "name": "Campiglia Cervo",
+  "osm": "Campiglia Cervo",
+  "code": "BI",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-BI-pollone",
+  "kind": "municipality",
+  "name": "Pollone",
+  "osm": "Pollone",
+  "code": "BI",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-BI-portula",
+  "kind": "municipality",
+  "name": "Portula",
+  "osm": "Portula",
+  "code": "BI",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-BI-valdilana",
+  "kind": "municipality",
+  "name": "Valdilana",
+  "osm": "Valdilana",
+  "code": "BI",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-BS-artogne",
+  "kind": "municipality",
+  "name": "Artogne",
+  "osm": "Artogne",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-barghe",
+  "kind": "municipality",
+  "name": "Barghe",
+  "osm": "Barghe",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-bione",
+  "kind": "municipality",
+  "name": "Bione",
+  "osm": "Bione",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-borno",
+  "kind": "municipality",
+  "name": "Borno",
+  "osm": "Borno",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-botticino",
+  "kind": "municipality",
+  "name": "Botticino",
+  "osm": "Botticino",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-breno",
+  "kind": "municipality",
+  "name": "Breno",
+  "osm": "Breno",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-capo-di-ponte",
+  "kind": "municipality",
+  "name": "Capo di Ponte",
+  "osm": "Capo di Ponte",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-cimbergo",
+  "kind": "municipality",
+  "name": "Cimbergo",
+  "osm": "Cimbergo",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-concesio",
+  "kind": "municipality",
+  "name": "Concesio",
+  "osm": "Concesio",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-darfo-boario-terme",
+  "kind": "municipality",
+  "name": "Darfo Boario Terme",
+  "osm": "Darfo Boario Terme",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-edolo",
+  "kind": "municipality",
+  "name": "Edolo",
+  "osm": "Edolo",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-gardone-val-trompia",
+  "kind": "municipality",
+  "name": "Gardone Val Trompia",
+  "osm": "Gardone Val Trompia",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-gargnano",
+  "kind": "municipality",
+  "name": "Gargnano",
+  "osm": "Gargnano",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-idro",
+  "kind": "municipality",
+  "name": "Idro",
+  "osm": "Idro",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-lavenone",
+  "kind": "municipality",
+  "name": "Lavenone",
+  "osm": "Lavenone",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-lodrino",
+  "kind": "municipality",
+  "name": "Lodrino",
+  "osm": "Lodrino",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-lumezzane",
+  "kind": "municipality",
+  "name": "Lumezzane",
+  "osm": "Lumezzane",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-manerba-del-garda",
+  "kind": "municipality",
+  "name": "Manerba del Garda",
+  "osm": "Manerba del Garda",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-marmentino",
+  "kind": "municipality",
+  "name": "Marmentino",
+  "osm": "Marmentino",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-marone",
+  "kind": "municipality",
+  "name": "Marone",
+  "osm": "Marone",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-mazzano",
+  "kind": "municipality",
+  "name": "Mazzano",
+  "osm": "Mazzano",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-nave",
+  "kind": "municipality",
+  "name": "Nave",
+  "osm": "Nave",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-ome",
+  "kind": "municipality",
+  "name": "Ome",
+  "osm": "Ome",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-pezzaze",
+  "kind": "municipality",
+  "name": "Pezzaze",
+  "osm": "Pezzaze",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-piancogno",
+  "kind": "municipality",
+  "name": "Piancogno",
+  "osm": "Piancogno",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-prevalle",
+  "kind": "municipality",
+  "name": "Prevalle",
+  "osm": "Prevalle",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-rezzato",
+  "kind": "municipality",
+  "name": "Rezzato",
+  "osm": "Rezzato",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-toscolano-maderno",
+  "kind": "municipality",
+  "name": "Toscolano Maderno",
+  "osm": "Toscolano Maderno",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-tremosine-sul-garda",
+  "kind": "municipality",
+  "name": "Tremosine sul Garda",
+  "osm": "Tremosine sul Garda",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-vestone",
+  "kind": "municipality",
+  "name": "Vestone",
+  "osm": "Vestone",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-villanuova-sul-clisi",
+  "kind": "municipality",
+  "name": "Villanuova sul Clisi",
+  "osm": "Villanuova sul Clisi",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BS-zone",
+  "kind": "municipality",
+  "name": "Zone",
+  "osm": "Zone",
+  "code": "BS",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-BZ-badia",
+  "kind": "municipality",
+  "name": "Badia",
+  "osm": "Badia",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-braies",
+  "kind": "municipality",
+  "name": "Braies",
+  "osm": "Braies",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-bressanone",
+  "kind": "municipality",
+  "name": "Bressanone",
+  "osm": "Bressanone",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-brunico",
+  "kind": "municipality",
+  "name": "Brunico",
+  "osm": "Brunico",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-campo-di-trens",
+  "kind": "municipality",
+  "name": "Campo di Trens",
+  "osm": "Campo di Trens",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-campo-tures",
+  "kind": "municipality",
+  "name": "Campo Tures",
+  "osm": "Campo Tures",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-castelbello-ciardes",
+  "kind": "municipality",
+  "name": "Castelbello-Ciardes",
+  "osm": "Castelbello-Ciardes",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-castelrotto",
+  "kind": "municipality",
+  "name": "Castelrotto",
+  "osm": "Castelrotto",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-chiusa",
+  "kind": "municipality",
+  "name": "Chiusa",
+  "osm": "Chiusa",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-cortaccia-sulla-strada-del-vino",
+  "kind": "municipality",
+  "name": "Cortaccia sulla Strada del Vino",
+  "osm": "Cortaccia sulla Strada del Vino",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-dobbiaco",
+  "kind": "municipality",
+  "name": "Dobbiaco",
+  "osm": "Dobbiaco",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-fortezza",
+  "kind": "municipality",
+  "name": "Fortezza",
+  "osm": "Fortezza",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-gais",
+  "kind": "municipality",
+  "name": "Gais",
+  "osm": "Gais",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-laces",
+  "kind": "municipality",
+  "name": "Laces",
+  "osm": "Laces",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-lana",
+  "kind": "municipality",
+  "name": "Lana",
+  "osm": "Lana",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-lasa",
+  "kind": "municipality",
+  "name": "Lasa",
+  "osm": "Lasa",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-marebbe",
+  "kind": "municipality",
+  "name": "Marebbe",
+  "osm": "Marebbe",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-martello",
+  "kind": "municipality",
+  "name": "Martello",
+  "osm": "Martello",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-moso-in-passiria",
+  "kind": "municipality",
+  "name": "Moso in Passiria",
+  "osm": "Moso in Passiria",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-naturno",
+  "kind": "municipality",
+  "name": "Naturno",
+  "osm": "Naturno",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-parcines",
+  "kind": "municipality",
+  "name": "Parcines",
+  "osm": "Parcines",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-renon",
+  "kind": "municipality",
+  "name": "Renon",
+  "osm": "Renon",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-san-candido",
+  "kind": "municipality",
+  "name": "San Candido",
+  "osm": "San Candido",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-san-lorenzo-di-sebato",
+  "kind": "municipality",
+  "name": "San Lorenzo di Sebato",
+  "osm": "San Lorenzo di Sebato",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-san-martino-in-badia",
+  "kind": "municipality",
+  "name": "San Martino in Badia",
+  "osm": "San Martino in Badia",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-selva-di-val-gardena",
+  "kind": "municipality",
+  "name": "Selva di Val Gardena",
+  "osm": "Selva di Val Gardena",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-silandro",
+  "kind": "municipality",
+  "name": "Silandro",
+  "osm": "Silandro",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-stelvio",
+  "kind": "municipality",
+  "name": "Stelvio",
+  "osm": "Stelvio",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-tesimo",
+  "kind": "municipality",
+  "name": "Tesimo",
+  "osm": "Tesimo",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-tires",
+  "kind": "municipality",
+  "name": "Tires",
+  "osm": "Tires",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-trodena-nel-parco-naturale",
+  "kind": "municipality",
+  "name": "Trodena nel Parco Naturale",
+  "osm": "Trodena nel Parco Naturale",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-BZ-villandro",
+  "kind": "municipality",
+  "name": "Villandro",
+  "osm": "Villandro",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-CN-acceglio",
+  "kind": "municipality",
+  "name": "Acceglio",
+  "osm": "Acceglio",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-alto",
+  "kind": "municipality",
+  "name": "Alto",
+  "osm": "Alto",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-bagnasco",
+  "kind": "municipality",
+  "name": "Bagnasco",
+  "osm": "Bagnasco",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-barge",
+  "kind": "municipality",
+  "name": "Barge",
+  "osm": "Barge",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-borgo-san-dalmazzo",
+  "kind": "municipality",
+  "name": "Borgo San Dalmazzo",
+  "osm": "Borgo San Dalmazzo",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-boves",
+  "kind": "municipality",
+  "name": "Boves",
+  "osm": "Boves",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-briga-alta",
+  "kind": "municipality",
+  "name": "Briga Alta",
+  "osm": "Briga Alta",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-caprauna",
+  "kind": "municipality",
+  "name": "Caprauna",
+  "osm": "Caprauna",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-castelmagno",
+  "kind": "municipality",
+  "name": "Castelmagno",
+  "osm": "Castelmagno",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-crissolo",
+  "kind": "municipality",
+  "name": "Crissolo",
+  "osm": "Crissolo",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-demonte",
+  "kind": "municipality",
+  "name": "Demonte",
+  "osm": "Demonte",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-entracque",
+  "kind": "municipality",
+  "name": "Entracque",
+  "osm": "Entracque",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-envie",
+  "kind": "municipality",
+  "name": "Envie",
+  "osm": "Envie",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-frabosa-soprana",
+  "kind": "municipality",
+  "name": "Frabosa Soprana",
+  "osm": "Frabosa Soprana",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-frabosa-sottana",
+  "kind": "municipality",
+  "name": "Frabosa Sottana",
+  "osm": "Frabosa Sottana",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-macra",
+  "kind": "municipality",
+  "name": "Macra",
+  "osm": "Macra",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-moiola",
+  "kind": "municipality",
+  "name": "Moiola",
+  "osm": "Moiola",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-monastero-di-vasco",
+  "kind": "municipality",
+  "name": "Monastero di Vasco",
+  "osm": "Monastero di Vasco",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-montemale-di-cuneo",
+  "kind": "municipality",
+  "name": "Montemale di Cuneo",
+  "osm": "Montemale di Cuneo",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-oncino",
+  "kind": "municipality",
+  "name": "Oncino",
+  "osm": "Oncino",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-ormea",
+  "kind": "municipality",
+  "name": "Ormea",
+  "osm": "Ormea",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-ostana",
+  "kind": "municipality",
+  "name": "Ostana",
+  "osm": "Ostana",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-pietraporzio",
+  "kind": "municipality",
+  "name": "Pietraporzio",
+  "osm": "Pietraporzio",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-prazzo",
+  "kind": "municipality",
+  "name": "Prazzo",
+  "osm": "Prazzo",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-roaschia",
+  "kind": "municipality",
+  "name": "Roaschia",
+  "osm": "Roaschia",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-robilante",
+  "kind": "municipality",
+  "name": "Robilante",
+  "osm": "Robilante",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-roccabruna",
+  "kind": "municipality",
+  "name": "Roccabruna",
+  "osm": "Roccabruna",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-roccaforte-mondovi",
+  "kind": "municipality",
+  "name": "Roccaforte Mondovì",
+  "osm": "Roccaforte Mondovì",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-roccasparvera",
+  "kind": "municipality",
+  "name": "Roccasparvera",
+  "osm": "Roccasparvera",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-roccavione",
+  "kind": "municipality",
+  "name": "Roccavione",
+  "osm": "Roccavione",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-sambuco",
+  "kind": "municipality",
+  "name": "Sambuco",
+  "osm": "Sambuco",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-sanfront",
+  "kind": "municipality",
+  "name": "Sanfront",
+  "osm": "Sanfront",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-valdieri",
+  "kind": "municipality",
+  "name": "Valdieri",
+  "osm": "Valdieri",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-vernante",
+  "kind": "municipality",
+  "name": "Vernante",
+  "osm": "Vernante",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-vignolo",
+  "kind": "municipality",
+  "name": "Vignolo",
+  "osm": "Vignolo",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-vinadio",
+  "kind": "municipality",
+  "name": "Vinadio",
+  "osm": "Vinadio",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CN-viola",
+  "kind": "municipality",
+  "name": "Viola",
+  "osm": "Viola",
+  "code": "CN",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-CO-asso",
+  "kind": "municipality",
+  "name": "Asso",
+  "osm": "Asso",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-CO-bellagio",
+  "kind": "municipality",
+  "name": "Bellagio",
+  "osm": "Bellagio",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-CO-canzo",
+  "kind": "municipality",
+  "name": "Canzo",
+  "osm": "Canzo",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-CO-erba",
+  "kind": "municipality",
+  "name": "Erba",
+  "osm": "Erba",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-CO-lezzeno",
+  "kind": "municipality",
+  "name": "Lezzeno",
+  "osm": "Lezzeno",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-CO-peglio",
+  "kind": "municipality",
+  "name": "Peglio",
+  "osm": "Peglio",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-CO-ponte-lambro",
+  "kind": "municipality",
+  "name": "Ponte Lambro",
+  "osm": "Ponte Lambro",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-CO-valbrona",
+  "kind": "municipality",
+  "name": "Valbrona",
+  "osm": "Valbrona",
+  "code": "CO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-abbadia-lariana",
+  "kind": "municipality",
+  "name": "Abbadia Lariana",
+  "osm": "Abbadia Lariana",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-ballabio",
+  "kind": "municipality",
+  "name": "Ballabio",
+  "osm": "Ballabio",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-barzio",
+  "kind": "municipality",
+  "name": "Barzio",
+  "osm": "Barzio",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-casargo",
+  "kind": "municipality",
+  "name": "Casargo",
+  "osm": "Casargo",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-civate",
+  "kind": "municipality",
+  "name": "Civate",
+  "osm": "Civate",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-colico",
+  "kind": "municipality",
+  "name": "Colico",
+  "osm": "Colico",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-esino-lario",
+  "kind": "municipality",
+  "name": "Esino Lario",
+  "osm": "Esino Lario",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-galbiate",
+  "kind": "municipality",
+  "name": "Galbiate",
+  "osm": "Galbiate",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-introbio",
+  "kind": "municipality",
+  "name": "Introbio",
+  "osm": "Introbio",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-mandello-del-lario",
+  "kind": "municipality",
+  "name": "Mandello del Lario",
+  "osm": "Mandello del Lario",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-oliveto-lario",
+  "kind": "municipality",
+  "name": "Oliveto Lario",
+  "osm": "Oliveto Lario",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-pasturo",
+  "kind": "municipality",
+  "name": "Pasturo",
+  "osm": "Pasturo",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-premana",
+  "kind": "municipality",
+  "name": "Premana",
+  "osm": "Premana",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-valmadrera",
+  "kind": "municipality",
+  "name": "Valmadrera",
+  "osm": "Valmadrera",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-LC-varenna",
+  "kind": "municipality",
+  "name": "Varenna",
+  "osm": "Varenna",
+  "code": "LC",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-MI-trezzo-sull-adda",
+  "kind": "municipality",
+  "name": "Trezzo sull'Adda",
+  "osm": "Trezzo sull'Adda",
+  "code": "MI",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-NO-grignasco",
+  "kind": "municipality",
+  "name": "Grignasco",
+  "osm": "Grignasco",
+  "code": "NO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-SO-bormio",
+  "kind": "municipality",
+  "name": "Bormio",
+  "osm": "Bormio",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-buglio-in-monte",
+  "kind": "municipality",
+  "name": "Buglio in Monte",
+  "osm": "Buglio in Monte",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-chiavenna",
+  "kind": "municipality",
+  "name": "Chiavenna",
+  "osm": "Chiavenna",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-gerola-alta",
+  "kind": "municipality",
+  "name": "Gerola Alta",
+  "osm": "Gerola Alta",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-gordona",
+  "kind": "municipality",
+  "name": "Gordona",
+  "osm": "Gordona",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-grosio",
+  "kind": "municipality",
+  "name": "Grosio",
+  "osm": "Grosio",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-lanzada",
+  "kind": "municipality",
+  "name": "Lanzada",
+  "osm": "Lanzada",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-mese",
+  "kind": "municipality",
+  "name": "Mese",
+  "osm": "Mese",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-pedesina",
+  "kind": "municipality",
+  "name": "Pedesina",
+  "osm": "Pedesina",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-piuro",
+  "kind": "municipality",
+  "name": "Piuro",
+  "osm": "Piuro",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-prata-camportaccio",
+  "kind": "municipality",
+  "name": "Prata Camportaccio",
+  "osm": "Prata Camportaccio",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-san-giacomo-filippo",
+  "kind": "municipality",
+  "name": "San Giacomo Filippo",
+  "osm": "San Giacomo Filippo",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-sondalo",
+  "kind": "municipality",
+  "name": "Sondalo",
+  "osm": "Sondalo",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-val-masino",
+  "kind": "municipality",
+  "name": "Val Masino",
+  "osm": "Val Masino",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-valdidentro",
+  "kind": "municipality",
+  "name": "Valdidentro",
+  "osm": "Valdidentro",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-valdisotto",
+  "kind": "municipality",
+  "name": "Valdisotto",
+  "osm": "Valdisotto",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-SO-valfurva",
+  "kind": "municipality",
+  "name": "Valfurva",
+  "osm": "Valfurva",
+  "code": "SO",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-TN-ala",
+  "kind": "municipality",
+  "name": "Ala",
+  "osm": "Ala",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-altavalle",
+  "kind": "municipality",
+  "name": "Altavalle",
+  "osm": "Altavalle",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-arco",
+  "kind": "municipality",
+  "name": "Arco",
+  "osm": "Arco",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-baselga-di-pine",
+  "kind": "municipality",
+  "name": "Baselga di Piné",
+  "osm": "Baselga di Piné",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-bieno",
+  "kind": "municipality",
+  "name": "Bieno",
+  "osm": "Bieno",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-borgo-valsugana",
+  "kind": "municipality",
+  "name": "Borgo Valsugana",
+  "osm": "Borgo Valsugana",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-brentonico",
+  "kind": "municipality",
+  "name": "Brentonico",
+  "osm": "Brentonico",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-campitello-di-fassa",
+  "kind": "municipality",
+  "name": "Campitello di Fassa",
+  "osm": "Campitello di Fassa",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-canal-san-bovo",
+  "kind": "municipality",
+  "name": "Canal San Bovo",
+  "osm": "Canal San Bovo",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-canazei",
+  "kind": "municipality",
+  "name": "Canazei",
+  "osm": "Canazei",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-cavalese",
+  "kind": "municipality",
+  "name": "Cavalese",
+  "osm": "Cavalese",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-cavedine",
+  "kind": "municipality",
+  "name": "Cavedine",
+  "osm": "Cavedine",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-cembra-lisignago",
+  "kind": "municipality",
+  "name": "Cembra Lisignago",
+  "osm": "Cembra Lisignago",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-civezzano",
+  "kind": "municipality",
+  "name": "Civezzano",
+  "osm": "Civezzano",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-comano-terme",
+  "kind": "municipality",
+  "name": "Comano Terme",
+  "osm": "Comano Terme",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-dro",
+  "kind": "municipality",
+  "name": "Dro",
+  "osm": "Dro",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-grigno",
+  "kind": "municipality",
+  "name": "Grigno",
+  "osm": "Grigno",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-imer",
+  "kind": "municipality",
+  "name": "Imer",
+  "osm": "Imer",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-ledro",
+  "kind": "municipality",
+  "name": "Ledro",
+  "osm": "Ledro",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-madruzzo",
+  "kind": "municipality",
+  "name": "Madruzzo",
+  "osm": "Madruzzo",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-molveno",
+  "kind": "municipality",
+  "name": "Molveno",
+  "osm": "Molveno",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-mori",
+  "kind": "municipality",
+  "name": "Mori",
+  "osm": "Mori",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-nago-torbole",
+  "kind": "municipality",
+  "name": "Nago-Torbole",
+  "osm": "Nago-Torbole",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-ossana",
+  "kind": "municipality",
+  "name": "Ossana",
+  "osm": "Ossana",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-pergine-valsugana",
+  "kind": "municipality",
+  "name": "Pergine Valsugana",
+  "osm": "Pergine Valsugana",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-pinzolo",
+  "kind": "municipality",
+  "name": "Pinzolo",
+  "osm": "Pinzolo",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-pomarolo",
+  "kind": "municipality",
+  "name": "Pomarolo",
+  "osm": "Pomarolo",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-predazzo",
+  "kind": "municipality",
+  "name": "Predazzo",
+  "osm": "Predazzo",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-primiero-san-martino-di-castrozza",
+  "kind": "municipality",
+  "name": "Primiero San Martino di Castrozza",
+  "osm": "Primiero San Martino di Castrozza",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-ronzo-chienis",
+  "kind": "municipality",
+  "name": "Ronzo-Chienis",
+  "osm": "Ronzo-Chienis",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-rovereto",
+  "kind": "municipality",
+  "name": "Rovereto",
+  "osm": "Rovereto",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-san-lorenzo-dorsino",
+  "kind": "municipality",
+  "name": "San Lorenzo Dorsino",
+  "osm": "San Lorenzo Dorsino",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-segonzano",
+  "kind": "municipality",
+  "name": "Segonzano",
+  "osm": "Segonzano",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-stenico",
+  "kind": "municipality",
+  "name": "Stenico",
+  "osm": "Stenico",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-tenno",
+  "kind": "municipality",
+  "name": "Tenno",
+  "osm": "Tenno",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-terragnolo",
+  "kind": "municipality",
+  "name": "Terragnolo",
+  "osm": "Terragnolo",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-terre-d-adige",
+  "kind": "municipality",
+  "name": "Terre d'Adige",
+  "osm": "Terre d'Adige",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-tesero",
+  "kind": "municipality",
+  "name": "Tesero",
+  "osm": "Tesero",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-tione-di-trento",
+  "kind": "municipality",
+  "name": "Tione di Trento",
+  "osm": "Tione di Trento",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-trambileno",
+  "kind": "municipality",
+  "name": "Trambileno",
+  "osm": "Trambileno",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-tre-ville",
+  "kind": "municipality",
+  "name": "Tre Ville",
+  "osm": "Tre Ville",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-valdaone",
+  "kind": "municipality",
+  "name": "Valdaone",
+  "osm": "Valdaone",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-vallelaghi",
+  "kind": "municipality",
+  "name": "Vallelaghi",
+  "osm": "Vallelaghi",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-vermiglio",
+  "kind": "municipality",
+  "name": "Vermiglio",
+  "osm": "Vermiglio",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TN-volano",
+  "kind": "municipality",
+  "name": "Volano",
+  "osm": "Volano",
+  "code": "TN",
+  "region": "Trentino-Alto Adige"
+ },
+ {
+  "id": "m-TO-alpette",
+  "kind": "municipality",
+  "name": "Alpette",
+  "osm": "Alpette",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-balme",
+  "kind": "municipality",
+  "name": "Balme",
+  "osm": "Balme",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-bibiana",
+  "kind": "municipality",
+  "name": "Bibiana",
+  "osm": "Bibiana",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-borgone-susa",
+  "kind": "municipality",
+  "name": "Borgone Susa",
+  "osm": "Borgone Susa",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-bussoleno",
+  "kind": "municipality",
+  "name": "Bussoleno",
+  "osm": "Bussoleno",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-cantalupa",
+  "kind": "municipality",
+  "name": "Cantalupa",
+  "osm": "Cantalupa",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-cantoira",
+  "kind": "municipality",
+  "name": "Cantoira",
+  "osm": "Cantoira",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-caprie",
+  "kind": "municipality",
+  "name": "Caprie",
+  "osm": "Caprie",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-caselette",
+  "kind": "municipality",
+  "name": "Caselette",
+  "osm": "Caselette",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-ceres",
+  "kind": "municipality",
+  "name": "Ceres",
+  "osm": "Ceres",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-ceresole-reale",
+  "kind": "municipality",
+  "name": "Ceresole Reale",
+  "osm": "Ceresole Reale",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-cesana-torinese",
+  "kind": "municipality",
+  "name": "Cesana Torinese",
+  "osm": "Cesana Torinese",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-chialamberto",
+  "kind": "municipality",
+  "name": "Chialamberto",
+  "osm": "Chialamberto",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-chianocco",
+  "kind": "municipality",
+  "name": "Chianocco",
+  "osm": "Chianocco",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-chiomonte",
+  "kind": "municipality",
+  "name": "Chiomonte",
+  "osm": "Chiomonte",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-condove",
+  "kind": "municipality",
+  "name": "Condove",
+  "osm": "Condove",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-cumiana",
+  "kind": "municipality",
+  "name": "Cumiana",
+  "osm": "Cumiana",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-cuorgne",
+  "kind": "municipality",
+  "name": "Cuorgnè",
+  "osm": "Cuorgnè",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-exilles",
+  "kind": "municipality",
+  "name": "Exilles",
+  "osm": "Exilles",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-fiorano-canavese",
+  "kind": "municipality",
+  "name": "Fiorano Canavese",
+  "osm": "Fiorano Canavese",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-frossasco",
+  "kind": "municipality",
+  "name": "Frossasco",
+  "osm": "Frossasco",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-giaglione",
+  "kind": "municipality",
+  "name": "Giaglione",
+  "osm": "Giaglione",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-groscavallo",
+  "kind": "municipality",
+  "name": "Groscavallo",
+  "osm": "Groscavallo",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-lanzo-torinese",
+  "kind": "municipality",
+  "name": "Lanzo Torinese",
+  "osm": "Lanzo Torinese",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-lemie",
+  "kind": "municipality",
+  "name": "Lemie",
+  "osm": "Lemie",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-locana",
+  "kind": "municipality",
+  "name": "Locana",
+  "osm": "Locana",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-monastero-di-lanzo",
+  "kind": "municipality",
+  "name": "Monastero di Lanzo",
+  "osm": "Monastero di Lanzo",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-noasca",
+  "kind": "municipality",
+  "name": "Noasca",
+  "osm": "Noasca",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-novalesa",
+  "kind": "municipality",
+  "name": "Novalesa",
+  "osm": "Novalesa",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-perosa-argentina",
+  "kind": "municipality",
+  "name": "Perosa Argentina",
+  "osm": "Perosa Argentina",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-quincinetto",
+  "kind": "municipality",
+  "name": "Quincinetto",
+  "osm": "Quincinetto",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-ronco-canavese",
+  "kind": "municipality",
+  "name": "Ronco Canavese",
+  "osm": "Ronco Canavese",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-rora",
+  "kind": "municipality",
+  "name": "Rorà",
+  "osm": "Rorà",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-roure",
+  "kind": "municipality",
+  "name": "Roure",
+  "osm": "Roure",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-rubiana",
+  "kind": "municipality",
+  "name": "Rubiana",
+  "osm": "Rubiana",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-settimo-vittone",
+  "kind": "municipality",
+  "name": "Settimo Vittone",
+  "osm": "Settimo Vittone",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-sparone",
+  "kind": "municipality",
+  "name": "Sparone",
+  "osm": "Sparone",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-tavagnasco",
+  "kind": "municipality",
+  "name": "Tavagnasco",
+  "osm": "Tavagnasco",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-traversella",
+  "kind": "municipality",
+  "name": "Traversella",
+  "osm": "Traversella",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-usseglio",
+  "kind": "municipality",
+  "name": "Usseglio",
+  "osm": "Usseglio",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-TO-viu",
+  "kind": "municipality",
+  "name": "Viù",
+  "osm": "Viù",
+  "code": "TO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VA-agra",
+  "kind": "municipality",
+  "name": "Agra",
+  "osm": "Agra",
+  "code": "VA",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-VA-arcisate",
+  "kind": "municipality",
+  "name": "Arcisate",
+  "osm": "Arcisate",
+  "code": "VA",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-VA-castelveccana",
+  "kind": "municipality",
+  "name": "Castelveccana",
+  "osm": "Castelveccana",
+  "code": "VA",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-VA-cuasso-al-monte",
+  "kind": "municipality",
+  "name": "Cuasso al Monte",
+  "osm": "Cuasso al Monte",
+  "code": "VA",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-VA-leggiuno",
+  "kind": "municipality",
+  "name": "Leggiuno",
+  "osm": "Leggiuno",
+  "code": "VA",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-VA-sangiano",
+  "kind": "municipality",
+  "name": "Sangiano",
+  "osm": "Sangiano",
+  "code": "VA",
+  "region": "Lombardia"
+ },
+ {
+  "id": "m-VB-anzola-d-ossola",
+  "kind": "municipality",
+  "name": "Anzola d'Ossola",
+  "osm": "Anzola d'Ossola",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-baceno",
+  "kind": "municipality",
+  "name": "Baceno",
+  "osm": "Baceno",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-cannero-riviera",
+  "kind": "municipality",
+  "name": "Cannero Riviera",
+  "osm": "Cannero Riviera",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-crevoladossola",
+  "kind": "municipality",
+  "name": "Crevoladossola",
+  "osm": "Crevoladossola",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-crodo",
+  "kind": "municipality",
+  "name": "Crodo",
+  "osm": "Crodo",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-formazza",
+  "kind": "municipality",
+  "name": "Formazza",
+  "osm": "Formazza",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-gravellona-toce",
+  "kind": "municipality",
+  "name": "Gravellona Toce",
+  "osm": "Gravellona Toce",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-malesco",
+  "kind": "municipality",
+  "name": "Malesco",
+  "osm": "Malesco",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-mergozzo",
+  "kind": "municipality",
+  "name": "Mergozzo",
+  "osm": "Mergozzo",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-omegna",
+  "kind": "municipality",
+  "name": "Omegna",
+  "osm": "Omegna",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-ornavasso",
+  "kind": "municipality",
+  "name": "Ornavasso",
+  "osm": "Ornavasso",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-pieve-vergonte",
+  "kind": "municipality",
+  "name": "Pieve Vergonte",
+  "osm": "Pieve Vergonte",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-premeno",
+  "kind": "municipality",
+  "name": "Premeno",
+  "osm": "Premeno",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-premia",
+  "kind": "municipality",
+  "name": "Premia",
+  "osm": "Premia",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-premosello-chiovenda",
+  "kind": "municipality",
+  "name": "Premosello-Chiovenda",
+  "osm": "Premosello-Chiovenda",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VB-verbania",
+  "kind": "municipality",
+  "name": "Verbania",
+  "osm": "Verbania",
+  "code": "VB",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VC-alagna-valsesia",
+  "kind": "municipality",
+  "name": "Alagna Valsesia",
+  "osm": "Alagna Valsesia",
+  "code": "VC",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VC-boccioleto",
+  "kind": "municipality",
+  "name": "Boccioleto",
+  "osm": "Boccioleto",
+  "code": "VC",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VC-campertogno",
+  "kind": "municipality",
+  "name": "Campertogno",
+  "osm": "Campertogno",
+  "code": "VC",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VC-mollia",
+  "kind": "municipality",
+  "name": "Mollia",
+  "osm": "Mollia",
+  "code": "VC",
+  "region": "Piemonte"
+ },
+ {
+  "id": "m-VC-piode",
+  "kind": "municipality",
+  "name": "Piode",
+  "osm": "Piode",
+  "code": "VC",
+  "region": "Piemonte"
+ },
+ {
+  "id": "p-BG",
+  "kind": "province",
+  "name": "Bergamo",
+  "code": "BG",
+  "region": "Lombardia",
+  "synonyms": [
+   "bergamasca"
+  ]
+ },
+ {
+  "id": "p-BI",
+  "kind": "province",
+  "name": "Biella",
+  "code": "BI",
+  "region": "Piemonte",
+  "synonyms": [
+   "biellese"
+  ]
+ },
+ {
+  "id": "p-BS",
+  "kind": "province",
+  "name": "Brescia",
+  "code": "BS",
+  "region": "Lombardia",
+  "synonyms": [
+   "bresciano"
+  ]
+ },
+ {
+  "id": "p-BZ",
+  "kind": "province",
+  "name": "Bolzano",
+  "code": "BZ",
+  "region": "Trentino-Alto Adige",
+  "synonyms": [
+   "alto adige",
+   "sudtirolo"
+  ]
+ },
+ {
+  "id": "p-CN",
+  "kind": "province",
+  "name": "Cuneo",
+  "code": "CN",
+  "region": "Piemonte",
+  "synonyms": [
+   "cuneese"
+  ]
+ },
+ {
+  "id": "p-CO",
+  "kind": "province",
+  "name": "Como",
+  "code": "CO",
+  "region": "Lombardia",
+  "synonyms": [
+   "comasco"
+  ]
+ },
+ {
+  "id": "p-LC",
+  "kind": "province",
+  "name": "Lecco",
+  "code": "LC",
+  "region": "Lombardia",
+  "synonyms": [
+   "lecchese"
+  ]
+ },
+ {
+  "id": "p-MI",
+  "kind": "province",
+  "name": "Milano",
+  "code": "MI",
+  "region": "Lombardia"
+ },
+ {
+  "id": "p-NO",
+  "kind": "province",
+  "name": "Novara",
+  "code": "NO",
+  "region": "Piemonte"
+ },
+ {
+  "id": "p-SO",
+  "kind": "province",
+  "name": "Sondrio",
+  "code": "SO",
+  "region": "Lombardia",
+  "synonyms": [
+   "valtellina"
+  ]
+ },
+ {
+  "id": "p-TN",
+  "kind": "province",
+  "name": "Trento",
+  "code": "TN",
+  "region": "Trentino-Alto Adige",
+  "synonyms": [
+   "trentino"
+  ]
+ },
+ {
+  "id": "p-TO",
+  "kind": "province",
+  "name": "Torino",
+  "code": "TO",
+  "region": "Piemonte",
+  "synonyms": [
+   "torinese"
+  ]
+ },
+ {
+  "id": "p-VA",
+  "kind": "province",
+  "name": "Varese",
+  "code": "VA",
+  "region": "Lombardia",
+  "synonyms": [
+   "varesotto"
+  ]
+ },
+ {
+  "id": "p-VB",
+  "kind": "province",
+  "name": "Verbano-Cusio-Ossola",
+  "code": "VB",
+  "region": "Piemonte",
+  "synonyms": [
+   "ossola",
+   "verbania"
+  ]
+ },
+ {
+  "id": "p-VC",
+  "kind": "province",
+  "name": "Vercelli",
+  "code": "VC",
+  "region": "Piemonte"
+ },
+ {
+  "id": "r-lombardia",
+  "kind": "region",
+  "name": "Lombardia",
+  "region": "Lombardia"
+ },
+ {
+  "id": "r-piemonte",
+  "kind": "region",
+  "name": "Piemonte",
+  "region": "Piemonte"
+ },
+ {
+  "id": "r-trentino-alto-adige",
+  "kind": "region",
+  "name": "Trentino-Alto Adige",
+  "region": "Trentino-Alto Adige"
+ }
+]

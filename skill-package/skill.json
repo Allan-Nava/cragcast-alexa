@@ -1,0 +1,33 @@
+{
+  "manifest": {
+    "manifestVersion": "1.0",
+    "apis": { "custom": {} },
+    "publishingInformation": {
+      "category": "WEATHER",
+      "distributionCountries": ["IT"],
+      "isAvailableWorldwide": false,
+      "testingInstructions": "Say: chiedi a meteo falesie dove si arrampica domani in provincia di Lecco",
+      "locales": {
+        "it-IT": {
+          "name": "Meteo falesie",
+          "summary": "Si arrampica domani? Le condizioni delle falesie in Lombardia, Piemonte e Trentino-Alto Adige.",
+          "description": "Chiedi dove si arrampica oggi, domani o dopodomani, per provincia o comune. Il giudizio viene da cragcast: meteo del giorno, pioggia dei due giorni prima ed esposizione della parete. È una stima, sul posto decidi tu. Falesie: OpenStreetMap contributors (ODbL). Meteo: Open-Meteo.com (CC BY 4.0).",
+          "examplePhrases": [
+            "Alexa, apri meteo falesie",
+            "Alexa, chiedi a meteo falesie dove si arrampica domani in provincia di Lecco",
+            "Alexa, chiedi a meteo falesie come sono le ferrate"
+          ],
+          "keywords": ["arrampicata", "falesie", "ferrate", "meteo"]
+        }
+      }
+    },
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "usesPersonalInfo": false,
+      "isChildDirected": false,
+      "isExportCompliant": true,
+      "containsAds": false,
+      "locales": {}
+    }
+  }
+}

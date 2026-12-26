@@ -1,0 +1,12 @@
+{
+  "name": "cragcast-alexa-tooling",
+  "private": true,
+  "description": "Tooling only: tests, the interaction model generator and a local console. The skill is in lambda/.",
+  "license": "MIT",
+  "engines": { "node": ">=16.17" },
+  "scripts": {
+    "test": "node --test test/skill.test.js",
+    "areas": "node scripts/build-areas.js",
+    "ask": "node scripts/ask.js"
+  }
+}

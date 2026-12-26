@@ -1,0 +1,96 @@
+# cragcast-alexa
+
+**"Alexa, chiedi a meteo falesie dove si arrampica domani."** An Alexa skill, in Italian, that reads
+[cragcast](https://github.com/Allan-Nava/cragcast)'s verdicts aloud: 780 crags in Lombardy, Piedmont
+and Trentino-Alto Adige, and Lombardy's via ferratas, for today, tomorrow and the day after.
+
+No server, no account to link, no dependencies: the skill reads the JSON that cragcast publishes on
+GitHub Pages every three hours.
+
+**Status: 0.1.0, not tried on a real Echo yet.** The code is tested and runs on the live data; the
+Italian phrases still have to meet a real voice.
+
+## What you can ask
+
+| Say | You get |
+|---|---|
+| *Alexa, apri meteo falesie* | a question: which province or municipality |
+| *…dove si arrampica domani in provincia di Lecco* | how many crags are a yes, and three of them |
+| *…com'è Arco questo weekend* | the same, day by day |
+| *…come sono le ferrate* | Lombardy's via ferratas |
+| *…come sono le mie falesie* | your favourites, one by one |
+
+Every question but the first starts with *Alexa, chiedi a meteo falesie…*. Without a day, the answer
+is about tomorrow.
+
+An answer sounds like this:
+
+> Domani, domenica 27 dicembre, in provincia di Lecco, si va in 45 falesie su 48, forse in 3. Per
+> esempio: Placca del Bhikku, a Barzio; Lagoland, a Varenna; Sass Negher, a Colico.
+
+## Install it on your own Echo
+
+The skill stays private to your account, as a skill in development: it does not need Amazon's review.
+
+1. Sign in to the [Alexa developer console](https://developer.amazon.com/alexa/console/ask) with the
+   **same Amazon account as your Echo**.
+2. *Create Skill*: any name, primary locale **Italian (IT)**, type **Custom**, hosting
+   **Alexa-hosted (Node.js)**.
+3. On the template page choose *Import skill* and paste this repository's `.git` address. It must be
+   public; for your own settings, fork it first.
+4. When it is built, open the *Test* tab and set testing to **Development**.
+5. Say *Alexa, apri meteo falesie*.
+
+## Your home and your favourites
+
+In [`lambda/config.json`](lambda/config.json), or in the console's *Code* tab followed by *Deploy*:
+
+```json
+{
+  "home": "p-LC",
+  "favourites": ["osm-way-238134303"]
+}
+```
+
+- `home` is used when you name no place. Its value is an `id` from [`lambda/areas.json`](lambda/areas.json):
+  `p-LC` is the province of Lecco.
+- `favourites` are cragcast's crag ids: open a crag on [the page](https://allan-nava.github.io/cragcast/)
+  and copy what follows `crag=` in the address.
+
+## Try it without an Echo
+
+```bash
+npm run ask -- lecco
+```
+
+It answers on the live data. `npm run ask -- arco 2026-12-28` asks about a day, `npm run ask -- ferrate`
+about the via ferratas.
+
+## How it works
+
+```
+ Echo ──▶ Alexa ──▶ lambda/index.js ──▶ cragcast's conditions*.json (GitHub Pages)
+          │         lib/areas.js   the place heard → region, province or municipality
+          │         lib/dates.js   "domani", "sabato", "questo weekend" → days
+          │         lib/speech.js  the sentences
+          └── skill-package/       the phrases Alexa listens for
+```
+
+- **You name a place, not a crag.** Crag names such as *Klettergarten Hintersegg* are hard for Italian
+  speech recognition; provinces and municipalities are not. Your favourites cover single crags.
+- **Which crags are named first:** those whose aspect is known, then the drier, then the warmer.
+- **Data older than 12 hours is announced.** If GitHub Pages does not answer, the skill says so.
+- `npm run areas` rebuilds the list of places, in the code and in the model, when cragcast adds some.
+
+`npm test` runs the tests, with Node 16.17 or later; there is nothing to install.
+
+## Limits
+
+- The verdict is an estimate from the forecast, and most walls have no aspect in OpenStreetMap: those
+  are judged as shaded. **It does not replace looking at the rock**, or the avalanche bulletin.
+- The skill answers when asked. It does not send notifications.
+
+## Data and licence
+
+Code: MIT, see [LICENSE](LICENSE). Crags: © OpenStreetMap contributors, ODbL. Weather:
+[Open-Meteo.com](https://open-meteo.com), CC BY 4.0. This project is not affiliated with Amazon.

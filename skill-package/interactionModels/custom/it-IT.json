@@ -1,0 +1,2084 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "meteo falesie",
+      "intents": [
+        {
+          "name": "ConditionsIntent",
+          "slots": [
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            },
+            {
+              "name": "area",
+              "type": "AREA"
+            }
+          ],
+          "samples": [
+            "dove si arrampica",
+            "dove si arrampica {date}",
+            "dove si arrampica a {area}",
+            "dove si arrampica in {area}",
+            "dove si arrampica in provincia di {area}",
+            "dove si arrampica {date} a {area}",
+            "dove si arrampica {date} in {area}",
+            "dove si arrampica {date} in provincia di {area}",
+            "dove si arrampica a {area} {date}",
+            "dove si arrampica in provincia di {area} {date}",
+            "si arrampica",
+            "si arrampica {date}",
+            "si arrampica a {area}",
+            "si arrampica in {area}",
+            "si arrampica in provincia di {area}",
+            "si arrampica {date} a {area}",
+            "si arrampica {date} in {area}",
+            "si arrampica {date} in provincia di {area}",
+            "si arrampica a {area} {date}",
+            "si arrampica in provincia di {area} {date}",
+            "si può arrampicare",
+            "si può arrampicare {date}",
+            "si può arrampicare a {area}",
+            "si può arrampicare in {area}",
+            "si può arrampicare in provincia di {area}",
+            "si può arrampicare {date} a {area}",
+            "si può arrampicare {date} in {area}",
+            "si può arrampicare {date} in provincia di {area}",
+            "si può arrampicare a {area} {date}",
+            "si può arrampicare in provincia di {area} {date}",
+            "dove si può arrampicare",
+            "dove si può arrampicare {date}",
+            "dove si può arrampicare a {area}",
+            "dove si può arrampicare in {area}",
+            "dove si può arrampicare in provincia di {area}",
+            "dove si può arrampicare {date} a {area}",
+            "dove si può arrampicare {date} in {area}",
+            "dove si può arrampicare {date} in provincia di {area}",
+            "dove si può arrampicare a {area} {date}",
+            "dove si può arrampicare in provincia di {area} {date}",
+            "dove si scala",
+            "dove si scala {date}",
+            "dove si scala a {area}",
+            "dove si scala in {area}",
+            "dove si scala in provincia di {area}",
+            "dove si scala {date} a {area}",
+            "dove si scala {date} in {area}",
+            "dove si scala {date} in provincia di {area}",
+            "dove si scala a {area} {date}",
+            "dove si scala in provincia di {area} {date}",
+            "come sono le falesie",
+            "come sono le falesie {date}",
+            "come sono le falesie a {area}",
+            "come sono le falesie in {area}",
+            "come sono le falesie in provincia di {area}",
+            "come sono le falesie {date} a {area}",
+            "come sono le falesie {date} in {area}",
+            "come sono le falesie {date} in provincia di {area}",
+            "come sono le falesie a {area} {date}",
+            "come sono le falesie in provincia di {area} {date}",
+            "le condizioni",
+            "le condizioni {date}",
+            "le condizioni a {area}",
+            "le condizioni in {area}",
+            "le condizioni in provincia di {area}",
+            "le condizioni {date} a {area}",
+            "le condizioni {date} in {area}",
+            "le condizioni {date} in provincia di {area}",
+            "le condizioni a {area} {date}",
+            "le condizioni in provincia di {area} {date}",
+            "com'è {area}",
+            "com'è {area} {date}",
+            "{area}",
+            "{area} {date}",
+            "a {area}",
+            "ad {area}",
+            "in {area}",
+            "in provincia di {area}",
+            "provincia di {area}",
+            "{date}",
+            "e {date}",
+            "e a {area}",
+            "per {date}"
+          ]
+        },
+        {
+          "name": "FerrateIntent",
+          "slots": [
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "ferrate",
+            "le ferrate",
+            "le ferrate {date}",
+            "come sono le ferrate",
+            "come sono le ferrate {date}",
+            "le vie ferrate {date}",
+            "che ferrate si fanno {date}",
+            "si possono fare le ferrate",
+            "si possono fare le ferrate {date}",
+            "dove si fanno le ferrate {date}"
+          ]
+        },
+        {
+          "name": "FavouritesIntent",
+          "slots": [
+            {
+              "name": "date",
+              "type": "AMAZON.DATE"
+            }
+          ],
+          "samples": [
+            "le mie falesie",
+            "le mie falesie {date}",
+            "come sono le mie falesie",
+            "come sono le mie falesie {date}",
+            "le preferite",
+            "le preferite {date}",
+            "le mie preferite",
+            "le mie preferite {date}"
+          ]
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "AREA",
+          "values": [
+            {
+              "id": "m-BG-algua",
+              "name": {
+                "value": "Algua"
+              }
+            },
+            {
+              "id": "m-BG-alme",
+              "name": {
+                "value": "Almè"
+              }
+            },
+            {
+              "id": "m-BG-almenno-san-bartolomeo",
+              "name": {
+                "value": "Almenno San Bartolomeo"
+              }
+            },
+            {
+              "id": "m-BG-almenno-san-salvatore",
+              "name": {
+                "value": "Almenno San Salvatore"
+              }
+            },
+            {
+              "id": "m-BG-aviatico",
+              "name": {
+                "value": "Aviatico"
+              }
+            },
+            {
+              "id": "m-BG-calusco-d-adda",
+              "name": {
+                "value": "Calusco d'Adda"
+              }
+            },
+            {
+              "id": "m-BG-casazza",
+              "name": {
+                "value": "Casazza"
+              }
+            },
+            {
+              "id": "m-BG-castione-della-presolana",
+              "name": {
+                "value": "Castione della Presolana"
+              }
+            },
+            {
+              "id": "m-BG-castro",
+              "name": {
+                "value": "Castro"
+              }
+            },
+            {
+              "id": "m-BG-colere",
+              "name": {
+                "value": "Colere"
+              }
+            },
+            {
+              "id": "m-BG-cornalba",
+              "name": {
+                "value": "Cornalba"
+              }
+            },
+            {
+              "id": "m-BG-costa-volpino",
+              "name": {
+                "value": "Costa Volpino"
+              }
+            },
+            {
+              "id": "m-BG-gandino",
+              "name": {
+                "value": "Gandino"
+              }
+            },
+            {
+              "id": "m-BG-grone",
+              "name": {
+                "value": "Grone"
+              }
+            },
+            {
+              "id": "m-BG-locatello",
+              "name": {
+                "value": "Locatello"
+              }
+            },
+            {
+              "id": "m-BG-oltressenda-alta",
+              "name": {
+                "value": "Oltressenda Alta"
+              }
+            },
+            {
+              "id": "m-BG-oneta",
+              "name": {
+                "value": "Oneta"
+              }
+            },
+            {
+              "id": "m-BG-parre",
+              "name": {
+                "value": "Parre"
+              }
+            },
+            {
+              "id": "m-BG-piazza-brembana",
+              "name": {
+                "value": "Piazza Brembana"
+              }
+            },
+            {
+              "id": "m-BG-predore",
+              "name": {
+                "value": "Predore"
+              }
+            },
+            {
+              "id": "m-BG-riva-di-solto",
+              "name": {
+                "value": "Riva di Solto"
+              }
+            },
+            {
+              "id": "m-BG-rogno",
+              "name": {
+                "value": "Rogno"
+              }
+            },
+            {
+              "id": "m-BG-roncobello",
+              "name": {
+                "value": "Roncobello"
+              }
+            },
+            {
+              "id": "m-BG-san-pellegrino-terme",
+              "name": {
+                "value": "San Pellegrino Terme"
+              }
+            },
+            {
+              "id": "m-BG-sant-omobono-terme",
+              "name": {
+                "value": "Sant'Omobono Terme"
+              }
+            },
+            {
+              "id": "m-BG-sorisole",
+              "name": {
+                "value": "Sorisole"
+              }
+            },
+            {
+              "id": "m-BG-sovere",
+              "name": {
+                "value": "Sovere"
+              }
+            },
+            {
+              "id": "m-BG-strozza",
+              "name": {
+                "value": "Strozza"
+              }
+            },
+            {
+              "id": "m-BG-torre-de-busi",
+              "name": {
+                "value": "Torre de' Busi"
+              }
+            },
+            {
+              "id": "m-BG-val-brembilla",
+              "name": {
+                "value": "Val Brembilla"
+              }
+            },
+            {
+              "id": "m-BG-valgoglio",
+              "name": {
+                "value": "Valgoglio"
+              }
+            },
+            {
+              "id": "m-BG-valleve",
+              "name": {
+                "value": "Valleve"
+              }
+            },
+            {
+              "id": "m-BG-villa-d-alme",
+              "name": {
+                "value": "Villa d'Almè"
+              }
+            },
+            {
+              "id": "m-BG-zogno",
+              "name": {
+                "value": "Zogno"
+              }
+            },
+            {
+              "id": "m-BI-campiglia-cervo",
+              "name": {
+                "value": "Campiglia Cervo"
+              }
+            },
+            {
+              "id": "m-BI-pollone",
+              "name": {
+                "value": "Pollone"
+              }
+            },
+            {
+              "id": "m-BI-portula",
+              "name": {
+                "value": "Portula"
+              }
+            },
+            {
+              "id": "m-BI-valdilana",
+              "name": {
+                "value": "Valdilana"
+              }
+            },
+            {
+              "id": "m-BS-artogne",
+              "name": {
+                "value": "Artogne"
+              }
+            },
+            {
+              "id": "m-BS-barghe",
+              "name": {
+                "value": "Barghe"
+              }
+            },
+            {
+              "id": "m-BS-bione",
+              "name": {
+                "value": "Bione"
+              }
+            },
+            {
+              "id": "m-BS-borno",
+              "name": {
+                "value": "Borno"
+              }
+            },
+            {
+              "id": "m-BS-botticino",
+              "name": {
+                "value": "Botticino"
+              }
+            },
+            {
+              "id": "m-BS-breno",
+              "name": {
+                "value": "Breno"
+              }
+            },
+            {
+              "id": "m-BS-capo-di-ponte",
+              "name": {
+                "value": "Capo di Ponte"
+              }
+            },
+            {
+              "id": "m-BS-cimbergo",
+              "name": {
+                "value": "Cimbergo"
+              }
+            },
+            {
+              "id": "m-BS-concesio",
+              "name": {
+                "value": "Concesio"
+              }
+            },
+            {
+              "id": "m-BS-darfo-boario-terme",
+              "name": {
+                "value": "Darfo Boario Terme"
+              }
+            },
+            {
+              "id": "m-BS-edolo",
+              "name": {
+                "value": "Edolo"
+              }
+            },
+            {
+              "id": "m-BS-gardone-val-trompia",
+              "name": {
+                "value": "Gardone Val Trompia"
+              }
+            },
+            {
+              "id": "m-BS-gargnano",
+              "name": {
+                "value": "Gargnano"
+              }
+            },
+            {
+              "id": "m-BS-idro",
+              "name": {
+                "value": "Idro"
+              }
+            },
+            {
+              "id": "m-BS-lavenone",
+              "name": {
+                "value": "Lavenone"
+              }
+            },
+            {
+              "id": "m-BS-lodrino",
+              "name": {
+                "value": "Lodrino"
+              }
+            },
+            {
+              "id": "m-BS-lumezzane",
+              "name": {
+                "value": "Lumezzane"
+              }
+            },
+            {
+              "id": "m-BS-manerba-del-garda",
+              "name": {
+                "value": "Manerba del Garda"
+              }
+            },
+            {
+              "id": "m-BS-marmentino",
+              "name": {
+                "value": "Marmentino"
+              }
+            },
+            {
+              "id": "m-BS-marone",
+              "name": {
+                "value": "Marone"
+              }
+            },
+            {
+              "id": "m-BS-mazzano",
+              "name": {
+                "value": "Mazzano"
+              }
+            },
+            {
+              "id": "m-BS-nave",
+              "name": {
+                "value": "Nave"
+              }
+            },
+            {
+              "id": "m-BS-ome",
+              "name": {
+                "value": "Ome"
+              }
+            },
+            {
+              "id": "m-BS-pezzaze",
+              "name": {
+                "value": "Pezzaze"
+              }
+            },
+            {
+              "id": "m-BS-piancogno",
+              "name": {
+                "value": "Piancogno"
+              }
+            },
+            {
+              "id": "m-BS-prevalle",
+              "name": {
+                "value": "Prevalle"
+              }
+            },
+            {
+              "id": "m-BS-rezzato",
+              "name": {
+                "value": "Rezzato"
+              }
+            },
+            {
+              "id": "m-BS-toscolano-maderno",
+              "name": {
+                "value": "Toscolano Maderno"
+              }
+            },
+            {
+              "id": "m-BS-tremosine-sul-garda",
+              "name": {
+                "value": "Tremosine sul Garda"
+              }
+            },
+            {
+              "id": "m-BS-vestone",
+              "name": {
+                "value": "Vestone"
+              }
+            },
+            {
+              "id": "m-BS-villanuova-sul-clisi",
+              "name": {
+                "value": "Villanuova sul Clisi"
+              }
+            },
+            {
+              "id": "m-BS-zone",
+              "name": {
+                "value": "Zone"
+              }
+            },
+            {
+              "id": "m-BZ-badia",
+              "name": {
+                "value": "Badia"
+              }
+            },
+            {
+              "id": "m-BZ-braies",
+              "name": {
+                "value": "Braies"
+              }
+            },
+            {
+              "id": "m-BZ-bressanone",
+              "name": {
+                "value": "Bressanone"
+              }
+            },
+            {
+              "id": "m-BZ-brunico",
+              "name": {
+                "value": "Brunico"
+              }
+            },
+            {
+              "id": "m-BZ-campo-di-trens",
+              "name": {
+                "value": "Campo di Trens"
+              }
+            },
+            {
+              "id": "m-BZ-campo-tures",
+              "name": {
+                "value": "Campo Tures"
+              }
+            },
+            {
+              "id": "m-BZ-castelbello-ciardes",
+              "name": {
+                "value": "Castelbello-Ciardes"
+              }
+            },
+            {
+              "id": "m-BZ-castelrotto",
+              "name": {
+                "value": "Castelrotto"
+              }
+            },
+            {
+              "id": "m-BZ-chiusa",
+              "name": {
+                "value": "Chiusa"
+              }
+            },
+            {
+              "id": "m-BZ-cortaccia-sulla-strada-del-vino",
+              "name": {
+                "value": "Cortaccia sulla Strada del Vino"
+              }
+            },
+            {
+              "id": "m-BZ-dobbiaco",
+              "name": {
+                "value": "Dobbiaco"
+              }
+            },
+            {
+              "id": "m-BZ-fortezza",
+              "name": {
+                "value": "Fortezza"
+              }
+            },
+            {
+              "id": "m-BZ-gais",
+              "name": {
+                "value": "Gais"
+              }
+            },
+            {
+              "id": "m-BZ-laces",
+              "name": {
+                "value": "Laces"
+              }
+            },
+            {
+              "id": "m-BZ-lana",
+              "name": {
+                "value": "Lana"
+              }
+            },
+            {
+              "id": "m-BZ-lasa",
+              "name": {
+                "value": "Lasa"
+              }
+            },
+            {
+              "id": "m-BZ-marebbe",
+              "name": {
+                "value": "Marebbe"
+              }
+            },
+            {
+              "id": "m-BZ-martello",
+              "name": {
+                "value": "Martello"
+              }
+            },
+            {
+              "id": "m-BZ-moso-in-passiria",
+              "name": {
+                "value": "Moso in Passiria"
+              }
+            },
+            {
+              "id": "m-BZ-naturno",
+              "name": {
+                "value": "Naturno"
+              }
+            },
+            {
+              "id": "m-BZ-parcines",
+              "name": {
+                "value": "Parcines"
+              }
+            },
+            {
+              "id": "m-BZ-renon",
+              "name": {
+                "value": "Renon"
+              }
+            },
+            {
+              "id": "m-BZ-san-candido",
+              "name": {
+                "value": "San Candido"
+              }
+            },
+            {
+              "id": "m-BZ-san-lorenzo-di-sebato",
+              "name": {
+                "value": "San Lorenzo di Sebato"
+              }
+            },
+            {
+              "id": "m-BZ-san-martino-in-badia",
+              "name": {
+                "value": "San Martino in Badia"
+              }
+            },
+            {
+              "id": "m-BZ-selva-di-val-gardena",
+              "name": {
+                "value": "Selva di Val Gardena"
+              }
+            },
+            {
+              "id": "m-BZ-silandro",
+              "name": {
+                "value": "Silandro"
+              }
+            },
+            {
+              "id": "m-BZ-stelvio",
+              "name": {
+                "value": "Stelvio"
+              }
+            },
+            {
+              "id": "m-BZ-tesimo",
+              "name": {
+                "value": "Tesimo"
+              }
+            },
+            {
+              "id": "m-BZ-tires",
+              "name": {
+                "value": "Tires"
+              }
+            },
+            {
+              "id": "m-BZ-trodena-nel-parco-naturale",
+              "name": {
+                "value": "Trodena nel Parco Naturale"
+              }
+            },
+            {
+              "id": "m-BZ-villandro",
+              "name": {
+                "value": "Villandro"
+              }
+            },
+            {
+              "id": "m-CN-acceglio",
+              "name": {
+                "value": "Acceglio"
+              }
+            },
+            {
+              "id": "m-CN-alto",
+              "name": {
+                "value": "Alto"
+              }
+            },
+            {
+              "id": "m-CN-bagnasco",
+              "name": {
+                "value": "Bagnasco"
+              }
+            },
+            {
+              "id": "m-CN-barge",
+              "name": {
+                "value": "Barge"
+              }
+            },
+            {
+              "id": "m-CN-borgo-san-dalmazzo",
+              "name": {
+                "value": "Borgo San Dalmazzo"
+              }
+            },
+            {
+              "id": "m-CN-boves",
+              "name": {
+                "value": "Boves"
+              }
+            },
+            {
+              "id": "m-CN-briga-alta",
+              "name": {
+                "value": "Briga Alta"
+              }
+            },
+            {
+              "id": "m-CN-caprauna",
+              "name": {
+                "value": "Caprauna"
+              }
+            },
+            {
+              "id": "m-CN-castelmagno",
+              "name": {
+                "value": "Castelmagno"
+              }
+            },
+            {
+              "id": "m-CN-crissolo",
+              "name": {
+                "value": "Crissolo"
+              }
+            },
+            {
+              "id": "m-CN-demonte",
+              "name": {
+                "value": "Demonte"
+              }
+            },
+            {
+              "id": "m-CN-entracque",
+              "name": {
+                "value": "Entracque"
+              }
+            },
+            {
+              "id": "m-CN-envie",
+              "name": {
+                "value": "Envie"
+              }
+            },
+            {
+              "id": "m-CN-frabosa-soprana",
+              "name": {
+                "value": "Frabosa Soprana"
+              }
+            },
+            {
+              "id": "m-CN-frabosa-sottana",
+              "name": {
+                "value": "Frabosa Sottana"
+              }
+            },
+            {
+              "id": "m-CN-macra",
+              "name": {
+                "value": "Macra"
+              }
+            },
+            {
+              "id": "m-CN-moiola",
+              "name": {
+                "value": "Moiola"
+              }
+            },
+            {
+              "id": "m-CN-monastero-di-vasco",
+              "name": {
+                "value": "Monastero di Vasco"
+              }
+            },
+            {
+              "id": "m-CN-montemale-di-cuneo",
+              "name": {
+                "value": "Montemale di Cuneo"
+              }
+            },
+            {
+              "id": "m-CN-oncino",
+              "name": {
+                "value": "Oncino"
+              }
+            },
+            {
+              "id": "m-CN-ormea",
+              "name": {
+                "value": "Ormea"
+              }
+            },
+            {
+              "id": "m-CN-ostana",
+              "name": {
+                "value": "Ostana"
+              }
+            },
+            {
+              "id": "m-CN-pietraporzio",
+              "name": {
+                "value": "Pietraporzio"
+              }
+            },
+            {
+              "id": "m-CN-prazzo",
+              "name": {
+                "value": "Prazzo"
+              }
+            },
+            {
+              "id": "m-CN-roaschia",
+              "name": {
+                "value": "Roaschia"
+              }
+            },
+            {
+              "id": "m-CN-robilante",
+              "name": {
+                "value": "Robilante"
+              }
+            },
+            {
+              "id": "m-CN-roccabruna",
+              "name": {
+                "value": "Roccabruna"
+              }
+            },
+            {
+              "id": "m-CN-roccaforte-mondovi",
+              "name": {
+                "value": "Roccaforte Mondovì"
+              }
+            },
+            {
+              "id": "m-CN-roccasparvera",
+              "name": {
+                "value": "Roccasparvera"
+              }
+            },
+            {
+              "id": "m-CN-roccavione",
+              "name": {
+                "value": "Roccavione"
+              }
+            },
+            {
+              "id": "m-CN-sambuco",
+              "name": {
+                "value": "Sambuco"
+              }
+            },
+            {
+              "id": "m-CN-sanfront",
+              "name": {
+                "value": "Sanfront"
+              }
+            },
+            {
+              "id": "m-CN-valdieri",
+              "name": {
+                "value": "Valdieri"
+              }
+            },
+            {
+              "id": "m-CN-vernante",
+              "name": {
+                "value": "Vernante"
+              }
+            },
+            {
+              "id": "m-CN-vignolo",
+              "name": {
+                "value": "Vignolo"
+              }
+            },
+            {
+              "id": "m-CN-vinadio",
+              "name": {
+                "value": "Vinadio"
+              }
+            },
+            {
+              "id": "m-CN-viola",
+              "name": {
+                "value": "Viola"
+              }
+            },
+            {
+              "id": "m-CO-asso",
+              "name": {
+                "value": "Asso"
+              }
+            },
+            {
+              "id": "m-CO-bellagio",
+              "name": {
+                "value": "Bellagio"
+              }
+            },
+            {
+              "id": "m-CO-canzo",
+              "name": {
+                "value": "Canzo"
+              }
+            },
+            {
+              "id": "m-CO-erba",
+              "name": {
+                "value": "Erba"
+              }
+            },
+            {
+              "id": "m-CO-lezzeno",
+              "name": {
+                "value": "Lezzeno"
+              }
+            },
+            {
+              "id": "m-CO-peglio",
+              "name": {
+                "value": "Peglio"
+              }
+            },
+            {
+              "id": "m-CO-ponte-lambro",
+              "name": {
+                "value": "Ponte Lambro"
+              }
+            },
+            {
+              "id": "m-CO-valbrona",
+              "name": {
+                "value": "Valbrona"
+              }
+            },
+            {
+              "id": "m-LC-abbadia-lariana",
+              "name": {
+                "value": "Abbadia Lariana"
+              }
+            },
+            {
+              "id": "m-LC-ballabio",
+              "name": {
+                "value": "Ballabio"
+              }
+            },
+            {
+              "id": "m-LC-barzio",
+              "name": {
+                "value": "Barzio"
+              }
+            },
+            {
+              "id": "m-LC-casargo",
+              "name": {
+                "value": "Casargo"
+              }
+            },
+            {
+              "id": "m-LC-civate",
+              "name": {
+                "value": "Civate"
+              }
+            },
+            {
+              "id": "m-LC-colico",
+              "name": {
+                "value": "Colico"
+              }
+            },
+            {
+              "id": "m-LC-esino-lario",
+              "name": {
+                "value": "Esino Lario"
+              }
+            },
+            {
+              "id": "m-LC-galbiate",
+              "name": {
+                "value": "Galbiate"
+              }
+            },
+            {
+              "id": "m-LC-introbio",
+              "name": {
+                "value": "Introbio"
+              }
+            },
+            {
+              "id": "m-LC-mandello-del-lario",
+              "name": {
+                "value": "Mandello del Lario"
+              }
+            },
+            {
+              "id": "m-LC-oliveto-lario",
+              "name": {
+                "value": "Oliveto Lario"
+              }
+            },
+            {
+              "id": "m-LC-pasturo",
+              "name": {
+                "value": "Pasturo"
+              }
+            },
+            {
+              "id": "m-LC-premana",
+              "name": {
+                "value": "Premana"
+              }
+            },
+            {
+              "id": "m-LC-valmadrera",
+              "name": {
+                "value": "Valmadrera"
+              }
+            },
+            {
+              "id": "m-LC-varenna",
+              "name": {
+                "value": "Varenna"
+              }
+            },
+            {
+              "id": "m-MI-trezzo-sull-adda",
+              "name": {
+                "value": "Trezzo sull'Adda"
+              }
+            },
+            {
+              "id": "m-NO-grignasco",
+              "name": {
+                "value": "Grignasco"
+              }
+            },
+            {
+              "id": "m-SO-bormio",
+              "name": {
+                "value": "Bormio"
+              }
+            },
+            {
+              "id": "m-SO-buglio-in-monte",
+              "name": {
+                "value": "Buglio in Monte"
+              }
+            },
+            {
+              "id": "m-SO-chiavenna",
+              "name": {
+                "value": "Chiavenna"
+              }
+            },
+            {
+              "id": "m-SO-gerola-alta",
+              "name": {
+                "value": "Gerola Alta"
+              }
+            },
+            {
+              "id": "m-SO-gordona",
+              "name": {
+                "value": "Gordona"
+              }
+            },
+            {
+              "id": "m-SO-grosio",
+              "name": {
+                "value": "Grosio"
+              }
+            },
+            {
+              "id": "m-SO-lanzada",
+              "name": {
+                "value": "Lanzada"
+              }
+            },
+            {
+              "id": "m-SO-mese",
+              "name": {
+                "value": "Mese"
+              }
+            },
+            {
+              "id": "m-SO-pedesina",
+              "name": {
+                "value": "Pedesina"
+              }
+            },
+            {
+              "id": "m-SO-piuro",
+              "name": {
+                "value": "Piuro"
+              }
+            },
+            {
+              "id": "m-SO-prata-camportaccio",
+              "name": {
+                "value": "Prata Camportaccio"
+              }
+            },
+            {
+              "id": "m-SO-san-giacomo-filippo",
+              "name": {
+                "value": "San Giacomo Filippo"
+              }
+            },
+            {
+              "id": "m-SO-sondalo",
+              "name": {
+                "value": "Sondalo"
+              }
+            },
+            {
+              "id": "m-SO-val-masino",
+              "name": {
+                "value": "Val Masino"
+              }
+            },
+            {
+              "id": "m-SO-valdidentro",
+              "name": {
+                "value": "Valdidentro"
+              }
+            },
+            {
+              "id": "m-SO-valdisotto",
+              "name": {
+                "value": "Valdisotto"
+              }
+            },
+            {
+              "id": "m-SO-valfurva",
+              "name": {
+                "value": "Valfurva"
+              }
+            },
+            {
+              "id": "m-TN-ala",
+              "name": {
+                "value": "Ala"
+              }
+            },
+            {
+              "id": "m-TN-altavalle",
+              "name": {
+                "value": "Altavalle"
+              }
+            },
+            {
+              "id": "m-TN-arco",
+              "name": {
+                "value": "Arco"
+              }
+            },
+            {
+              "id": "m-TN-baselga-di-pine",
+              "name": {
+                "value": "Baselga di Piné"
+              }
+            },
+            {
+              "id": "m-TN-bieno",
+              "name": {
+                "value": "Bieno"
+              }
+            },
+            {
+              "id": "m-TN-borgo-valsugana",
+              "name": {
+                "value": "Borgo Valsugana"
+              }
+            },
+            {
+              "id": "m-TN-brentonico",
+              "name": {
+                "value": "Brentonico"
+              }
+            },
+            {
+              "id": "m-TN-campitello-di-fassa",
+              "name": {
+                "value": "Campitello di Fassa"
+              }
+            },
+            {
+              "id": "m-TN-canal-san-bovo",
+              "name": {
+                "value": "Canal San Bovo"
+              }
+            },
+            {
+              "id": "m-TN-canazei",
+              "name": {
+                "value": "Canazei"
+              }
+            },
+            {
+              "id": "m-TN-cavalese",
+              "name": {
+                "value": "Cavalese"
+              }
+            },
+            {
+              "id": "m-TN-cavedine",
+              "name": {
+                "value": "Cavedine"
+              }
+            },
+            {
+              "id": "m-TN-cembra-lisignago",
+              "name": {
+                "value": "Cembra Lisignago"
+              }
+            },
+            {
+              "id": "m-TN-civezzano",
+              "name": {
+                "value": "Civezzano"
+              }
+            },
+            {
+              "id": "m-TN-comano-terme",
+              "name": {
+                "value": "Comano Terme"
+              }
+            },
+            {
+              "id": "m-TN-dro",
+              "name": {
+                "value": "Dro"
+              }
+            },
+            {
+              "id": "m-TN-grigno",
+              "name": {
+                "value": "Grigno"
+              }
+            },
+            {
+              "id": "m-TN-imer",
+              "name": {
+                "value": "Imer"
+              }
+            },
+            {
+              "id": "m-TN-ledro",
+              "name": {
+                "value": "Ledro"
+              }
+            },
+            {
+              "id": "m-TN-madruzzo",
+              "name": {
+                "value": "Madruzzo"
+              }
+            },
+            {
+              "id": "m-TN-molveno",
+              "name": {
+                "value": "Molveno"
+              }
+            },
+            {
+              "id": "m-TN-mori",
+              "name": {
+                "value": "Mori"
+              }
+            },
+            {
+              "id": "m-TN-nago-torbole",
+              "name": {
+                "value": "Nago-Torbole"
+              }
+            },
+            {
+              "id": "m-TN-ossana",
+              "name": {
+                "value": "Ossana"
+              }
+            },
+            {
+              "id": "m-TN-pergine-valsugana",
+              "name": {
+                "value": "Pergine Valsugana"
+              }
+            },
+            {
+              "id": "m-TN-pinzolo",
+              "name": {
+                "value": "Pinzolo"
+              }
+            },
+            {
+              "id": "m-TN-pomarolo",
+              "name": {
+                "value": "Pomarolo"
+              }
+            },
+            {
+              "id": "m-TN-predazzo",
+              "name": {
+                "value": "Predazzo"
+              }
+            },
+            {
+              "id": "m-TN-primiero-san-martino-di-castrozza",
+              "name": {
+                "value": "Primiero San Martino di Castrozza"
+              }
+            },
+            {
+              "id": "m-TN-ronzo-chienis",
+              "name": {
+                "value": "Ronzo-Chienis"
+              }
+            },
+            {
+              "id": "m-TN-rovereto",
+              "name": {
+                "value": "Rovereto"
+              }
+            },
+            {
+              "id": "m-TN-san-lorenzo-dorsino",
+              "name": {
+                "value": "San Lorenzo Dorsino"
+              }
+            },
+            {
+              "id": "m-TN-segonzano",
+              "name": {
+                "value": "Segonzano"
+              }
+            },
+            {
+              "id": "m-TN-stenico",
+              "name": {
+                "value": "Stenico"
+              }
+            },
+            {
+              "id": "m-TN-tenno",
+              "name": {
+                "value": "Tenno"
+              }
+            },
+            {
+              "id": "m-TN-terragnolo",
+              "name": {
+                "value": "Terragnolo"
+              }
+            },
+            {
+              "id": "m-TN-terre-d-adige",
+              "name": {
+                "value": "Terre d'Adige"
+              }
+            },
+            {
+              "id": "m-TN-tesero",
+              "name": {
+                "value": "Tesero"
+              }
+            },
+            {
+              "id": "m-TN-tione-di-trento",
+              "name": {
+                "value": "Tione di Trento"
+              }
+            },
+            {
+              "id": "m-TN-trambileno",
+              "name": {
+                "value": "Trambileno"
+              }
+            },
+            {
+              "id": "m-TN-tre-ville",
+              "name": {
+                "value": "Tre Ville"
+              }
+            },
+            {
+              "id": "m-TN-valdaone",
+              "name": {
+                "value": "Valdaone"
+              }
+            },
+            {
+              "id": "m-TN-vallelaghi",
+              "name": {
+                "value": "Vallelaghi"
+              }
+            },
+            {
+              "id": "m-TN-vermiglio",
+              "name": {
+                "value": "Vermiglio"
+              }
+            },
+            {
+              "id": "m-TN-volano",
+              "name": {
+                "value": "Volano"
+              }
+            },
+            {
+              "id": "m-TO-alpette",
+              "name": {
+                "value": "Alpette"
+              }
+            },
+            {
+              "id": "m-TO-balme",
+              "name": {
+                "value": "Balme"
+              }
+            },
+            {
+              "id": "m-TO-bibiana",
+              "name": {
+                "value": "Bibiana"
+              }
+            },
+            {
+              "id": "m-TO-borgone-susa",
+              "name": {
+                "value": "Borgone Susa"
+              }
+            },
+            {
+              "id": "m-TO-bussoleno",
+              "name": {
+                "value": "Bussoleno"
+              }
+            },
+            {
+              "id": "m-TO-cantalupa",
+              "name": {
+                "value": "Cantalupa"
+              }
+            },
+            {
+              "id": "m-TO-cantoira",
+              "name": {
+                "value": "Cantoira"
+              }
+            },
+            {
+              "id": "m-TO-caprie",
+              "name": {
+                "value": "Caprie"
+              }
+            },
+            {
+              "id": "m-TO-caselette",
+              "name": {
+                "value": "Caselette"
+              }
+            },
+            {
+              "id": "m-TO-ceres",
+              "name": {
+                "value": "Ceres"
+              }
+            },
+            {
+              "id": "m-TO-ceresole-reale",
+              "name": {
+                "value": "Ceresole Reale"
+              }
+            },
+            {
+              "id": "m-TO-cesana-torinese",
+              "name": {
+                "value": "Cesana Torinese"
+              }
+            },
+            {
+              "id": "m-TO-chialamberto",
+              "name": {
+                "value": "Chialamberto"
+              }
+            },
+            {
+              "id": "m-TO-chianocco",
+              "name": {
+                "value": "Chianocco"
+              }
+            },
+            {
+              "id": "m-TO-chiomonte",
+              "name": {
+                "value": "Chiomonte"
+              }
+            },
+            {
+              "id": "m-TO-condove",
+              "name": {
+                "value": "Condove"
+              }
+            },
+            {
+              "id": "m-TO-cumiana",
+              "name": {
+                "value": "Cumiana"
+              }
+            },
+            {
+              "id": "m-TO-cuorgne",
+              "name": {
+                "value": "Cuorgnè"
+              }
+            },
+            {
+              "id": "m-TO-exilles",
+              "name": {
+                "value": "Exilles"
+              }
+            },
+            {
+              "id": "m-TO-fiorano-canavese",
+              "name": {
+                "value": "Fiorano Canavese"
+              }
+            },
+            {
+              "id": "m-TO-frossasco",
+              "name": {
+                "value": "Frossasco"
+              }
+            },
+            {
+              "id": "m-TO-giaglione",
+              "name": {
+                "value": "Giaglione"
+              }
+            },
+            {
+              "id": "m-TO-groscavallo",
+              "name": {
+                "value": "Groscavallo"
+              }
+            },
+            {
+              "id": "m-TO-lanzo-torinese",
+              "name": {
+                "value": "Lanzo Torinese"
+              }
+            },
+            {
+              "id": "m-TO-lemie",
+              "name": {
+                "value": "Lemie"
+              }
+            },
+            {
+              "id": "m-TO-locana",
+              "name": {
+                "value": "Locana"
+              }
+            },
+            {
+              "id": "m-TO-monastero-di-lanzo",
+              "name": {
+                "value": "Monastero di Lanzo"
+              }
+            },
+            {
+              "id": "m-TO-noasca",
+              "name": {
+                "value": "Noasca"
+              }
+            },
+            {
+              "id": "m-TO-novalesa",
+              "name": {
+                "value": "Novalesa"
+              }
+            },
+            {
+              "id": "m-TO-perosa-argentina",
+              "name": {
+                "value": "Perosa Argentina"
+              }
+            },
+            {
+              "id": "m-TO-quincinetto",
+              "name": {
+                "value": "Quincinetto"
+              }
+            },
+            {
+              "id": "m-TO-ronco-canavese",
+              "name": {
+                "value": "Ronco Canavese"
+              }
+            },
+            {
+              "id": "m-TO-rora",
+              "name": {
+                "value": "Rorà"
+              }
+            },
+            {
+              "id": "m-TO-roure",
+              "name": {
+                "value": "Roure"
+              }
+            },
+            {
+              "id": "m-TO-rubiana",
+              "name": {
+                "value": "Rubiana"
+              }
+            },
+            {
+              "id": "m-TO-settimo-vittone",
+              "name": {
+                "value": "Settimo Vittone"
+              }
+            },
+            {
+              "id": "m-TO-sparone",
+              "name": {
+                "value": "Sparone"
+              }
+            },
+            {
+              "id": "m-TO-tavagnasco",
+              "name": {
+                "value": "Tavagnasco"
+              }
+            },
+            {
+              "id": "m-TO-traversella",
+              "name": {
+                "value": "Traversella"
+              }
+            },
+            {
+              "id": "m-TO-usseglio",
+              "name": {
+                "value": "Usseglio"
+              }
+            },
+            {
+              "id": "m-TO-viu",
+              "name": {
+                "value": "Viù"
+              }
+            },
+            {
+              "id": "m-VA-agra",
+              "name": {
+                "value": "Agra"
+              }
+            },
+            {
+              "id": "m-VA-arcisate",
+              "name": {
+                "value": "Arcisate"
+              }
+            },
+            {
+              "id": "m-VA-castelveccana",
+              "name": {
+                "value": "Castelveccana"
+              }
+            },
+            {
+              "id": "m-VA-cuasso-al-monte",
+              "name": {
+                "value": "Cuasso al Monte"
+              }
+            },
+            {
+              "id": "m-VA-leggiuno",
+              "name": {
+                "value": "Leggiuno"
+              }
+            },
+            {
+              "id": "m-VA-sangiano",
+              "name": {
+                "value": "Sangiano"
+              }
+            },
+            {
+              "id": "m-VB-anzola-d-ossola",
+              "name": {
+                "value": "Anzola d'Ossola"
+              }
+            },
+            {
+              "id": "m-VB-baceno",
+              "name": {
+                "value": "Baceno"
+              }
+            },
+            {
+              "id": "m-VB-cannero-riviera",
+              "name": {
+                "value": "Cannero Riviera"
+              }
+            },
+            {
+              "id": "m-VB-crevoladossola",
+              "name": {
+                "value": "Crevoladossola"
+              }
+            },
+            {
+              "id": "m-VB-crodo",
+              "name": {
+                "value": "Crodo"
+              }
+            },
+            {
+              "id": "m-VB-formazza",
+              "name": {
+                "value": "Formazza"
+              }
+            },
+            {
+              "id": "m-VB-gravellona-toce",
+              "name": {
+                "value": "Gravellona Toce"
+              }
+            },
+            {
+              "id": "m-VB-malesco",
+              "name": {
+                "value": "Malesco"
+              }
+            },
+            {
+              "id": "m-VB-mergozzo",
+              "name": {
+                "value": "Mergozzo"
+              }
+            },
+            {
+              "id": "m-VB-omegna",
+              "name": {
+                "value": "Omegna"
+              }
+            },
+            {
+              "id": "m-VB-ornavasso",
+              "name": {
+                "value": "Ornavasso"
+              }
+            },
+            {
+              "id": "m-VB-pieve-vergonte",
+              "name": {
+                "value": "Pieve Vergonte"
+              }
+            },
+            {
+              "id": "m-VB-premeno",
+              "name": {
+                "value": "Premeno"
+              }
+            },
+            {
+              "id": "m-VB-premia",
+              "name": {
+                "value": "Premia"
+              }
+            },
+            {
+              "id": "m-VB-premosello-chiovenda",
+              "name": {
+                "value": "Premosello-Chiovenda"
+              }
+            },
+            {
+              "id": "m-VB-verbania",
+              "name": {
+                "value": "Verbania"
+              }
+            },
+            {
+              "id": "m-VC-alagna-valsesia",
+              "name": {
+                "value": "Alagna Valsesia"
+              }
+            },
+            {
+              "id": "m-VC-boccioleto",
+              "name": {
+                "value": "Boccioleto"
+              }
+            },
+            {
+              "id": "m-VC-campertogno",
+              "name": {
+                "value": "Campertogno"
+              }
+            },
+            {
+              "id": "m-VC-mollia",
+              "name": {
+                "value": "Mollia"
+              }
+            },
+            {
+              "id": "m-VC-piode",
+              "name": {
+                "value": "Piode"
+              }
+            },
+            {
+              "id": "p-BG",
+              "name": {
+                "value": "Bergamo",
+                "synonyms": [
+                  "bergamasca"
+                ]
+              }
+            },
+            {
+              "id": "p-BI",
+              "name": {
+                "value": "Biella",
+                "synonyms": [
+                  "biellese"
+                ]
+              }
+            },
+            {
+              "id": "p-BS",
+              "name": {
+                "value": "Brescia",
+                "synonyms": [
+                  "bresciano"
+                ]
+              }
+            },
+            {
+              "id": "p-BZ",
+              "name": {
+                "value": "Bolzano",
+                "synonyms": [
+                  "alto adige",
+                  "sudtirolo"
+                ]
+              }
+            },
+            {
+              "id": "p-CN",
+              "name": {
+                "value": "Cuneo",
+                "synonyms": [
+                  "cuneese"
+                ]
+              }
+            },
+            {
+              "id": "p-CO",
+              "name": {
+                "value": "Como",
+                "synonyms": [
+                  "comasco"
+                ]
+              }
+            },
+            {
+              "id": "p-LC",
+              "name": {
+                "value": "Lecco",
+                "synonyms": [
+                  "lecchese"
+                ]
+              }
+            },
+            {
+              "id": "p-MI",
+              "name": {
+                "value": "Milano"
+              }
+            },
+            {
+              "id": "p-NO",
+              "name": {
+                "value": "Novara"
+              }
+            },
+            {
+              "id": "p-SO",
+              "name": {
+                "value": "Sondrio",
+                "synonyms": [
+                  "valtellina"
+                ]
+              }
+            },
+            {
+              "id": "p-TN",
+              "name": {
+                "value": "Trento",
+                "synonyms": [
+                  "trentino"
+                ]
+              }
+            },
+            {
+              "id": "p-TO",
+              "name": {
+                "value": "Torino",
+                "synonyms": [
+                  "torinese"
+                ]
+              }
+            },
+            {
+              "id": "p-VA",
+              "name": {
+                "value": "Varese",
+                "synonyms": [
+                  "varesotto"
+                ]
+              }
+            },
+            {
+              "id": "p-VB",
+              "name": {
+                "value": "Verbano-Cusio-Ossola",
+                "synonyms": [
+                  "ossola",
+                  "verbania"
+                ]
+              }
+            },
+            {
+              "id": "p-VC",
+              "name": {
+                "value": "Vercelli"
+              }
+            },
+            {
+              "id": "r-lombardia",
+              "name": {
+                "value": "Lombardia"
+              }
+            },
+            {
+              "id": "r-piemonte",
+              "name": {
+                "value": "Piemonte"
+              }
+            },
+            {
+              "id": "r-trentino-alto-adige",
+              "name": {
+                "value": "Trentino-Alto Adige"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
