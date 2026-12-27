@@ -86,9 +86,11 @@
   <section aria-labelledby="privacy">
     <h2 id="privacy">Privacy</h2>
     <ul class="plain">
-      <li><strong>La skill non salva niente:</strong> non ha un archivio, e non chiede nome, email o posizione.</li>
+      <li><strong>La skill salva una cosa sola, se glielo chiedi:</strong> la tua zona. Non chiede nome, email o posizione, e non tiene le domande che fai.</li>
+      <li><strong>Come la salva:</strong> il codice della zona, legato a un'impronta del codice anonimo che Amazon assegna al tuo account. L'archivio è un database di <a href="https://upstash.com">Upstash</a>.</li>
+      <li><strong>Per cancellarla</strong> di' «dimentica la mia zona». Se non usi la skill, si cancella da sola dopo un anno.</li>
       <li><strong>Durante la conversazione</strong> ricorda luogo, giorno e argomento. Quando si chiude, li dimentica.</li>
-      <li><strong>La voce resta ad Amazon.</strong> Alla skill arrivano le parole riconosciute e un codice anonimo, che non usa. Le registrazioni si gestiscono nell'app Alexa.</li>
+      <li><strong>La voce resta ad Amazon.</strong> Alla skill arrivano le parole riconosciute e il codice anonimo del tuo account. Le registrazioni si gestiscono nell'app Alexa.</li>
       <li><strong>Vercel</strong>, che ospita la skill, tiene i normali registri tecnici delle richieste.</li>
       <li><strong>Questo sito</strong> non ha cookie né statistiche. Ricorda nel browser solo il tema chiaro o scuro, e carica lo stile da jsDelivr.</li>
     </ul>
@@ -125,7 +127,7 @@ npm run ask -- lecco</code></pre>
 </main>
 
 <footer class="foot nv-wrap nv-wrap--large">
-  <p>Un progetto di <a href="https://allan-nava.github.io/">Allan Nava</a>, licenza MIT. La skill non salva quello che chiedi.</p>
+  <p>Un progetto di <a href="https://allan-nava.github.io/">Allan Nava</a>, licenza MIT. La skill ricorda la tua zona solo se glielo chiedi.</p>
   <p>Falesie: © OpenStreetMap contributors, ODbL. Meteo: <a href="https://open-meteo.com">Open-Meteo.com</a>, CC BY 4.0. Progetto indipendente, non affiliato ad Amazon.</p>
 </footer>
 </body>

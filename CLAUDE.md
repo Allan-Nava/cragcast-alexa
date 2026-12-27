@@ -9,6 +9,8 @@ An Alexa skill (it-IT) that reads cragcast's published JSON. `README.md` says wh
 - `lambda/areas.json` and the model's AREA values are generated: `npm run areas`, never by hand.
 - The verdict is cragcast's. Never recompute it here; a new reason code needs its Italian in `REASON_IT`.
 - Every answer from the data carries the OpenStreetMap and Open-Meteo credits in its card.
+- `lambda/lib/store.js` keeps one thing, the place a person asked to remember, under a hash. Keeping anything
+  more changes `/come-funziona#privacy` and what Amazon was told. An answer never depends on the store.
 - `lambda/config.json` stays empty in this repository: a home is personal.
 - Before a commit: `npm test`, then `npm run ask -- lecco` on the live data.
 - `public/` is the documentation Vercel serves (`/guida` is `guida.html`), in Italian, on nava-ui from the CDN; with it, no other file of the repository is public there. The README's install steps and `/installa` say the same thing. No counts of places in the text: the weekly job changes them.

@@ -189,6 +189,43 @@
           ]
         },
         {
+          "name": "RememberIntent",
+          "slots": [
+            {
+              "name": "area",
+              "type": "AREA"
+            }
+          ],
+          "samples": [
+            "ricorda {area}",
+            "ricorda la provincia di {area}",
+            "ricordati {area}",
+            "ricordati la provincia di {area}",
+            "ricordare {area}",
+            "ricordare la provincia di {area}",
+            "la mia zona è {area}",
+            "la mia zona è la provincia di {area}",
+            "la mia zona è in provincia di {area}",
+            "cambia la mia zona in {area}",
+            "ricorda questa zona",
+            "ricorda la mia zona",
+            "cambia la mia zona"
+          ]
+        },
+        {
+          "name": "ForgetIntent",
+          "slots": [],
+          "samples": [
+            "dimentica la mia zona",
+            "dimenticare la mia zona",
+            "dimentica questa zona",
+            "cancella la mia zona",
+            "cancellare la mia zona",
+            "non ricordare più la mia zona",
+            "cancella i miei dati"
+          ]
+        },
+        {
           "name": "FerrateIntent",
           "slots": [
             {

@@ -25,6 +25,7 @@ A place the Echo mishears is worth an [issue](https://github.com/Allan-Nava/crag
 | *…com'è Arco questo weekend* | the same, day by day |
 | *…qual è il giorno migliore ad Arco* | the three days compared; from 3 pm, without today |
 | *…come sono le ferrate* | Lombardy's via ferratas |
+| *…ricorda la provincia di Lecco* | from then on, an answer for Lecco when you name no place |
 
 Every question but the first starts with *Alexa, chiedi a meteo falesie…*. Without a day, the answer
 is about tomorrow.
@@ -122,7 +123,23 @@ Decided on 26 December 2026: the skill goes to the store, in Italy, free. What t
 
 Submitting is done by hand, in the console: it accepts Amazon's terms.
 
-## Your home
+## A place for each person
+
+*Ricorda la provincia di Lecco* keeps one place per Amazon account; *dimentica la mia zona* deletes it. It
+takes a database, [Upstash Redis](https://upstash.com/pricing/redis), whose free plan is far beyond what a
+skill like this uses:
+
+1. In the Vercel project, *Storage → Create Database → Upstash for Redis*, free plan, a region in Europe.
+2. Connect it to the project: Vercel sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Deploy again.
+
+What is kept is the area's `id`, under a SHA-256 hash of Alexa's user ID, for a year from the last use.
+Without the database the skill works as before, and says it cannot remember. If the database does not answer
+in a second and a half, the skill asks for the place.
+
+For a skill in the store this means keeping data. Before submitting it: a privacy page on a domain without
+"Alexa" in it, its address in `privacyPolicyUrl`, and `usesPersonalInfo` looked at again.
+
+## One home for everybody
 
 On Vercel, the environment variable `SKILL_CONFIG` sets the place used when you name none, so that opening
 the skill answers at once. Deploy again after changing it:
@@ -151,6 +168,7 @@ about the via ferratas.
           │         lib/areas.js   the place heard → region, province or municipality
           │         lib/dates.js   "domani", "sabato", "questo weekend" → days
           │         lib/speech.js  the sentences
+          │         lib/store.js   the place each person asked to remember (optional)
           └── skill-package/       the phrases Alexa listens for
 ```
 

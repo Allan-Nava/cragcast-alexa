@@ -2,12 +2,16 @@
 //
 // ALEXA_SKILL_ID  required: only this skill is answered
 // SKILL_CONFIG    optional: what lambda/config.json holds, as JSON, kept out of the repository
+// KV_REST_API_URL, KV_REST_API_TOKEN
+//                 optional: the database of the places to remember, set by Vercel's Upstash integration
 
 import skill from '../lambda/index.js';
+import storage from '../lambda/lib/store.js';
 import verifier from '../lambda/lib/verify.js';
 
 const config = process.env.SKILL_CONFIG ? { home: null, ...JSON.parse(process.env.SKILL_CONFIG) } : undefined;
-const handler = skill.createHandler(config ? { config } : {});
+const store = storage.createStore({ url: process.env.KV_REST_API_URL, token: process.env.KV_REST_API_TOKEN });
+const handler = skill.createHandler({ ...(config && { config }), store });
 const verify = verifier.createVerifier({ skillId: process.env.ALEXA_SKILL_ID });
 
 export default {
